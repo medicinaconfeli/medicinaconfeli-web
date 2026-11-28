@@ -239,8 +239,7 @@ traps:[
  {s:'Un hemocultivo negativo descarta brucelosis.',v:0,e:'No: la bacteriemia es intermitente y el germen crece lento. Tampoco descarta una sola serología negativa.'},
  {s:'Las pruebas con antígeno de B. abortus detectan la infección por B. canis.',v:0,e:'B. canis es rugosa (casi sin cadena O): necesita un antígeno específico.'},
  {s:'Ante la sospecha se piden hemocultivos y serologías en simultáneo.',v:1,e:'Correcto: es lo que indica la cátedra.'},
- {s:'Una serología positiva siempre indica infección activa.',v:0,e:'Puede ser una infección activa, una pasada (los anticuerpos persisten) o una reacción cruzada. Se interpreta con la clínica y la epidemiología.'}],
-failed:[{p:19,t:'Vías de transmisión: no hay transmisión fecal-hídrica. Brucella se elimina por leche, placenta, abortos, semen y orina.'}]},
+ {s:'Una serología positiva siempre indica infección activa.',v:0,e:'Puede ser una infección activa, una pasada (los anticuerpos persisten) o una reacción cruzada. Se interpreta con la clínica y la epidemiología.'}]},
 
 {id:'cha',name:'Chagas',short:'T. cruzi',color:'#8a2be2',
 key:'¿Hay muchos parásitos en sangre? → método directo (fase aguda, recién nacido, reactivación). ¿Hay pocos? → 2 serologías de distinto principio (fase crónica, embarazada, donante).',
@@ -273,8 +272,7 @@ traps:[
  {s:'Si dos serologías son discordantes, se repite la misma técnica.',v:0,e:'Se hace una 3.ª técnica distinta para desempatar.'},
  {s:'El microhematocrito se observa sin colorear.',v:1,e:'Correcto: se ven los tripomastigotes moviéndose en la capa de glóbulos blancos.'},
  {s:'El xenodiagnóstico es el método de referencia en el recién nacido.',v:0,e:'Es histórico, lento e inapropiado en pediatría. En el RN, microhematocrito.'},
- {s:'En la fase crónica, si la serología no confirma, se pide un Strout.',v:0,e:'En la crónica la parasitemia es indetectable: se pide una 3.ª serología (o PCR), nunca un directo.'}],
-failed:[{p:2,t:'Embarazada con ELISA +: no se buscan tripomastigotes; se confirma con otra serología.'},{p:14,t:'Strout solo en aguda, reactivación o neonato; en la crónica, 2 serologías.'},{p:17,t:'Montenegro = leishmaniasis, no Chagas.'},{p:38,t:'En el RN no se usa xenodiagnóstico: microhematocrito o Strout.'}]},
+ {s:'En la fase crónica, si la serología no confirma, se pide un Strout.',v:0,e:'En la crónica la parasitemia es indetectable: se pide una 3.ª serología (o PCR), nunca un directo.'}]},
 
 {id:'sif',name:'Sífilis',short:'T. pallidum',color:'#c2378a',
 key:'No treponémica (VDRL/RPR) = tamizaje y seguimiento: se titula y baja con el tratamiento. Treponémica (FTA-abs, TP-PA, rápidas) = confirma y queda positiva de por vida (cicatriz serológica).',
@@ -305,8 +303,7 @@ traps:[
  {s:'Una VDRL negativa en una sífilis secundaria florida la descarta.',v:0,e:'Puede ser fenómeno de prozona (exceso de anticuerpos): se diluye el suero.'},
  {s:'En el RN, una treponémica IgG positiva confirma la sífilis congénita.',v:0,e:'La IgG materna cruza la placenta. Se compara el título de VDRL del RN con el materno (4 veces mayor).'},
  {s:'T. pallidum se cultiva en medios enriquecidos.',v:0,e:'No se cultiva in vitro.'},
- {s:'Las treponémicas se positivizan antes que la VDRL.',v:1,e:'Correcto: la FTA-abs es la primera en positivizarse.'}],
-failed:[{p:1,t:'ITS ulcerativas: sífilis, chancroide, LGV (L1–L3), donovanosis y herpes.'},{p:2,t:'Embarazada con VDRL reactiva: se confirma con FTA-abs antes de la penicilina.'}]},
+ {s:'Las treponémicas se positivizan antes que la VDRL.',v:1,e:'Correcto: la FTA-abs es la primera en positivizarse.'}]},
 
 {id:'lep',name:'Leptospira',short:'Leptospirosis',color:'#2d8a4e',
 key:'1.ª semana: la bacteria está en sangre y LCR (directo). Desde la 2.ª: anticuerpos (MAT) y bacteria en orina.',
@@ -324,7 +321,7 @@ tech:[
  {n:'Urocultivo en medio especial',d:'La bacteria',k:'Directo',q:'cuali',u:'2.ª–3.ª semana',x:'Se elimina por orina desde el día 10–14.'},
  {n:'PCR',d:'ADN de Leptospira',k:'Directo',q:'cuali',u:'Fase temprana',x:'En sangre al principio; también en orina.'},
  {n:'Campo oscuro',d:'Espiroquetas',k:'Directo',q:'cuali',u:'Orientativo',x:'Se ven brillantes, como cordones muy finos; poco sensible y con artefactos.'},
- {n:'ELISA IgM / macroaglutinación (TR)',d:'Anticuerpos',k:'Indirecto',q:'cuali',u:'Tamizaje',x:'⚑ No figura en tus apuntes con detalle: es el tamizaje habitual en Argentina.'},
+ {n:'ELISA IgM / macroaglutinación (TR)',d:'Anticuerpos',k:'Indirecto',q:'cuali',u:'Tamizaje',x:'Es el tamizaje serológico habitual en Argentina.'},
  {n:'MAT (microaglutinación)',d:'Ac aglutinantes IgM e IgG',k:'Indirecto',q:'tit',u:'Confirmatoria (estándar de oro)',x:'Suero en diluciones + leptospiras vivas de distintos serogrupos. S 92%, E 95%. Falso −: fase muy temprana o con antibiótico.'}],
 traps:[
  {s:'En la primera semana, la MAT es el método de elección.',v:0,e:'En la 1.ª semana todavía no hay anticuerpos: se busca la bacteria (cultivo o PCR en sangre).'},
@@ -332,23 +329,22 @@ traps:[
  {s:'Un hemocultivo negativo al 5.º día descarta la enfermedad.',v:0,e:'Leptospira crece muy lento.'},
  {s:'La IgG anti-Leptospira es protectora.',v:0,e:'No son anticuerpos protectores.'},
  {s:'Desde la 2.ª semana conviene pedir urocultivo.',v:1,e:'Correcto: desde el día 10–14 hay leptospiruria.'},
- {s:'La MAT usa leptospiras vivas de distintos serogrupos.',v:1,e:'Correcto, y el suero se enfrenta en diluciones (se informa el título).'}],
-failed:[{p:34,t:'Muestras que confirman: sangre (1.ª semana), suero con MAT y orina (desde la 2.ª). Nunca biopsia intestinal.'}]},
+ {s:'La MAT usa leptospiras vivas de distintos serogrupos.',v:1,e:'Correcto, y el suero se enfrenta en diluciones (se informa el título).'}]},
 
 {id:'itu',name:'ITU',short:'Urocultivo',color:'#d4a017',
 key:'El urocultivo es un recuento (UFC/ml), y el punto de corte depende de cómo se tomó la orina. Diagnóstico = clínica + sedimento patológico + recuento significativo de un germen compatible.',
 bug:'Vía ascendente (la más frecuente): E. coli uropatógena (fimbrias P → pielonefritis), otras enterobacterias, S. saprophyticus. Vía hematógena (rara): S. aureus, Candida, M. tuberculosis.',
 scen:[
  {t:'Chorro medio (paciente que colabora)',a:'Significativo: ≥ 100.000 UFC/ml (10⁵) de un germen compatible.',w:'Mujer joven sintomática, sin sonda y con sedimento patológico: alcanza ≥ 1.000 UFC/ml. No hace falta que sea la primera orina del día: basta con más de 3 h de retención. Se descarta el primer chorro.'},
- {t:'Paciente con sonda vesical',a:'Punción aséptica del puerto de muestreo. Significativo: > 1.000 UFC/ml + clínica.',w:'NUNCA de la bolsa ni abriendo la unión sonda-tubuladura. Si la sonda lleva mucho tiempo, se recambia y se toma del catéter nuevo (tus apuntes dicen > 2 semanas en un lugar y > 72 h en otro: chequealo).'},
- {t:'Punción suprapúbica (neonato o lactante grave, séptico, sedimento patológico con cultivo negativo)',a:'Cualquier recuento es significativo.',w:'La vejiga es estéril (tus apuntes mencionan ≥ 100 UFC/ml).'},
+ {t:'Paciente con sonda vesical',a:'Punción aséptica del puerto de muestreo. Significativo: > 1.000 UFC/ml + clínica.',w:'NUNCA de la bolsa ni abriendo la unión sonda-tubuladura. Si la sonda lleva mucho tiempo, se recambia y se toma del catéter nuevo (el corte para recambiarla se cita entre 72 h y 2 semanas según la fuente).'},
+ {t:'Punción suprapúbica (neonato o lactante grave, séptico, sedimento patológico con cultivo negativo)',a:'Cualquier recuento es significativo.',w:'La vejiga es estéril; suele tomarse como corte ≥ 100 UFC/ml.'},
  {t:'Al acecho (neonatos y lactantes)',a:'Útil, pero depende del operador.',w:'Contaminación de hasta un 20%.'},
  {t:'Más de 100.000 UFC/ml sin síntomas',a:'Bacteriuria asintomática.',w:'Mujer: 2 urocultivos seguidos con el mismo germen; hombre: 1. Se trata solo en embarazadas (tamizaje en las semanas 12–16), litiasis por ureolíticos, inmunosuprimidos, antes de procedimientos urológicos con sangrado y en el 1.er mes post trasplante renal.'},
  {t:'Sedimento patológico + urocultivo negativo',a:'Gram y Ziehl-Neelsen del sedimento.',w:'Pensar en micobacterias (TBC renal) o en Chlamydia (piuria o disuria con urocultivo negativo).'}],
 tech:[
  {n:'Fisicoquímico',d:'Proteínas, pH, densidad',k:'—',q:'cuali',u:'Orientativo',x:'Puede haber proteinuria y hematuria.'},
  {n:'Sedimento urinario',d:'Leucocitos (leucocituria, piocitos)',k:'Directo (microscopía)',q:'semi',u:'Orientativo clave',x:'10 ml a 2000 rpm por 10 min, en fresco a 40x. Patológico: > 5 leucocitos por campo (y < 10 células epiteliales).'},
- {n:'Urocultivo con ansa calibrada',d:'Bacterias (UFC/ml)',k:'Directo',q:'semi',u:'Diagnóstico',x:'Se siembra la orina SIN centrifugar en CLDE, agar sangre, MacConkey o Levine. Tus apuntes lo llaman semicuantitativo.'},
+ {n:'Urocultivo con ansa calibrada',d:'Bacterias (UFC/ml)',k:'Directo',q:'semi',u:'Diagnóstico',x:'Se siembra la orina SIN centrifugar en CLDE, agar sangre, MacConkey o Levine. Para la cátedra es semicuantitativo.'},
  {n:'Gram de orina',d:'Bacterias',k:'Directo',q:'cuali',u:'No es de rutina',x:'1 bacteria por campo (1000x) ≈ más de 100.000 UFC/ml. Se hace en sepsis de foco urinario, con antibiótico previo o con sedimento patológico y cultivo negativo.'},
  {n:'Antibiograma',d:'Sensibilidad',k:'—',q:'cuali',u:'Siempre',x:'Se hace del cultivo (no de la muestra). Clave en pielonefritis, ITU complicada, recurrente o intrahospitalaria.'}],
 extra:'<h3>Identificar el germen en el cultivo</h3><table class="stack"><thead><tr><th>Germen</th><th>Lactosa (MacConkey)</th><th>Clave</th></tr></thead><tbody><tr><td><b>E. coli</b></td><td>Fermenta: colonias rosadas</td><td>Levine: verde metalizado. Oxidasa −.</td></tr><tr><td><b>Klebsiella</b></td><td>Fermenta: colonias mucosas</td><td>Inmóvil, capsulada. Oxidasa −.</td></tr><tr><td><b>Proteus</b></td><td>No fermenta: colonias transparentes</td><td>Swarming. Ureasa + → orina alcalina y cálculos.</td></tr><tr><td><b>Pseudomonas</b></td><td>No fermenta</td><td>No es enterobacteria. Oxidasa +.</td></tr></tbody></table>',
@@ -359,8 +355,7 @@ traps:[
  {s:'La bacteriuria asintomática se trata siempre.',v:0,e:'Solo en situaciones especiales (embarazo, por ejemplo).'},
  {s:'Proteus alcaliniza la orina por su ureasa.',v:1,e:'Correcto: libera amoníaco y favorece los cálculos.'},
  {s:'En la punción suprapúbica cualquier recuento es significativo.',v:1,e:'Correcto: la vejiga es estéril.'},
- {s:'En orina por punción de sonda, el corte es 100.000 UFC/ml.',v:0,e:'Es > 1.000 UFC/ml con clínica.'}],
-failed:[{p:12,t:'Sonda vesical: nunca abrir la unión catéter-tubuladura; corte de 1.000 UFC/ml.'}]},
+ {s:'En orina por punción de sonda, el corte es 100.000 UFC/ml.',v:0,e:'Es > 1.000 UFC/ml con clínica.'}]},
 
 {id:'hiv',name:'HIV',short:'VIH',color:'#c4314b',
 key:'Tamizaje (ELISA de 4.ª generación o test rápido) → se confirma con carga viral. En el bebé, siempre método directo.',
@@ -387,8 +382,7 @@ traps:[
  {s:'La carga viral es una técnica cualitativa.',v:0,e:'Es cuantitativa: copias de ARN por ml.'},
  {s:'El recuento de CD4 predice el daño que va a ocurrir.',v:0,e:'Al revés: la carga viral predice el daño; el CD4 muestra el que ya ocurrió.'},
  {s:'Carga viral indetectable = intransmisible por vía sexual.',v:1,e:'Correcto (< 40 copias/ml).'},
- {s:'Para tu cátedra, la TBC pulmonar es enfermedad marcadora de SIDA.',v:0,e:'En tus apuntes figura como relacionada, no como marcadora. Las formas extrapulmonares y diseminadas sí van con CD4 bajos.'}],
-failed:[{p:26,t:'Con CD4 bajos, las intradermorreacciones dan falsos negativos: el diagnóstico es directo.'}]},
+ {s:'La TBC pulmonar es enfermedad marcadora de SIDA.',v:0,e:'Para la Cátedra I es una enfermedad relacionada, no marcadora. Las formas extrapulmonares y diseminadas sí aparecen con CD4 bajos. Otras fuentes la cuentan como marcadora: seguí el criterio de tu cátedra.'}]},
 
 {id:'hep',name:'Hepatitis',short:'A · B · C · D · E',color:'#8a4b1f',
 key:'A y E: IgM = infección aguda. B: hay que leer el panel de marcadores. C: el anti-HCV dice que hubo contacto; el ARN dice si la infección está activa.',
@@ -413,7 +407,7 @@ subs:[
   scen:[{t:'Anti-HCV positivo',a:'Pedir ARN-HCV (RT-PCR).',w:'El anticuerpo persiste años aunque la infección se haya resuelto.'},{t:'Crónico con viremia recurrente',a:'Repetir la PCR si da negativa con alta sospecha.',w:'La viremia alterna entre detectable e indetectable: la PCR puede dar negativa según el momento.'},{t:'Tratamiento con antivirales de acción directa',a:'Carga viral antes, durante y al final del tratamiento.',w:'Objetivo: respuesta viral sostenida (indetectable 12 o 24 semanas después de terminar).'}],
   tech:[{n:'Anti-HCV (ELISA)',d:'Anticuerpos',k:'Indirecto',q:'cuali',u:'Tamizaje (contacto)',x:''},{n:'ARN-HCV (RT-PCR / carga viral)',d:'Genoma viral',k:'Directo',q:'cuanti',u:'Certeza + seguimiento',x:''},{n:'Genotipificación',d:'Genotipo',k:'Directo',q:'cuali',u:'Elegir el tratamiento',x:''}],
   traps:[{s:'Un anti-HCV positivo confirma una infección activa.',v:0,e:'Solo indica contacto: la actividad se confirma con ARN viral.'},{s:'La certeza de hepatitis C crónica es el ARN viral cuantificado.',v:1,e:'Correcto.'}]},
- {id:'D',name:'Hepatitis D',flag:1,bug:'⚑ No está en tus apuntes: dato estándar, verificalo con Microtour. Virus defectivo: necesita el HBsAg del VHB para infectar.',
+ {id:'D',name:'Hepatitis D',flag:1,bug:'Fuera del programa habitual de la cátedra: va como referencia. Virus defectivo: necesita el HBsAg del VHB para infectar.',
   key:'Solo existe en personas con HBsAg +. Coinfección (B y D a la vez) vs sobreinfección (portador crónico de B que adquiere D).',
   scen:[{t:'Coinfección B + D',a:'HBsAg + IgM anti-HBc + anti-HDV.',w:'La IgM anti-HBc + indica que la hepatitis B también es aguda.'},{t:'Sobreinfección en portador crónico de B',a:'HBsAg + con IgM anti-HBc negativa + anti-HDV / ARN-HDV.',w:'Es más grave y tiende a cronificar.'}],
   tech:[{n:'Anti-HDV (IgM / IgG)',d:'Anticuerpos',k:'Indirecto',q:'cuali',u:'Diagnóstico',x:''},{n:'ARN-HDV (PCR)',d:'Genoma viral',k:'Directo',q:'cuali',u:'Infección activa',x:''}],
@@ -422,8 +416,7 @@ subs:[
   key:'IgM anti-HEV = aguda. IgG = pasada. El ARN en heces o sangre no es de rutina (sí, para la forma crónica del inmunosuprimido).',
   scen:[{t:'Hepatitis aguda + carne de cerdo mal cocida',a:'IgM anti-HEV.',w:'Cuadro autolimitado; la excreción fecal va desde 1 semana antes hasta 2 semanas después de los síntomas.'},{t:'Trasplantado con transaminasas altas persistentes',a:'ARN-HEV (más de 6 meses = crónica).',w:'El genotipo 3 cronifica en inmunosuprimidos.'}],
   tech:[{n:'IgM anti-HEV',d:'Anticuerpos',k:'Indirecto',q:'cuali',u:'Aguda',x:''},{n:'IgG anti-HEV',d:'Anticuerpos',k:'Indirecto',q:'cuali',u:'Pasada',x:''},{n:'ARN-HEV (heces / sangre)',d:'Genoma viral',k:'Directo',q:'cuali',u:'No de rutina',x:''}],
-  traps:[{s:'La hepatitis E es exclusivamente aguda.',v:0,e:'El genotipo 3 puede cronificar en inmunosuprimidos.'},{s:'La hepatitis E puede ser fulminante en embarazadas.',v:1,e:'Correcto, sobre todo en el 3.er trimestre (genotipos 1 y 2).'}]}],
-failed:[{p:9,t:'Hepatitis A aguda = IgM (método indirecto). B crónica = HBsAg más de 6 meses.'},{p:35,t:'HBcAg = cápside; no se mide en suero.'},{p:43,t:'Infección oculta = HBsAg − con ADN +.'},{p:37,t:'La hepatitis E no es exclusivamente aguda.'}]}
+  traps:[{s:'La hepatitis E es exclusivamente aguda.',v:0,e:'El genotipo 3 puede cronificar en inmunosuprimidos.'},{s:'La hepatitis E puede ser fulminante en embarazadas.',v:1,e:'Correcto, sobre todo en el 3.er trimestre (genotipos 1 y 2).'}]}]}
 ];
 /* Fundamento de cada técnica. ex = exclusiva de ese agente; ex2 = aclaración de dónde más se usa */
 const EX={
@@ -613,8 +606,8 @@ const BRU_MORE=`<div class="hist">
 <p>En <b>1905</b>, <b>Themistocles Zammit</b>, miembro maltés de la comisión que dirigía Bruce, demostró que el vehículo era la <b>leche de cabra</b>: sacarla de la dieta de los soldados hizo caer los casos de golpe. Por eso la especie de cabras y ovejas quedó como <b>B. melitensis</b>, y por eso los lácteos sin pasteurizar siguen siendo el dato epidemiológico número uno.</p></div>
 <div><h4>La tríada clínica</h4>
 <div class="tri"><span>Fiebre ondulante<small>2 días con fiebre, 2 sin</small></span><span>Sudoración profusa<small>sobre todo nocturna</small></span><span>Artralgias<small>y dolores osteoarticulares</small></span></div>
-<p class="mini">Esa es la tríada <b>clínica</b>. Si en clase usaron "tríada" para otra cosa, puede ser el <b>trípode diagnóstico</b> que figura en tus apuntes para todas las antropozoonosis: <b>epidemiología + clínica + diagnóstico microbiológico</b>, donde el microbiológico es el de certeza. Chequealo.</p>
-<h4 style="margin-top:14px">Especie según el huésped <span class="mini">(tus apuntes lo marcan como pregunta de examen)</span></h4>
+<p class="mini">Esa es la tríada <b>clínica</b>. Ojo con no confundirla con el <b>trípode diagnóstico</b>, que vale para todas las antropozoonosis: <b>epidemiología + clínica + diagnóstico microbiológico</b>, donde el microbiológico es el de certeza.</p>
+<h4 style="margin-top:14px">Especie según el huésped <span class="mini">(pregunta clásica de examen)</span></h4>
 <table class="stack"><thead><tr><th>Especie</th><th>Huésped</th><th>Colonia</th></tr></thead><tbody>
 <tr><td><b>B. melitensis</b></td><td>Cabra y oveja</td><td>Lisa (Ag O +)</td></tr>
 <tr><td><b>B. abortus</b></td><td>Vaca</td><td>Lisa (Ag O +)</td></tr>
@@ -774,7 +767,7 @@ function tech(pref,list){
   return `<div class="tc ${e.ex?'excl':''} ${open?'open':''}"><h4>${esc(x.n)}${e.ex?`<span class="tag t-ex">${esc(e.ex)}</span>`:''}${e.ex2?`<span class="tag t-ex2">${esc(e.ex2)}</span>`:''}</h4>
   <div class="badges"><span class="tag t-k">${esc(x.k)}</span><span class="tag q-${x.q}">${QL[x.q]}</span><span class="tag t-u">${esc(x.u)}</span><span class="tag t-ex2">Detecta: ${esc(x.d)}</span></div>
   ${x.x?`<p class="x">${esc(x.x)}</p>`:''}
-  ${e.f?`<button class="fbtn" data-f="${k}">¿Cómo funciona?</button><div class="fund">${esc(e.f)}${e.img?figures(e.img):''}</div>`:''}</div>`}).join('')}</div>`;
+  ${e.img?figures(e.img):''}${e.f?`<button class="fbtn" data-f="${k}">¿Cómo funciona?</button><div class="fund">${esc(e.f)}</div>`:''}</div>`}).join('')}</div>`;
 }
 function traps(pref,list){return `<div class="traps">${list.map((x,i)=>{const k=pref+i,a=st.ans[k],picked=st.ans['p'+k],cls=a===undefined?'':(a?'ok':'bad');
  return `<div class="tr ${cls}"><div>${esc(x.s)}</div><div class="vf"><button data-tr="${k}" data-v="1" ${a!==undefined?'disabled':''} class="${picked===1?'pick':''}" aria-label="Verdadero">V</button><button data-tr="${k}" data-v="0" ${a!==undefined?'disabled':''} class="${picked===0?'pick':''}" aria-label="Falso">F</button></div><div class="e"><b>${a?'¡Bien!':'No.'} Era ${x.v?'verdadera':'falsa'}.</b>${esc(x.e)}</div></div>`}).join('')}</div>`}
@@ -812,7 +805,7 @@ function render(){
  if(st.ag==='gen'){document.getElementById('view').innerHTML=renderGen();return}
  const a=AG.find(x=>x.id===st.ag);let h='',o=a,pref=a.id;
  if(a.subs){const sid=st.sub[a.id]||'B';o=a.subs.find(s=>s.id===sid);pref=a.id+o.id}
- h+=`<section class="card" id="agHead"><div class="ag-h">${icon(a)}<div><h2>${esc(a.subs?o.name:a.name)}</h2><p class="bug">${esc(o.bug||a.bug)}</p></div></div>${a.subs?`<div class="sub" style="margin-top:16px">${a.subs.map(s=>`<button class="pill" data-sub="${s.id}" aria-pressed="${s.id===o.id}">${s.id}${s.flag?' ⚑':''}</button>`).join('')}</div>`:''}<div class="key" id="keyline">${esc(o.key||a.key)}</div></section>`;
+ h+=`<section class="card" id="agHead"><div class="ag-h">${icon(a)}<div><h2>${esc(a.subs?o.name:a.name)}</h2><p class="bug">${esc(o.bug||a.bug)}</p></div></div>${a.subs?`<div class="sub" style="margin-top:16px">${a.subs.map(s=>`<button class="pill" data-sub="${s.id}" aria-pressed="${s.id===o.id}">${s.id}</button>`).join('')}</div>`:''}<div class="key" id="keyline">${esc(o.key||a.key)}</div></section>`;
  if(a.id==='bru')h+=section('Fiebre de Malta, Bruce y la tríada','De dónde sale el nombre y qué tres cosas se preguntan siempre.',BRU_MORE);
  if(o.tl)h+=section('Línea de tiempo: ¿qué es positivo y cuándo?','Mové el control: cambia la etapa, lo que da positivo y qué conviene pedir.',timeline(pref,o.tl),'tlsec');
  const alg=a.subs?ALGOH[o.id]:ALGO[a.id];
@@ -821,7 +814,6 @@ function render(){
  if(o.scen)h+=section('Casos: ¿qué pido?','Respondé antes de mostrar la respuesta.',scen(pref,o.scen));
  h+=section('Técnicas','Cada una con su fundamento. Las marcadas en rosa no se usan para ningún otro agente.',tech(pref,o.tech)+(o.extra||''),'techsec');
  h+=section('Trampas de choice: ¿verdadera o falsa?','Cambian una palabra y eso es lo que está mal. Respondé y justificá.',traps(pref,o.traps),'trapsec');
- if(a.failed&&a.failed.length)h+=section('Lo que ya fallaste de este tema','De tus preguntas falladas de El Preguntero.',`<div class="fail">${a.failed.map(f=>`<div><b>P${f.p}</b>${esc(f.t)}</div>`).join('')}</div>`);
  h+=ASK;
  document.getElementById('view').innerHTML=h;
 }
