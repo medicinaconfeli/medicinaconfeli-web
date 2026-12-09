@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Examen físico respiratorio</title>
+<meta name="claude:search" content="Guía interactiva del examen físico respiratorio para estudiantes de medicina: inspección, palpación, percusión y auscultación en orden, con un tórax dibujado que marca las zonas. Incluye sonidos de auscultación y percusión, una matriz de síndromes pleuropulmonares y un modo de casos para practicar. Se parece a una lámina de semiología interactiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clínico, claro, de lámina de semiología.
+   IDEA: la lámina del tórax que se pinta según lo que examinás.
+   PICTURE: tórax anterior/posterior con zonas por campo pulmonar.
+   COLOUR and TYPE: blanco, azul profundo, coral para lo patológico; Instrument Sans.
+   LAYOUT: pestañas arriba, tórax fijo a un lado y contenido al otro; se apila en móvil. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1b26);--ink:light-dark(#10202c,#e6eef4);--mut:light-dark(#566874,#9fb2bf);--line:light-dark(#d9e2e8,#24384a);--deep:light-dark(#0b3d5c,#7cc0e8);--soft:light-dark(#eaf3f9,#132a3b);--acc:light-dark(#d9482b,#ff8a6e);--accs:light-dark(#fdebe6,#3a1f1a);--ok:light-dark(#1f7a4d,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff}
+:root[data-theme=dark] header,header{color:light-dark(#fff,#0d1b26)}
+header .band{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-bottom:0}
+header h1{font-size:clamp(28px,4vw,44px);font-weight:700}
+header p{margin:6px 0 0;opacity:.85;font-size:15px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:inherit;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px}
+nav a[aria-current=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header><div class="band">
+<div><h1>Examen físico respiratorio</h1><p>Inspección → palpación → percusión → auscultación, con el tórax a la vista.</p></div>
+<nav aria-label="Modos"><a href="#guiado">Examen guiado</a><a href="#sindromes">Armá el síndrome</a><a href="#caso">Caso al azar</a></nav>
+</div></header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:clamp(20px,3vw,40px);max-width:1240px;margin:0 auto}
+@media(max-width:820px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.chest{position:sticky;top:12px;align-self:start}
+@media(max-width:820px){.chest{position:static}#torso{max-width:260px;margin:0 auto}}
+.view{display:flex;gap:6px;margin-bottom:8px}
+.pill{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.pill[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:var(--bg)}
+#torso{width:100%;height:auto;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+#zoneNote{font-size:14px;margin-top:8px;min-height:44px;padding:10px 12px;border-radius:10px;background:var(--soft)}
+</style>
+<main class="band"><div class="wrap">
+<aside class="chest" aria-label="Tórax">
+<div class="view"><button class="pill" id="vAnt" aria-pressed="false">Anterior</button><button class="pill" id="vPost" aria-pressed="true">Posterior</button></div>
+<svg id="torso" viewBox="0 0 300 340" role="img" aria-label="Tórax con zonas pulmonares"></svg>
+<div class="legend" id="legend"></div>
+<div id="zoneNote">Tocá una zona del tórax o una maniobra.</div>
+</aside>
+
+<section id="content" aria-live="polite">
+<style>
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.step{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:600}
+.step[aria-pressed=true]{background:var(--soft);border-color:var(--deep);color:var(--deep)}
+.card{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;background:var(--bg)}
+.card.on{border-color:var(--deep);box-shadow:0 0 0 2px var(--deep) inset}
+.card h3{font-size:18px;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 12px;font-size:15px;margin-top:6px}
+.row b{color:var(--mut);font-weight:600}
+.ab{color:var(--acc)}
+.snd{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.snd button{border:1px solid var(--deep);background:var(--soft);color:var(--deep);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600}
+.snd button.playing{background:var(--deep);color:var(--bg)}
+.hint{font-size:13px;color:var(--mut)}
+.nextbar{display:flex;justify-content:space-between;gap:8px;margin-top:8px}
+.nextbar button{border:0;background:var(--deep);color:var(--bg);border-radius:10px;padding:12px 18px;min-height:44px;font-weight:600}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:6px}
+.lead{color:var(--mut);margin:0 0 14px}
+</style>
+<div id="pane"></div>
+</section>
+</div></main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+footer p{max-width:1240px;margin:0 auto 6px}
+</style>
+<footer class="band"><p>Contenido basado en el Argente (semiología del aparato respiratorio). Sonidos de auscultación: video "Auscultación pulmonar: ruidos normales y anormales" de Área Galénica. Los sonidos de percusión son aproximados, generados en el navegador.</p><p>Material de estudio de @medicinaconfeli.</p></footer>
+
+<script>
+{
+/* ---------- datos ---------- */
+const AUD={murmullo:'/semio/examenrespiratorio/audio/murmullo.mp3',estridor:'/semio/examenrespiratorio/audio/estridor.mp3',frote:'/semio/examenrespiratorio/audio/frote.mp3',crepitantes:'/semio/examenrespiratorio/audio/crepitantes.mp3',roncus:'/semio/examenrespiratorio/audio/roncus.mp3'};
+const AUDN={murmullo:'Murmullo vesicular',estridor:'Estridor',frote:'Frote pleural',crepitantes:'Crepitantes (velcro)',roncus:'Roncus'};
+const PERC={sonoro:'Sonoridad normal',mate:'Matidez',submate:'Submatidez',timpanico:'Timpanismo',hipersonoro:'Hipersonoridad'};
+const COL={sonoro:'#9fd0ea',mate:'#8a6a5c',submate:'#c7a596',timpanico:'#f2c14e',hipersonoro:'#7fd6b2',vv_up:'#e07a5f',vv_down:'#5b7c99',sel:'#d9482b'};
+/* zonas: id, vista, lado (D/I del paciente), nivel */
+const ZONES=['vert','med','base'];
+const STEPS=[
+{n:'Inspección',items:[
+{t:'Preparación y posición',how:'Paciente sentado, torso descubierto, buena luz. Médico a la derecha. Comparar siempre ambos hemitórax.',norm:'Tórax simétrico, sin cicatrices ni lesiones.',abn:'Asimetrías, abombamiento (derrame, neumotórax), retracción (atelectasia, fibrosis).',z:['all']},
+{t:'Forma del tórax',how:'Mirá de frente, de perfil y de atrás.',norm:'Diámetro transverso mayor que el anteroposterior.',abn:'Tonel (enfisema), quilla o carena, zapatero (acanalado), cifoescoliosis.',z:['all']},
+{t:'Tipo, frecuencia, profundidad y ritmo',how:'Contá la FR un minuto sin que el paciente lo note.',norm:'FR ≈ 18/min (12 a 24). Costoabdominal en el hombre, costal superior en la mujer.',abn:'Taquipnea, bradipnea; hipopnea o batipnea; Kussmaul (acidosis), Cheyne-Stokes, Biot.',z:['all']},
+{t:'Signos de dificultad respiratoria',how:'Buscá tiraje, músculos accesorios, aleteo nasal, labios fruncidos, cianosis e hipocratismo digital.',norm:'Ausentes.',abn:'Tiraje y accesorios (insuficiencia respiratoria, obstrucción); hipocratismo (fibrosis, bronquiectasias, cáncer).',z:['all']}]},
+{n:'Palpación',items:[
+{t:'Expansión de vértices',how:'De frente o desde atrás: manos sobre las fosas supraclaviculares, pulgares juntos. Inspiración profunda.',norm:'Ambas manos se elevan igual.',abn:'Disminución del lado afectado (condensación, derrame, fibrosis de vértice, TBC).',z:['vert']},
+{t:'Expansión de bases',how:'Desde atrás: manos en las bases, pulgares paralelos a la columna con un pliegue de piel. Inspiración profunda.',norm:'Los pulgares se separan simétricamente.',abn:'Menor separación del lado enfermo; bilateral en enfisema.',z:['base']},
+{t:'Vibraciones vocales',how:'Palma o borde cubital, comparando simétricamente de arriba abajo mientras dice "treinta y tres".',norm:'Perceptibles y simétricas.',abn:'Aumentadas: condensación. Disminuidas o abolidas: derrame, neumotórax, atelectasia, enfisema.',z:['vert','med','base']},
+{t:'Elasticidad, puntos dolorosos y tráquea',how:'Comprimí el tórax, palpá espacios intercostales y la posición de la tráquea en el hueco supraesternal.',norm:'Tórax elástico, indoloro, tráquea centrada.',abn:'Tráquea al lado sano (derrame masivo, neumotórax a tensión) o hacia el lado enfermo (atelectasia).',z:['all']}]},
+{n:'Percusión',items:[
+{t:'Técnica dígito-digital',how:'Dedo medio izquierdo apoyado firme en el espacio intercostal (plesímetro); golpe seco de muñeca con el dedo medio derecho (percutor). Comparar lado a lado.',norm:'Sonoridad pulmonar en ambos campos.',abn:'Matidez, submatidez, timpanismo o hipersonoridad según el síndrome.',z:['vert','med','base'],p:['sonoro','mate','submate','timpanico','hipersonoro']},
+{t:'Percusión de la columna',how:'Percutí las apófisis espinosas de arriba abajo.',norm:'Columna sonora.',abn:'Columna mate: signo cardinal del derrame pleural (el resto de los síndromes respeta la sonoridad).',z:['col'],p:['sonoro','mate']},
+{t:'Excursión de bases',how:'Marcá el límite inferior de sonoridad en espiración y en inspiración profundas.',norm:'Las bases descienden unos 4 a 6 cm.',abn:'Disminuida: enfisema (bases bajas y quietas), derrame, parálisis diafragmática.',z:['base']},
+{t:'Campos de Krönig',how:'Percutí el vértice de medial a lateral sobre el trapecio.',norm:'Banda sonora de 4 a 6 cm sobre cada vértice.',abn:'Estrechada en lesiones de vértice (TBC, fibrosis, tumor).',z:['vert']}]},
+{n:'Auscultación',items:[
+{t:'Técnica',how:'Diafragma del estetoscopio, paciente con la boca abierta respirando profundo. De arriba abajo, comparando en espejo.',norm:'Ruidos simétricos.',abn:'Asimetría de intensidad o ruidos agregados.',z:['vert','med','base']},
+{t:'Murmullo vesicular',how:'Sobre los campos pulmonares periféricos.',norm:'Suave, de baja frecuencia, en toda la inspiración y el comienzo de la espiración.',abn:'Disminuido o abolido: derrame, neumotórax, atelectasia, enfisema.',z:['vert','med','base'],a:['murmullo']},
+{t:'Respiración broncovesicular y laringotraqueal',how:'Broncovesicular entre las escápulas y en el 1.º y 2.º espacio paraesternal; laringotraqueal sobre la tráquea.',norm:'Solo en esas zonas.',abn:'Si aparece en la periferia es soplo tubario (condensación).',z:['med']},
+{t:'Ruidos agregados',how:'Prestá atención al momento del ciclo y si cambian con la tos.',norm:'Ausentes.',abn:'Crepitantes (fin de inspiración, no cambian con la tos), subcrepitantes, sibilancias, roncus (cambian con la tos), frote pleural, estridor.',z:['vert','med','base'],a:['crepitantes','roncus','frote','estridor']},
+{t:'Auscultación de la voz',how:'Pedí "treinta y tres" en voz alta y susurrada.',norm:'Voz apagada, sin palabras claras.',abn:'Broncofonía y pectoriloquia áfona (condensación); egofonía en el borde superior del derrame.',z:['vert','med','base']}]}
+];
+/* síndromes: lado afectado derecho, zonas y percusión */
+const SYN=[
+{id:'cond',n:'Condensación',key:'VV aumentadas + soplo tubario',zone:['med','base'],perc:'mate',vv:'up',col:false,
+f:{I:'Disminución de la expansión del lado afectado',P:'Vibraciones vocales aumentadas',Pe:'Matidez o submatidez; columna sonora',A:'Soplo tubario, crepitantes, broncofonía y pectoriloquia áfona'},snd:['crepitantes']},
+{id:'derr',n:'Derrame pleural',key:'Columna mate + VV abolidas',zone:['base','med'],perc:'mate',vv:'down',col:true,
+f:{I:'Disminución de la expansión; abombamiento y tráquea al lado sano si es masivo',P:'Vibraciones vocales disminuidas o abolidas',Pe:'Matidez con curva de Damoiseau; columna mate; triángulos de Garland y Grocco',A:'Murmullo abolido; soplo pleurítico y egofonía en el borde superior; frote al inicio o en la resolución'},snd:['frote']},
+{id:'neum',n:'Neumotórax',key:'Timpanismo + VV y murmullo abolidos',zone:['vert','med','base'],perc:'timpanico',vv:'down',col:false,
+f:{I:'Hemitórax abombado y quieto; tráquea al lado sano si es a tensión',P:'Vibraciones vocales abolidas',Pe:'Timpanismo o hipersonoridad',A:'Murmullo abolido; soplo anfórico si hay fístula'},snd:[]},
+{id:'atel',n:'Atelectasia',key:'Matidez + VV abolidas + tráquea hacia el lado enfermo',zone:['med','base'],perc:'mate',vv:'down',col:false,
+f:{I:'Retracción del hemitórax; tráquea desviada hacia el mismo lado',P:'Vibraciones vocales disminuidas o abolidas',Pe:'Matidez',A:'Murmullo abolido, sin soplo si el bronquio está ocluido'},snd:[]},
+{id:'enf',n:'Enfisema / obstructivo',key:'Hipersonoridad bilateral + tórax en tonel',zone:['vert','med','base'],perc:'hipersonoro',vv:'down',col:false,bil:true,
+f:{I:'Tórax en tonel, músculos accesorios, labios fruncidos, espiración prolongada',P:'Expansión y vibraciones vocales disminuidas en forma bilateral',Pe:'Hipersonoridad bilateral; bases descendidas con poca excursión',A:'Murmullo disminuido, espiración prolongada; sibilancias y roncus'},snd:['roncus']},
+{id:'cav',n:'Cavitario',key:'Soplo cavernoso o anfórico',zone:['vert'],perc:'timpanico',vv:'up',col:false,
+f:{I:'Variable; frecuente en vértices',P:'Vibraciones vocales aumentadas alrededor de la cavidad',Pe:'Timpanismo localizado si la cavidad es grande y superficial',A:'Soplo cavernoso o anfórico, pectoriloquia, gorgoteo'},snd:[]},
+{id:'inter',n:'Intersticial (fibrosis)',key:'Crepitantes tipo velcro bibasales + hipocratismo',zone:['base'],perc:'submate',vv:'n',col:false,bil:true,
+f:{I:'Taquipnea, expansión disminuida bilateral, hipocratismo digital',P:'Vibraciones vocales normales o aumentadas',Pe:'Normal o submatidez en las bases',A:'Crepitantes finos tipo velcro, bibasales, al final de la inspiración'},snd:['crepitantes']}
+];
+const FIND=[
+{id:'vvup',t:'Vibraciones vocales aumentadas',s:['cond','cav','inter']},
+{id:'vvdown',t:'Vibraciones vocales disminuidas o abolidas',s:['derr','neum','atel','enf']},
+{id:'mate',t:'Matidez',s:['cond','derr','atel']},
+{id:'colmate',t:'Columna mate',s:['derr']},
+{id:'timp',t:'Timpanismo localizado',s:['neum','cav']},
+{id:'hiper',t:'Hipersonoridad bilateral',s:['enf']},
+{id:'tubario',t:'Soplo tubario',s:['cond']},
+{id:'egof',t:'Egofonía / soplo pleurítico',s:['derr']},
+{id:'mvab',t:'Murmullo abolido',s:['derr','neum','atel']},
+{id:'trqsano',t:'Tráquea hacia el lado sano',s:['derr','neum']},
+{id:'trqenf',t:'Tráquea hacia el lado enfermo',s:['atel']},
+{id:'velcro',t:'Crepitantes tipo velcro bibasales',s:['inter']},
+{id:'tonel',t:'Tórax en tonel',s:['enf']},
+{id:'anf',t:'Soplo anfórico o cavernoso',s:['cav','neum']}
+];
+
+/* ---------- tórax ---------- */
+const svg=document.getElementById('torso');
+let view='post',paint={},note='';
+const ZG={vert:[60,110],med:[110,190],base:[190,265]};
+function zoneRect(side,lvl){const y=ZG[lvl];const xL=side==='I'?(view==='post'?62:158):(view==='post'?158:62);return {x:xL,y:y[0],w:80,h:y[1]-y[0]}}
+/* en posterior el lado izquierdo del paciente queda a la izquierda del dibujo */
+function drawTorso(){
+let h='<path d="M150 18c-14 0-22 10-22 22v8c-30 4-62 10-78 26-14 14-18 40-18 70v190h236V144c0-30-4-56-18-70-16-16-48-22-78-26v-8c0-12-8-22-22-22z" fill="var(--soft)" stroke="var(--line)" stroke-width="2"/>';
+for(const s of ['D','I'])for(const l of ZONES){const r=zoneRect(s,l),k=s+l,c=paint[k];
+h+=`<rect data-z="${k}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h-4}" rx="${l==='vert'?30:10}" fill="${c||'var(--bg)'}" stroke="var(--deep)" stroke-opacity=".35" stroke-width="1.2" style="cursor:pointer"/>`}
+if(view==='post'){h+=`<rect data-z="col" x="143" y="52" width="14" height="230" rx="7" fill="${paint.col||'var(--line)'}" stroke="var(--deep)" stroke-opacity=".35" style="cursor:pointer"/>`;}
+else{h+=`<rect x="144" y="52" width="12" height="70" rx="6" fill="var(--line)"/><text x="150" y="140" text-anchor="middle" font-size="11" fill="var(--mut)">esternón</text>`}
+h+=`<text x="${view==='post'?102:198}" y="300" text-anchor="middle" font-size="12" fill="var(--mut)">izquierdo</text><text x="${view==='post'?198:102}" y="300" text-anchor="middle" font-size="12" fill="var(--mut)">derecho</text>`;
+h+=`<text x="150" y="325" text-anchor="middle" font-size="12" fill="var(--mut)">${view==='post'?'Vista posterior':'Vista anterior'}</text>`;
+svg.innerHTML=h;}
+const ZN={vert:'vértice',med:'campo medio',base:'base'};
+svg.addEventListener('click',e=>{const z=e.target.dataset&&e.target.dataset.z;if(!z)return;
+const lbl=z==='col'?'Columna':(ZN[z.slice(1)]+' '+(z[0]==='D'?'derecha':'izquierda'));
+const nrm=z==='col'?'Normal: columna sonora a la percusión.':z.endsWith('vert')?'Normal: sonoridad, campos de Krönig de 4 a 6 cm, murmullo vesicular.':z.endsWith('base')?'Normal: sonoridad hasta el límite inferior, excursión de 4 a 6 cm, murmullo vesicular.':'Normal: sonoridad y murmullo vesicular; broncovesicular entre las escápulas.';
+setNote('<b>'+lbl+'.</b> '+(note||nrm));});
+function setNote(t){document.getElementById('zoneNote').innerHTML=t}
+function setView(v){view=v;document.getElementById('vAnt').setAttribute('aria-pressed',v==='ant');document.getElementById('vPost').setAttribute('aria-pressed',v==='post');drawTorso()}
+document.getElementById('vAnt').onclick=()=>setView('ant');document.getElementById('vPost').onclick=()=>setView('post');
+function legend(items){document.getElementById('legend').innerHTML=items.map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).join('')}
+
+/* ---------- sonido ---------- */
+let ac=null,cur=null,curBtn=null;
+function stopAll(){if(cur){cur.pause();cur.currentTime=0;cur=null}if(curBtn){curBtn.classList.remove('playing');curBtn=null}}
+function playClip(k,btn){if(curBtn===btn){stopAll();return}stopAll();const a=new Audio(AUD[k]);cur=a;curBtn=btn;btn.classList.add('playing');a.onended=stopAll;a.play().catch(()=>{stopAll();setNote('No se pudo reproducir el audio en este navegador.')})}
+function perc(type){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+const P={sonoro:[110,.45,350,.6],hipersonoro:[80,.7,260,.7],timpanico:[220,.55,900,.5],submate:[160,.16,700,.35],mate:[200,.07,900,.25]}[type];
+const t=ac.currentTime;for(let i=0;i<2;i++){const t0=t+i*0.55;
+const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(P[0]*(type==='timpanico'?1:1.2),t0);o.frequency.exponentialRampToValueAtTime(P[0],t0+.05);
+g.gain.setValueAtTime(P[3],t0);g.gain.exponentialRampToValueAtTime(.001,t0+P[1]);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+P[1]+.05);
+const n=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate),d=b.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.exp(-j/(ac.sampleRate*.012));
+n.buffer=b;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=P[2];const ng=ac.createGain();ng.gain.value=.5;n.connect(f).connect(ng).connect(ac.destination);n.start(t0);}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-p]');if(!b)return;if(b.dataset.a)playClip(b.dataset.a,b);else perc(b.dataset.p)});
+const sndBtns=(a=[],p=[])=>(a.length||p.length)?`<div class="snd">${a.map(k=>`<button data-a="${k}">▶ ${AUDN[k]}</button>`).join('')}${p.map(k=>`<button data-p="${k}">▶ ${PERC[k]}</button>`).join('')}</div>`:'';
+
+/* ---------- modo guiado ---------- */
+let st=0,it=0;
+function paintItem(z){paint={};note='';const all=z.includes('all');
+for(const s of ['D','I'])for(const l of ZONES)if(all||z.includes(l))paint[s+l]='var(--soft2,#bfe0f2)';
+if(z.includes('col'))paint.col=COL.sel;legend([['#bfe0f2','Zona a examinar'],[COL.sel,'Columna']]);drawTorso()}
+function guided(){const S=STEPS[st];
+let h=`<h2>${st+1}. ${S.n}</h2><p class="lead">Seguí el orden y compará siempre en espejo, lado a lado.</p><div class="steps" role="group" aria-label="Etapas">${STEPS.map((x,i)=>`<button class="step" data-st="${i}" aria-pressed="${i===st}">${i+1}. ${x.n}</button>`).join('')}</div>`;
+h+=S.items.map((x,i)=>`<article class="card${i===it?' on':''}" data-it="${i}" tabindex="0"><h3>${x.t}</h3><div class="row"><b>Cómo</b><span>${x.how}</span><b>Normal</b><span>${x.norm}</span><b>Patológico</b><span class="ab">${x.abn}</span></div>${sndBtns(x.a,x.p)}</article>`).join('');
+if(st===2)h+='<p class="hint">Los sonidos de percusión son una aproximación sintética para comparar timbre y duración.</p>';
+h+=`<div class="nextbar"><button id="prev" ${st===0?'disabled style="opacity:.4"':''}>← Anterior</button><button id="next">${st===3?'Ir a armá el síndrome →':'Siguiente: '+STEPS[st+1].n+' →'}</button></div>`;
+pane.innerHTML=h;paintItem(S.items[it].z);setNote('<b>'+S.items[it].t+'.</b> '+S.items[it].how);
+pane.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{st=+b.dataset.st;it=0;guided()});
+pane.querySelectorAll('[data-it]').forEach(c=>{const f=()=>{it=+c.dataset.it;pane.querySelectorAll('.card').forEach(k=>k.classList.toggle('on',k===c));paintItem(S.items[it].z);setNote('<b>'+S.items[it].t+'.</b> '+S.items[it].how)};c.addEventListener('click',e=>{if(!e.target.closest('button'))f()});c.addEventListener('keydown',e=>{if(e.key==='Enter')f()})});
+document.getElementById('prev').onclick=()=>{if(st>0){st--;it=0;guided();scrollTo(0,0)}};
+document.getElementById('next').onclick=()=>{if(st<3){st++;it=0;guided();scrollTo(0,0)}else location.hash='sindromes'};}
+
+/* ---------- modo síndromes ---------- */
+let sel='derr',marks=new Set();
+function paintSyn(s){paint={};note=`${s.n}: ${s.f.Pe.toLowerCase()}.`;const sides=s.bil?['D','I']:['D'];
+for(const sd of sides)for(const l of s.zone)paint[sd+l]=COL[s.perc];
+if(s.id==='derr'){paint.Dvert=COL.sonoro}
+paint.col=s.col?COL.mate:COL.sonoro;
+legend([[COL[s.perc],PERC[s.perc]],[COL.sonoro,'Sonoridad'],...(s.col?[[COL.mate,'Columna mate']]:[])]);drawTorso()}
+const css2=`<style>.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}.key{background:var(--accs);color:var(--acc);border-radius:10px;padding:10px 12px;font-weight:700;margin:8px 0 4px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:600}tr.sel td{background:var(--soft)}tr{cursor:pointer}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px}.checks label{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px;font-size:14px}
+.res div{display:grid;grid-template-columns:10em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin:4px 0}.res span.b{height:10px;border-radius:5px;background:var(--deep)}</style>`;
+function syndromes(){const s=SYN.find(x=>x.id===sel);
+let h=css2+`<h2>Armá el síndrome</h2><p class="lead">Elegí un síndrome para ver su huella en el tórax (lado derecho afectado), o marcá hallazgos abajo y fijate cuál encaja.</p>
+<div class="chips">${SYN.map(x=>`<button class="pill" data-s="${x.id}" aria-pressed="${x.id===sel}">${x.n}</button>`).join('')}</div>
+<article class="card on"><h3>${s.n}</h3><div class="key">Clave: ${s.key}</div><div class="row"><b>Inspección</b><span>${s.f.I}</span><b>Palpación</b><span>${s.f.P}</span><b>Percusión</b><span>${s.f.Pe}</span><b>Auscultación</b><span>${s.f.A}</span></div>${sndBtns(s.snd,[s.perc])}</article>
+<h3 style="font-size:18px;margin:18px 0 8px">Matriz comparativa</h3><div class="scroll"><table class="stack"><thead><tr><th>Síndrome</th><th>Vibraciones vocales</th><th>Percusión</th><th>Auscultación</th></tr></thead><tbody>
+${SYN.map(x=>`<tr data-s="${x.id}" class="${x.id===sel?'sel':''}"><td><b>${x.n}</b></td><td>${x.vv==='up'?'Aumentadas':x.vv==='down'?'Disminuidas o abolidas':'Normales o aumentadas'}</td><td>${PERC[x.perc]}${x.col?' + columna mate':''}</td><td>${x.f.A.split(';')[0]}</td></tr>`).join('')}</tbody></table></div>
+<h3 style="font-size:18px;margin:22px 0 8px">Al revés: marcá lo que encontraste</h3><div class="checks">${FIND.map(f=>`<label><input type="checkbox" data-f="${f.id}" ${marks.has(f.id)?'checked':''}> ${f.t}</label>`).join('')}</div><div class="res" id="res" style="margin-top:12px"></div>`;
+pane.innerHTML=h;paintSyn(s);rank();
+pane.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{sel=b.dataset.s;syndromes()});
+pane.querySelectorAll('[data-f]').forEach(c=>c.onchange=()=>{c.checked?marks.add(c.dataset.f):marks.delete(c.dataset.f);rank()});}
+function rank(){const r=document.getElementById('res');if(!marks.size){r.innerHTML='<p class="hint">Marcá al menos un hallazgo.</p>';return}
+const sc=SYN.map(s=>{let ok=0,bad=0;for(const m of marks){const f=FIND.find(x=>x.id===m);f.s.includes(s.id)?ok++:bad++}return {s,v:Math.max(0,Math.round(100*(ok-bad*.5)/marks.size))}}).sort((a,b)=>b.v-a.v);
+r.innerHTML=sc.map(x=>`<div><span>${x.s.n}</span><span class="b" style="width:${x.v}%"></span><span>${x.v}%</span></div>`).join('')}
+
+/* ---------- caso al azar ---------- */
+let cs=null,ans=null;
+function newCase(){cs=SYN[Math.floor(Math.random()*SYN.length)];ans=null;caso()}
+function caso(){if(!cs){cs=SYN[0]}
+const side=cs.bil?'ambos hemitórax':'el hemitórax derecho';
+let h=css2+`<h2>Caso al azar</h2><p class="lead">Leé los hallazgos y armá el síndrome. Después defendelo en voz alta: definición, mecanismo y diferenciales.</p>
+<article class="card"><h3>Paciente en sala</h3><div class="row"><b>Inspección</b><span>${cs.f.I}.</span><b>Palpación</b><span>${cs.f.P}.</span><b>Percusión</b><span>${cs.f.Pe.replace(/curva de Damoiseau|columna mate|triángulos de Garland y Grocco/g,'(…)')} en ${side}.</span><b>Auscultación</b><span>${cs.f.A.replace(/soplo tubario|egofonía|soplo anfórico|soplo cavernoso o anfórico/gi,'(…)')}.</span></div></article>
+<div class="chips">${SYN.map(x=>`<button class="pill" data-g="${x.id}" aria-pressed="${ans===x.id}">${x.n}</button>`).join('')}</div><div id="fb"></div>
+<div class="nextbar"><span></span><button id="nc">Otro caso →</button></div>`;
+pane.innerHTML=h;paint={};note='';legend([]);drawTorso();
+if(ans)feedback();
+pane.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{ans=b.dataset.g;pane.querySelectorAll('[data-g]').forEach(k=>k.setAttribute('aria-pressed',k===b));feedback()});
+document.getElementById('nc').onclick=newCase;}
+function feedback(){const ok=ans===cs.id;document.getElementById('fb').innerHTML=`<div class="card" style="border-color:${ok?'var(--ok)':'var(--acc)'}"><h3 style="color:${ok?'var(--ok)':'var(--acc)'}">${ok?'¡Correcto!':'No: es '+cs.n}</h3><p style="margin:0">Clave: <b>${cs.key}</b>.</p></div>`;paintSyn(cs);setNote('Así se ve en el tórax.')}
+
+/* ---------- rutas ---------- */
+const pane=document.getElementById('pane');
+function route(){const r=(location.hash||'#guiado').slice(1);document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+r));stopAll();
+if(r==='sindromes')syndromes();else if(r==='caso'){if(!cs)cs=SYN[Math.floor(Math.random()*SYN.length)];caso()}else guided();}
+addEventListener('hashchange',route);drawTorso();route();
+}
+</script>
+</body>
+</html>
