@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pares confundibles · Patología II · Medicina con Feli</title>
+<meta name="description" content="Los pares de entidades que el choice de Patología usa como distractores: membranosa vs membranoproliferativa, Crohn vs CU, epidural vs subdural y más. Fichas y quiz ¿A o B?">
+<meta property="og:title" content="Pares confundibles de Patología II">
+<meta property="og:description" content="25 pares que te van a poner como distractores. Fichas + quiz ¿A o B? Gratis, por @medicinaconfeli.">
+<meta name="theme-color" content="#232d49">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#232d49;--mut:#5d6680;--red:#d01c24;--reds:#fdecec;--soft:#eef2f8;--line:#e3e7ef;--ok:#1f7a4d;--oks:#e7f5ee;--a:#232d49;--b:#d01c24}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+h1,h2{font-family:Fraunces,serif;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.in{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:var(--ink);color:#fff;padding:22px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;opacity:.9}
+.top a{text-decoration:none;font-weight:600}
+.top a.ig{background:var(--red);padding:6px 12px;border-radius:999px}
+header h1{font-size:clamp(32px,7vw,52px);margin:18px 0 8px}
+header p{margin:0 0 18px;opacity:.85;max-width:60ch}
+.tabs{display:flex;gap:4px}
+.tabs button{background:none;border:0;color:#fff;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600;min-height:46px;opacity:.85}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:22px 0 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.search{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+/* fichas */
+.grid{display:grid;gap:14px}
+.pair{border:1.5px solid var(--line);border-radius:18px;overflow:hidden}
+.pair .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 16px;background:var(--soft);font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.cols{display:grid;grid-template-columns:1fr 1fr}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.side{padding:14px 16px}
+.side+.side{border-left:1.5px solid var(--line)}
+@media(max-width:640px){.side+.side{border-left:0;border-top:1.5px solid var(--line)}}
+.side h3{font-size:18px;margin-bottom:8px}
+.side.A h3{color:var(--a)}.side.B h3{color:var(--b)}
+.side ul{margin:0;padding-left:18px}
+.side li{margin:4px 0;font-size:15px}
+.tip{padding:12px 16px;border-top:1.5px dashed var(--line);font-size:15px}
+.tip b{color:var(--red)}
+.vs{font-family:Fraunces,serif;color:var(--red)}
+/* quiz */
+.qbox{max-width:640px;margin:0 auto}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
+.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.q{border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.q .lbl{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.q .feat{font-size:clamp(20px,4.6vw,26px);font-weight:700;margin:10px 0 18px;line-height:1.25}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;text-align:left;font-weight:600;min-height:54px;font-size:17px}
+.opt:hover{border-color:var(--ink)}
+.opt.good{border-color:var(--ok);background:var(--oks)}
+.opt.bad{border-color:var(--red);background:var(--reds)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
+.fb b.g{color:var(--ok)}.fb b.r{color:var(--red)}
+.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font-weight:700;min-height:52px}
+.end{text-align:center}
+.end .big{font-family:Fraunces,serif;font-size:64px;color:var(--red);line-height:1;margin:10px 0}
+.miss{text-align:left;margin:18px 0;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.miss li{margin:6px 0;font-size:15px}
+.cta{display:block;text-decoration:none;background:var(--red);color:#fff;border-radius:14px;padding:14px;font-weight:700;margin-top:10px}
+footer{border-top:1.5px solid var(--line);padding:22px 0 30px;font-size:14px;color:var(--mut)}
+footer a{font-weight:600;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="top"><a href="/">← Medicina con Feli</a><a class="ig" href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">@medicinaconfeli</a></div>
+  <h1>Pares confundibles <span style="opacity:.6">· Pato II</span></h1>
+  <p>El choice de Patología arma los distractores con entidades que suenan o se ven parecido. Acá están los pares, lado a lado, y un quiz para ver si ya los separás.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tQuiz" aria-selected="true">Quiz ¿A o B?</button>
+    <button role="tab" id="tFichas" aria-selected="false">Fichas</button>
+  </div>
+</div></header>
+
+<main><div class="in">
+  <div class="chips" id="chips" aria-label="Filtrar por bloque"></div>
+  <section id="vQuiz"></section>
+  <section id="vFichas" hidden>
+    <input class="search" id="q" type="search" placeholder="Buscar (ej.: subepitelial, JAK2, Prehn)…" aria-label="Buscar">
+    <div class="grid" id="grid"></div>
+  </section>
+</div></main>
+
+<footer><div class="in">
+  Hecho por <a href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">@medicinaconfeli</a> con el material que usé para el final de Patología II (UBA). Es un resumen para repasar: chequealo siempre con tu bibliografía y tu cátedra. ¿Encontraste un error? Escribime por Instagram.
+</div></footer>
+
+<script>
+const P=[
+{b:"Renal",a:["GN membranosa",["Síndrome nefrótico puro","Depósitos SUBEPITELIALES (del lado del podocito)","Púas (spikes) de la MB con tinción de plata","Anticuerpos anti-PLA2R en la forma primaria","Secundaria a tumores sólidos, LES (clase V) o fármacos"]],
+ B:["GN membranoproliferativa",["Patrón mixto: nefrítico + nefrótico","Doble contorno de la MB (imagen en «vía de tren»)","Depósitos SUBENDOTELIALES (tipo I)","Complemento bajo","Asociada a hepatitis C y crioglobulinemia"]],
+ t:"Membranosa: la membrana se engrosa, pero no prolifera nada. Membrano-PROLIFERATIVA: además proliferan las células y la MB se desdobla."},
+{b:"Renal",a:["GN postestreptocócica",["Aparece 1 a 3 SEMANAS después de una faringitis o un impétigo","Más típica en niños","C3 bajo que se normaliza en ~8 semanas","Jorobas (humps) subepiteliales en la ME","ASTO elevada"]],
+ B:["Nefropatía por IgA (Berger)",["Hematuria 1-2 DÍAS después (o durante) de una infección respiratoria","Complemento normal","Depósitos MESANGIALES de IgA","GN primaria más frecuente en el mundo","Episodios recurrentes de hematuria macroscópica"]],
+ t:"Mirá el intervalo: semanas → postestreptocócica; días o «mientras» (sinfaringítica) → IgA."},
+{b:"Renal",a:["Cambios mínimos",["Causa más frecuente de nefrótico en niños","Microscopía óptica NORMAL","En la ME: borramiento de pedicelos, sin depósitos","Proteinuria selectiva (sobre todo albúmina)","Excelente respuesta a corticoides"]],
+ B:["GEFS",["Esclerosis en algunos glomérulos y en parte de cada uno","Asociada a VIH, heroína, obesidad o pérdida de nefronas","Mala respuesta a corticoides","Proteinuria no selectiva","Suele progresar a insuficiencia renal crónica"]],
+ t:"Las dos son podocitopatías y las dos borran pedicelos: lo que separa es la MO normal y la respuesta a corticoides de cambios mínimos."},
+{b:"Renal",a:["Cilindros hemáticos",["Indican sangrado de origen glomerular","Típicos del síndrome nefrítico","Se acompañan de hematíes dismórficos (acantocitos)"]],
+ B:["Cilindros leucocitarios",["Indican inflamación del túbulo o del intersticio","Típicos de la pielonefritis aguda","También en la nefritis intersticial aguda por fármacos"]],
+ t:"Un cilindro se moldea en el túbulo: prueba que el problema está en el riñón. Por eso una cistitis da leucocitos, pero no cilindros leucocitarios."},
+{b:"Renal",a:["Síndrome nefrítico",["Proteinuria menor a 3,5 g/día","Hematuria con cilindros hemáticos","HTA y oliguria","Edema leve por retención de sodio"]],
+ B:["Síndrome nefrótico",["Proteinuria mayor a 3,5 g/día","Hipoalbuminemia","Hiperlipidemia y lipiduria (cruces de Malta)","Hipercoagulabilidad: trombosis de la vena renal"]],
+ t:"Nefrítico = inflamación (sangre, HTA). Nefrótico = colador roto (proteínas)."},
+{b:"Hemolinfoide",a:["Neoplasia mieloproliferativa",["Proliferación clonal de la médula ósea","Mutación JAK2 V617F (policitemia vera, trombocitemia, mielofibrosis)","Esplenomegalia"]],
+ B:["GN membranoproliferativa",["Enfermedad del glomérulo","Doble contorno de la membrana basal","Patrón nefrítico-nefrótico"]],
+ t:"Suenan casi igual y aparecen juntas como distractores: «mielo» es médula ósea; «membrano» es la membrana basal del glomérulo."},
+{b:"Digestivo",a:["Enfermedad de Crohn",["Afectación TRANSMURAL","Lesiones salteadas (en parches)","De la boca al ano; típico el íleon terminal","Granulomas no caseificantes","Fístulas, estenosis y mucosa en empedrado","El tabaco la empeora"]],
+ B:["Colitis ulcerosa",["Solo mucosa y submucosa","Continua desde el recto hacia proximal","Abscesos crípticos y pseudopólipos","Asociada a colangitis esclerosante primaria","Riesgo de megacolon tóxico","El tabaco parece proteger"]],
+ t:"Crohn = profundo y salteado. CU = superficial y continuo desde el recto."},
+{b:"Digestivo",a:["Carcinoma epidermoide de esófago",["Tercio MEDIO","Tabaco, alcohol, bebidas muy calientes, acalasia","El más frecuente a nivel mundial"]],
+ B:["Adenocarcinoma de esófago",["Tercio DISTAL","Sobre un esófago de Barrett (ERGE crónica)","Asociado a obesidad","El más frecuente en países occidentales"]],
+ t:"Barrett es metaplasia glandular → adenocarcinoma, abajo, cerca del estómago."},
+{b:"Digestivo",a:["Gastritis autoinmune",["Afecta cuerpo y fondo","Anticuerpos anticélulas parietales y antifactor intrínseco","Anemia perniciosa (déficit de B12)","Hipoclorhidria con gastrina alta"]],
+ B:["Gastritis por H. pylori",["Predomina en el antro","Causa más frecuente de gastritis crónica","Asociada a úlcera duodenal","Riesgo de linfoma MALT"]],
+ t:"Las células parietales viven en el cuerpo y el fondo: ahí ataca la autoinmune."},
+{b:"Digestivo",a:["Úlcera gástrica",["Dolor que EMPEORA con la comida","Curvatura menor del antro","Siempre se biopsia: puede ser maligna","Pérdida de peso por miedo a comer"]],
+ B:["Úlcera duodenal",["La más frecuente de las dos","Bulbo duodenal (primera porción)","Dolor que CALMA con la comida y vuelve 2-3 h después o de noche","Prácticamente nunca es maligna"]],
+ t:"Duodenal: la comida amortigua el ácido y calma. Gástrica: la comida estimula el ácido y duele."},
+{b:"Digestivo",a:["Cuerpos de Mallory-Denk",["Inclusiones de citoqueratina dentro del hepatocito","Típicos de la hepatitis alcohólica (también en la esteatohepatitis no alcohólica)"]],
+ B:["Cuerpos de Councilman",["Hepatocitos apoptóticos (cuerpos acidófilos)","Típicos de la hepatitis viral aguda"]],
+ t:"Mallory = alcohol. Councilman = virus (y fiebre amarilla)."},
+{b:"SNC",a:["Hematoma epidural",["Rotura de la arteria meníngea media","Asociado a fractura del temporal","Intervalo lúcido","Imagen biconvexa (en lente) que NO cruza suturas"]],
+ B:["Hematoma subdural",["Rotura de venas puente","Ancianos, alcohólicos y anticoagulados","Imagen en semiluna que SÍ cruza suturas","Puede ser crónico, de evolución lenta"]],
+ t:"Epidural = arteria = rápido, con intervalo lúcido. Subdural = venas = lento."},
+{b:"SNC",a:["Hemorragia hipertensiva",["PROFUNDA: ganglios basales, tálamo, protuberancia, cerebelo","Primera causa de hemorragia intraparenquimatosa","Microaneurismas de Charcot-Bouchard"]],
+ B:["Angiopatía amiloide",["LOBAR (cortical)","Ancianos, a veces recurrente","Depósito de β-amiloide en la pared de vasos corticales"]],
+ t:"La HTA daña las arterias perforantes chiquitas que van a lo profundo; el amiloide se deposita en vasos corticales."},
+{b:"SNC",a:["Ovillos neurofibrilares",["Proteína TAU hiperfosforilada","INTRAcelulares (dentro de la neurona)","Su cantidad se correlaciona mejor con la demencia"]],
+ B:["Placas seniles (neuríticas)",["Péptido β-AMILOIDE","EXTRAcelulares","Derivan de la proteína precursora de amiloide (cromosoma 21)"]],
+ t:"Ovillo: un hilo enredado adentro de la neurona (tau). Placa: algo pegado afuera (amiloide)."},
+{b:"SNC",a:["Meduloblastoma",["Tumor embrionario del CEREBELO (vermis)","Siembra por LCR (metástasis «en gota»)","Puede dar hidrocefalia al comprimir el IV ventrículo","Muy radiosensible"]],
+ B:["Neuroblastoma",["Médula SUPRARRENAL y cadena simpática","Catecolaminas urinarias altas (ácido vanilmandélico y homovanílico)","Amplificación de N-MYC = mal pronóstico","Masa abdominal en un lactante"]],
+ t:"Ojo: las rosetas de Homer Wright aparecen en LOS DOS, así que no te sirven para separarlos."},
+{b:"SNC",a:["Angioma cavernoso (cavernoma)",["Canales vasculares dilatados SIN parénquima cerebral entre ellos","Anillo de hemosiderina, imagen en «pochoclo» en la RM","Puede sangrar y dar convulsiones"]],
+ B:["Angioma venoso",["Venas dilatadas CON parénquima normal entre ellas","Imagen en «cabeza de medusa»","Casi siempre un hallazgo incidental y benigno"]],
+ t:"Cavernoso = cavernas pegadas sin cerebro en el medio. Venoso = venas con cerebro sano entre ellas."},
+{b:"Hemolinfoide",a:["Linfoma de Hodgkin",["Células de Reed-Sternberg (CD15+, CD30+)","Diseminación CONTIGUA, de ganglio en ganglio","Pico bimodal: jóvenes y mayores de 50","Pocas células tumorales en un fondo inflamatorio"]],
+ B:["Linfoma no Hodgkin",["Compromiso extraganglionar frecuente","Diseminación NO contigua","La mayoría deriva de linfocitos B (CD20+)"]],
+ t:"En el Hodgkin clásico la Reed-Sternberg es CD20 negativa; en el de predominio linfocítico nodular, la célula «pop-corn» es CD20 positiva."},
+{b:"Hemolinfoide",a:["Linfoma de Burkitt",["t(8;14): c-MYC","Imagen en «cielo estrellado»","Proliferación altísima (Ki-67 cercano al 100%)","Forma endémica asociada a EBV, en la mandíbula"]],
+ B:["Linfoma folicular",["t(14;18): BCL2 (antiapoptótico)","Indolente, en adultos","Patrón nodular","Puede transformarse en linfoma difuso de células grandes B"]],
+ t:"MYC acelera (Burkitt, rapidísimo). BCL2 impide morir (folicular, lento pero se acumula)."},
+{b:"Hemolinfoide",a:["Leucemia mieloide crónica",["Cromosoma Filadelfia t(9;22): BCR-ABL","Fosfatasa alcalina leucocitaria BAJA","Basofilia","Esplenomegalia marcada"]],
+ B:["Reacción leucemoide",["Fosfatasa alcalina leucocitaria ALTA","Granulaciones tóxicas y cuerpos de Döhle","Hay una causa: infección grave o inflamación","Se resuelve al tratar la causa"]],
+ t:"La fosfatasa alcalina leucocitaria es el clásico para separarlas."},
+{b:"Masculino",a:["Seminoma",["El tumor germinal testicular más frecuente","Células grandes y claras con infiltrado linfocitario","Muy radiosensible","AFP normal"]],
+ B:["Tumor del saco vitelino",["Cuerpos de Schiller-Duval","AFP elevada","El más frecuente en niños pequeños"]],
+ t:"Si la AFP está alta, no es un seminoma puro."},
+{b:"Masculino",a:["Hiperplasia prostática benigna",["Nace en la zona TRANSICIONAL","Síntomas obstructivos tempranos (rodea la uretra)","No es una lesión premaligna","Tacto: próstata aumentada, elástica y lisa"]],
+ B:["Adenocarcinoma de próstata",["Nace en la zona PERIFÉRICA","Tacto: nódulo duro, pétreo","Se gradúa con el score de Gleason","Metástasis óseas osteoblásticas"]],
+ t:"Algunos apuntes dicen «zona central» para la HPB: es la transicional. La periférica es la que tocás en el tacto, por eso ahí se palpa el cáncer."},
+{b:"Masculino",a:["Torsión testicular",["Dolor brusco en un adolescente","Reflejo cremastérico AUSENTE","Prehn negativo: elevar el testículo no alivia","Urgencia quirúrgica (ventana de ~6 horas)"]],
+ B:["Epididimitis",["Instalación progresiva, con fiebre y síntomas urinarios","Prehn positivo: elevar el testículo alivia","Reflejo cremastérico presente","Chlamydia o gonococo en jóvenes; E. coli en mayores"]],
+ t:"Ante la duda, es torsión hasta que se demuestre lo contrario."},
+{b:"Masculino",a:["Hidrocele",["Transiluminación POSITIVA","Líquido en la túnica vaginal"]],
+ B:["Varicocele",["«Bolsa de gusanos» que aumenta de pie y con Valsalva","Más frecuente del lado IZQUIERDO","Causa de infertilidad","Si aparece de golpe en un adulto, descartar un tumor renal"]],
+ t:"Izquierdo porque la vena gonadal izquierda desemboca en la renal en ángulo recto."}
+];
+const BL=["Todos","Renal","Digestivo","SNC","Hemolinfoide","Masculino"];
+let bloque="Todos";
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const pool=()=>P.filter(p=>bloque==="Todos"||p.b===bloque);
+
+function chips(){$("#chips").innerHTML=BL.map(b=>`<button class="chip" aria-pressed="${b===bloque}">${b}</button>`).join("");
+ $("#chips").querySelectorAll("button").forEach(btn=>btn.onclick=()=>{bloque=btn.textContent;chips();fichas();startQuiz()})}
+
+function fichas(){const t=$("#q").value.trim().toLowerCase();
+ const list=pool().filter(p=>!t||JSON.stringify(p).toLowerCase().includes(t));
+ $("#grid").innerHTML=list.map(p=>`<article class="pair"><div class="hd"><span>${p.b}</span><span><span class="vs">${esc(p.a[0])} vs ${esc(p.B[0])}</span></span></div>
+ <div class="cols">${[["A",p.a],["B",p.B]].map(([k,s])=>`<div class="side ${k}"><h3>${esc(s[0])}</h3><ul>${s[1].map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`).join("")}</div>
+ <div class="tip"><b>Truco:</b> ${esc(p.t)}</div></article>`).join("")||"<p>No hay pares con eso.</p>"}
+$("#q").oninput=fichas;
+
+let Q=[],i=0,score=0,miss=[];
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function startQuiz(){const items=[];pool().forEach(p=>{p.a[1].forEach(f=>items.push({p,f,ok:0}));p.B[1].forEach(f=>items.push({p,f,ok:1}))});
+ Q=shuffle(items).slice(0,15);i=0;score=0;miss=[];ask()}
+function ask(){if(i>=Q.length)return end();const it=Q[i];const opts=shuffle([0,1]);
+ $("#vQuiz").innerHTML=`<div class="qbox"><div class="meta"><span>Pregunta ${i+1} de ${Q.length}</span><span>${score} bien</span></div>
+ <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+ <div class="q"><div class="lbl">${it.p.b} · ¿A cuál corresponde?</div><div class="feat">${esc(it.f)}</div>
+ <div class="opts">${opts.map(o=>`<button class="opt" data-o="${o}">${esc(o?it.p.B[0]:it.p.a[0])}</button>`).join("")}</div><div id="fb"></div></div></div>`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.o,b))}
+function answer(o,btn){const it=Q[i];const right=o===it.ok;
+ document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;if(+b.dataset.o===it.ok)b.classList.add("good")});
+ if(right)score++;else{btn.classList.add("bad");miss.push(it)}
+ const name=it.ok?it.p.B[0]:it.p.a[0];
+ $("#fb").innerHTML=`<div class="fb">${right?'<b class="g">¡Bien!</b>':'<b class="r">No:</b> es de <b>'+esc(name)+'</b>.'} ${esc(it.p.t)}</div><button class="next" id="nx">${i+1<Q.length?"Siguiente":"Ver resultado"}</button>`;
+ $("#nx").focus();$("#nx").onclick=()=>{i++;ask()}}
+function end(){const pct=Math.round(score/Q.length*100);
+ const msg=pct>=90?"Estás para rendir.":pct>=60?"Bien, repasá los que se te cayeron.":"Mirá las fichas y volvé a intentar.";
+ $("#vQuiz").innerHTML=`<div class="qbox end"><div class="q"><div class="lbl">Resultado</div><div class="big">${score}/${Q.length}</div><p>${msg}</p>
+ ${miss.length?`<div class="miss"><b>Para repasar</b><ul>${miss.map(m=>`<li>${esc(m.f)} → <b>${esc(m.ok?m.p.B[0]:m.p.a[0])}</b></li>`).join("")}</ul></div>`:""}
+ <button class="next" id="again">Otra ronda</button>
+ <a class="cta" href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">Seguime en Instagram para más material gratis</a></div></div>`;
+ $("#again").onclick=startQuiz}
+
+function tab(which){const q=which==="quiz";$("#tQuiz").setAttribute("aria-selected",q);$("#tFichas").setAttribute("aria-selected",!q);
+ $("#vQuiz").hidden=!q;$("#vFichas").hidden=q;history.replaceState(null,"",q?"#quiz":"#fichas")}
+$("#tQuiz").onclick=()=>tab("quiz");$("#tFichas").onclick=()=>tab("fichas");
+chips();fichas();startQuiz();tab(location.hash==="#fichas"?"fichas":"quiz");
+</script>
+</body>
+</html>
