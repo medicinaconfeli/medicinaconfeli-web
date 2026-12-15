@@ -16,7 +16,7 @@ function start(cfg){
    const tag=u.href?"a":"button";
    const attrs=u.href?`href="${u.href}"`:`type="button" data-u="${u.id}"`;
    return `<${tag} class="unit${soon?" soon":""}" ${attrs} aria-current="${u.id===cur&&!u.href}">
-    <span class="n">${u.n}</span>${esc(u.t)}${u.href?' <span aria-hidden="true" style="margin-left:auto;opacity:.5">↗</span>':""}</${tag}>`;
+    <span class="n">${u.n}</span>${esc(u.t)}${u.href?` <span aria-hidden="true" style="margin-left:auto;opacity:.5">${/^https?:/.test(u.href)?"↗":"→"}</span>`:""}</${tag}>`;
   }).join("");
   $("#units").querySelectorAll("button.unit").forEach(b=>b.onclick=()=>{cur=b.dataset.u;render()});
  }
