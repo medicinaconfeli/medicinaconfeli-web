@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micología · Microbiología · @medicinaconfeli</title>
+<meta name="description" content="Micología para Microbiología (UBA), unidad por unidad. Micosis sistémicas endémicas: Histoplasma, Coccidioides y Paracoccidioides en un cuadro visual con mapa, formas animadas y quiz. Por @medicinaconfeli.">
+<meta property="og:title" content="Micología · material de estudio de @medicinaconfeli">
+<meta property="og:description" content="Cuadro visual de micosis sistémicas endémicas, con mapa de Argentina, dimorfismo animado y quiz. Gratis, por @medicinaconfeli.">
+<meta name="theme-color" content="#232d49">
+<meta name="author" content="@medicinaconfeli">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#fff;--ink:#232d49;--mut:#5d6680;--red:#d01c24;--soft:#eef2f8;--line:#e3e7ef;
+ --ok:#1f7a4d;--oks:#e7f5ee;--reds:#fdecec;
+ /* lámina: colores del apunte */
+ --paper:#fbf8ef;--rule:#ece6d6;--pink:#f3a0a0;--pinkbg:#fdeaea;
+ --hi:#ffe95c;--bink:#2a5ca8;
+ --bgreen:#b9e271;--borange:#f8b188;--bblue:#9bd6ea;--bpurple:#cdb2ea;
+ --H:#2d3a5c;--Hs:#e9ecf5;--C:#b2560d;--Cs:#fbeede;--P:#1f7a4d;--Ps:#e4f3ea;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{margin:0;line-height:1.12;text-wrap:balance}
+h1,h2{font-family:Fraunces,serif;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.in{max-width:1420px;margin:0 auto;padding:0 18px}
+
+/* ---------- marca ---------- */
+header{background:var(--ink);color:#fff;padding:20px 0 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.top a{text-decoration:none;font-weight:600;opacity:.9}
+.brand{display:flex;align-items:center;gap:9px;background:var(--red);padding:7px 14px;border-radius:999px;opacity:1!important;font-weight:700}
+.brand svg{width:17px;height:17px}
+header h1{font-size:clamp(28px,5vw,44px);margin:16px 0 4px}
+header .kick{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#93a4c6;margin:0}
+header p{margin:8px 0 0;opacity:.84;max-width:70ch;font-size:15.5px}
+
+/* ---------- shell con menú lateral ---------- */
+.shell{display:grid;grid-template-columns:252px minmax(0,1fr);gap:30px;align-items:start;padding:24px 0 48px}
+@media(max-width:980px){.shell{grid-template-columns:1fr;gap:16px}}
+.side{position:sticky;top:14px}
+@media(max-width:980px){.side{position:static}}
+.side h2{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-family:Inter,sans-serif;margin:0 0 10px 4px}
+.units{display:flex;flex-direction:column;gap:4px}
+@media(max-width:980px){.units{flex-direction:row;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}}
+.unit{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-radius:12px;padding:11px 13px;font-weight:600;font-size:15px;color:var(--ink);min-height:46px;line-height:1.25}
+@media(max-width:980px){.unit{white-space:nowrap}}
+.unit:hover{background:var(--soft)}
+.unit[aria-current=true]{background:var(--ink);color:#fff}
+.unit .n{flex:none;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--mut);display:grid;place-items:center;font-size:12px;font-weight:700}
+.unit[aria-current=true] .n{background:var(--red);color:#fff}
+.unit.soon{color:#8a93a8}
+.unit.soon .n{background:#f2f4f8}
+.sidenote{margin-top:14px;padding:12px 13px;border:1.5px dashed var(--line);border-radius:12px;font-size:13.5px;color:var(--mut)}
+@media(max-width:980px){.sidenote{display:none}}
+.sidenote b{color:var(--ink)}
+
+/* ---------- tabs del contenido ---------- */
+.ctabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.ctabs button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:600;min-height:44px;font-size:14.5px}
+.ctabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* ---------- lámina ---------- */
+.lamwrap{position:relative;border:1.5px solid var(--rule);border-radius:18px;overflow:auto;background:var(--paper);
+ background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px)}
+.lam{position:relative;display:grid;grid-template-columns:184px repeat(3,minmax(268px,1fr));min-width:970px}
+.wm{position:absolute;inset:-30%;pointer-events:none;z-index:0;opacity:.032;transform:rotate(-24deg);
+ display:flex;flex-direction:column;gap:46px;justify-content:center;overflow:hidden}
+.wm span{white-space:nowrap;font-family:Fraunces,serif;font-size:30px;font-weight:700;color:#1d2433;letter-spacing:.04em}
+.lam>*{position:relative;z-index:1}
+.lam>.wm{position:absolute;z-index:0}
+
+.band{grid-column:1/-1;padding:7px 18px;font-weight:700;font-size:13.5px;letter-spacing:.07em;text-transform:uppercase;color:#1d2433}
+.band.g{background:var(--bgreen)}.band.o{background:var(--borange)}
+.band.b{background:var(--bblue)}.band.p{background:var(--bpurple)}
+.band s{text-decoration:none;position:relative;opacity:.72}
+.band s::after{content:"";position:absolute;left:-2px;right:-2px;top:52%;height:2.5px;background:var(--red);transform:rotate(-3deg)}
+.band .no{color:var(--red);font-weight:700}
+
+.rl{position:sticky;left:0;z-index:3;background:var(--paper);border-right:2px solid var(--rule);
+ padding:14px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.rl .ic{width:30px;height:30px;border-radius:9px;background:#fff;border:1.5px solid var(--rule);display:grid;place-items:center}
+.rl .ic svg{width:17px;height:17px}
+.rl b{font-size:12px;hyphens:auto;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#59606f;line-height:1.25}
+.cl{padding:14px 16px;border-right:1.5px dashed var(--rule);font-size:15px}
+.cl:last-child{border-right:0}
+.lam>.rl,.lam>.cl{border-top:1.5px solid var(--rule)}
+.cl ul{margin:0;padding-left:17px}.cl li{margin:4px 0}
+mark{background:linear-gradient(transparent 12%,var(--hi) 12% 88%,transparent 88%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pinkbox{border:2px solid var(--pink);background:var(--pinkbg);border-radius:12px;padding:9px 11px}
+.warn{color:var(--red);font-weight:600;font-size:13.8px;margin-top:8px;display:flex;gap:6px;align-items:flex-start}
+.warn .bang{flex:none;font-weight:700}
+.bnote{color:var(--bink);font-weight:600;font-size:13.8px}
+.eq{display:inline-flex;align-items:center;gap:5px;border:1.6px solid var(--pink);background:#fff;color:var(--red);
+ border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;cursor:pointer;margin-left:6px;vertical-align:1px}
+.cl.flash{animation:flash 1.5s ease-out}
+@keyframes flash{0%,55%{background:#fff6c9}100%{background:transparent}}
+
+/* encabezado de columna */
+.colh{padding:14px 16px 12px;border-right:1.5px dashed var(--rule);display:flex;flex-direction:column;gap:9px}
+.colh:last-child{border-right:0}
+.colh .sp{font-family:Fraunces,serif;font-size:21px;line-height:1.08}
+.colh .sp em{display:block;font-style:normal;font-size:13px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-top:3px}
+.colh.H .sp{color:var(--H)}.colh.C .sp{color:var(--C)}.colh.P .sp{color:var(--P)}
+.vig{border-radius:12px;overflow:hidden;border:1.5px solid var(--rule);position:relative}
+.vig svg{display:block;width:100%;height:auto}
+.vigtag{position:absolute;right:6px;bottom:5px;font-size:9.5px;font-weight:700;color:#fff;background:rgba(29,36,51,.55);border-radius:999px;padding:1px 7px;letter-spacing:.02em}
+
+/* mapa grande */
+.mapcard{border:1.5px solid var(--rule);border-radius:18px;background:var(--paper);padding:18px;margin-bottom:18px;
+ display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:center;position:relative;overflow:hidden}
+@media(max-width:760px){.mapcard{grid-template-columns:1fr}}
+.mapcard h3{font-family:Fraunces,serif;font-size:22px;margin-bottom:6px}
+.mapcard p.l{margin:0 0 14px;font-size:15px;color:#4a5265}
+.mapsvg{display:block;margin:0 auto;height:clamp(300px,52vh,470px);width:auto;max-width:100%}
+.zbtns{display:flex;flex-direction:column;gap:8px}
+.zb{display:flex;align-items:center;gap:11px;text-align:left;border:1.8px solid var(--rule);background:#fff;border-radius:14px;padding:11px 13px;min-height:52px}
+.zb .sw{flex:none;width:24px;height:24px;border-radius:7px;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.zb b{display:block;font-size:15px}
+.zb span{display:block;font-size:13.5px;color:#5a6274}
+.zb[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px rgba(35,45,73,.1)}
+.zone{transition:opacity .25s,transform .25s;cursor:pointer}
+.mapstamp{position:absolute;right:14px;top:12px;font-size:11px;font-weight:700;color:#b3ab93;letter-spacing:.04em}
+
+/* dimorfismo */
+.temp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.temp button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:11px 19px;font-weight:700;min-height:48px}
+.temp button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tlead{font-size:15.5px;color:#4a5265;margin:0 0 18px;max-width:78ch}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.forms{grid-template-columns:1fr}}
+.form{border:1.5px solid var(--rule);border-radius:18px;padding:15px;background:var(--paper);display:flex;flex-direction:column;gap:9px}
+.form.H{border-color:var(--H)}.form.C{border-color:var(--C)}.form.P{border-color:var(--P)}
+.form .box{position:relative;border-radius:13px;overflow:hidden}
+.form svg.mo{width:100%;height:auto;display:block}
+.form.H svg.mo{background:var(--Hs)}.form.C svg.mo{background:var(--Cs)}.form.P svg.mo{background:var(--Ps)}
+.form h4{font-family:Fraunces,serif;font-size:18px}
+.form.H h4{color:var(--H)}.form.C h4{color:var(--C)}.form.P h4{color:var(--P)}
+.form p{margin:0;font-size:15px}
+.form .nm{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mut)}
+
+/* diagramas chicos */
+.mini{margin-top:9px;border:1.5px solid var(--rule);border-radius:11px;background:#fff;overflow:hidden;position:relative}
+.mini svg{display:block;width:100%;height:auto}
+.mini figcaption{font-size:12.5px;color:#5a6274;padding:6px 9px;border-top:1px solid var(--rule)}
+
+/* quiz */
+.qbox{max-width:680px;margin:0 auto}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
+.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.q{border:1.5px solid var(--line);border-radius:20px;padding:22px;position:relative}
+.qstamp{position:absolute;right:16px;top:14px;font-size:11px;font-weight:700;color:#c3c9d6}
+.q .lbl{font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.09em}
+.q .feat{font-size:clamp(19px,3.4vw,25px);font-weight:700;margin:10px 0 18px;line-height:1.28}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;text-align:left;font-weight:600;min-height:52px;font-size:16.5px}
+.opt:hover{border-color:var(--ink)}
+.opt.good{border-color:var(--ok);background:var(--oks)}
+.opt.bad{border-color:var(--red);background:var(--reds)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15.5px}
+.fb b.g{color:var(--ok)}.fb b.r{color:var(--red)}
+.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font-weight:700;min-height:52px}
+.end{text-align:center}.end .big{font-family:Fraunces,serif;font-size:62px;color:var(--red);line-height:1;margin:10px 0}
+.miss{text-align:left;margin:18px 0;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.miss li{margin:6px 0;font-size:15px}
+.cta{display:block;text-decoration:none;background:var(--red);color:#fff;border-radius:14px;padding:14px;font-weight:700;margin-top:10px}
+
+.soonbox{border:1.5px dashed var(--line);border-radius:18px;padding:34px 24px;text-align:center;color:var(--mut)}
+.soonbox h3{font-family:Fraunces,serif;font-size:24px;color:var(--ink);margin-bottom:8px}
+.soonbox a{font-weight:700;color:var(--red)}
+
+.sig{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;padding:16px;
+ border:1.5px solid var(--line);border-radius:16px;font-weight:700;background:var(--soft)}
+.sig a{color:var(--red);text-decoration:none}
+footer{border-top:1.5px solid var(--line);padding:22px 0 34px;font-size:14px;color:var(--mut)}
+footer a{font-weight:700;color:var(--ink)}
+.scrollhint{display:none;font-size:13px;color:var(--mut);margin:8px 0 0}
+@media(max-width:980px){.scrollhint{display:block}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <div class="top">
+  <a href="/micro/">← Microbiología</a>
+  <a class="brand" href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+   @medicinaconfeli</a>
+ </div>
+ <p class="kick">Material de estudio · @medicinaconfeli</p>
+ <h1>Micología</h1>
+ <p>Unidad por unidad, con los cuadros que armé para rendir. Elegí una unidad en el menú.</p>
+</div></header>
+
+<div class="in"><div class="shell">
+ <nav class="side" aria-label="Unidades de Micología">
+  <h2>Unidades</h2>
+  <div class="units" id="units"></div>
+  <div class="sidenote">Las unidades se van sumando. ¿Te falta un tema? Pedímelo por Instagram, <b>@medicinaconfeli</b>.</div>
+ </nav>
+ <main id="pane"></main>
+</div></div>
+
+<div class="in"><div class="sig">
+ <span>Material gratis de</span>
+ <a href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">@medicinaconfeli</a>
+</div></div>
+
+<footer><div class="in">
+ Hecho por <a href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">@medicinaconfeli</a> con lo que estudié para Microbiología (UBA). Sirve para la unificada y para Micro II. Es un resumen para repasar: chequealo siempre con tu bibliografía y tu cátedra. ¿Encontraste un error? Escribime por Instagram.
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const AR="@medicinaconfeli";
+
+/* ============ MAPA DE ARGENTINA ============ */
+/* silueta de Argentina generada desde Natural Earth (world-atlas), proyección Mercator.
+   Las zonas se ubican con coordenadas reales proyectadas con la misma transformación. */
+const ARG="M60.1,519.8L64.4,528.5L70.1,542.8L84.8,554.4L100.6,559.2L95.5,569.1L84.8,570.1L79.0,563.1L72.2,562.6L60.1,562.6ZM184.7,175.6L181.9,186.1L178.8,199.8L179.0,213.1L176.5,216.2L175.6,224.9L174.8,232.1L189.2,243.9L187.7,253.5L194.7,259.6L194.2,266.5L183.3,284.8L166.5,292.6L143.8,295.6L131.4,294.1L133.8,302.8L131.4,313.9L133.5,321.4L126.7,326.6L115.1,328.7L104.3,323.2L99.9,327.2L101.4,342.2L109.1,346.8L115.3,342.0L118.6,349.9L108.3,354.7L99.2,364.4L97.5,380.2L94.8,388.7L84.1,388.8L75.2,397.0L72.0,409.2L83.1,421.3L93.9,424.7L90.0,439.8L76.7,449.4L69.3,469.7L59.0,476.7L54.4,485.0L58.0,503.8L65.5,514.5L60.8,513.5L50.3,510.6L22.9,508.2L18.2,497.5L18.5,484.0L10.9,485.2L6.9,478.7L6,460.1L14.6,452.5L18.2,441.7L16.9,433.1L22.9,418.8L27.0,397.2L25.8,387.7L30.8,384.7L29.5,378.7L24.3,375.5L28.0,368.9L22.9,363.0L20.3,345.2L24.8,342.1L22.9,323.7L25.6,308.5L28.6,295.4L35.4,290.1L32.0,276.1L31.9,263.1L40.5,253.9L40.2,242.2L46.7,228.8L46.7,216.3L43.8,213.8L38.6,190.7L45.5,177.2L44.4,164.5L48.5,152.8L55.9,140.7L63.9,132.8L60.5,127.8L62.9,123.8L62.5,102.9L74.8,96.8L78.7,83.9L77.4,80.9L86.8,69.8L101.6,72.8L108.3,81.6L112.7,71.8L125.6,72.3L127.4,74.9L148.2,95.0L157.5,96.9L171.3,106.1L183.0,110.9L184.6,116.5L173.5,135.7L184.9,139.1L197.6,141.1L206.6,139.0L216.8,129.3L218.7,118.2L224.3,115.8L230,123.0L229.7,133.1L220.2,140.1L212.6,145.4L199.8,157.8Z";
+const ZONES={
+ H:{n:1,c:"var(--H)",e:[[157.9,237.1,36.2,53.8]]},
+ C:{n:2,c:"var(--C)",e:[[67.3,176.7,21.5,57.7]]},
+ P:{n:3,c:"var(--P)",e:[[200.3,151.3,30,37.3],[109.2,86.7,17,16]]}
+};
+function zoneShapes(Z,op,sw){
+ return Z.e.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${Z.c}" opacity="${op}"${sw?` stroke="${Z.c}" stroke-width="${sw}" stroke-opacity=".95"`:""}/>`).join("");
+}
+function badge(x,y,n,c){return `<g><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="${c}" stroke-width="3.4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="${c}">${n}</text></g>`}
+function mapSVG(big){
+ const id="mc"+Math.random().toString(36).slice(2,7);
+ let z="",bd="";
+ for(const k in ZONES){const Z=ZONES[k];
+  z+=`<g class="zone" data-z="${k}">${zoneShapes(Z,.68,2.4)}</g>`;
+  if(big)Z.e.forEach(([x,y])=>{bd+=badge(x,y,Z.n,Z.c)});
+ }
+ return `<svg class="mapsvg" viewBox="0 0 236 640" role="img" aria-label="Mapa de Argentina con las tres zonas endémicas numeradas">
+ <title>Zonas endémicas en Argentina · ${AR}</title>
+ <defs><clipPath id="${id}"><path d="${ARG}"/></clipPath></defs>
+ <path d="${ARG}" fill="#fff" stroke="#aab2c0" stroke-width="1.6"/>
+ <g clip-path="url(#${id})">${z}</g>
+ <path d="${ARG}" fill="none" stroke="#5f6878" stroke-width="2" stroke-linejoin="round"/>
+ ${bd}</svg>`;
+}
+function miniMap(k){
+ const id="mm"+k+Math.random().toString(36).slice(2,6),Z=ZONES[k];
+ return `<svg viewBox="0 0 236 640" style="width:52px;height:auto;display:block" role="img" aria-label="Zona endémica en el mapa de Argentina"><title>Zona endémica · ${AR}</title>
+ <defs><clipPath id="${id}"><path d="${ARG}"/></clipPath></defs>
+ <path d="${ARG}" fill="#fff" stroke="#c2c8d3" stroke-width="3"/>
+ <g clip-path="url(#${id})">${zoneShapes(Z,.9,0)}</g>
+ <path d="${ARG}" fill="none" stroke="#6e7788" stroke-width="3.4" stroke-linejoin="round"/></svg>`;
+}
+
+/* ============ VIÑETAS DE HÁBITAT ============ */
+const VIG={
+H:`<svg viewBox="0 0 260 132" role="img" aria-label="Boca de cueva con murciélagos y guano"><title>Cueva, guano de murciélago · ${AR}</title>
+ <rect width="260" height="132" fill="#cfd8ea"/>
+ <path d="M0,132 L0,96 C30,92 54,80 76,62 C100,42 126,34 150,40 C178,47 198,70 214,96 L224,132 Z" fill="#8c98b5"/>
+ <path d="M58,132 C58,96 82,70 112,70 C142,70 166,96 166,132 Z" fill="#1a2135"/>
+ <g fill="#8c98b5"><path d="M72,74 l5,15 l6,-15 z"/><path d="M96,71 l5,19 l5,-19 z"/><path d="M122,71 l5,15 l5,-15 z"/><path d="M146,78 l5,13 l5,-13 z"/></g>
+ <ellipse cx="112" cy="126" rx="34" ry="8" fill="#7d6a49"/>
+ <g fill="#2a3350"><path d="M186,44 C196,30 206,34 210,44 C214,34 224,30 234,44 C222,44 216,50 210,62 C204,50 198,44 186,44 Z"/></g>
+ <g fill="#121829"><path d="M92,100 C100,88 108,91 111,100 C114,91 122,88 130,100 C120,100 115,105 111,114 C107,105 102,100 92,100 Z"/>
+ <path d="M136,88 C142,80 148,82 150,88 C152,82 158,80 164,88 C157,88 153,92 150,98 C147,92 143,88 136,88 Z"/></g>
+ <g fill="#6b5a3e"><circle cx="92" cy="121" r="2.6"/><circle cx="118" cy="119" r="2.2"/><circle cx="134" cy="124" r="2.4"/></g></svg>`,
+C:`<svg viewBox="0 0 260 132" role="img" aria-label="Desierto con cactus y sol"><title>Suelo árido, vegetación xerófila · ${AR}</title>
+ <rect width="260" height="132" fill="#fdeedb"/>
+ <circle cx="208" cy="34" r="22" fill="#f2a63b"/>
+ <path d="M0,104 C46,84 86,106 130,98 C174,90 214,72 260,86 L260,132 L0,132 Z" fill="#e8c893"/>
+ <path d="M0,118 C60,104 120,124 180,114 C216,108 238,112 260,118 L260,132 L0,132 Z" fill="#d9ab6c"/>
+ <g fill="#3f7a46">
+  <rect x="68" y="50" width="17" height="72" rx="8.5"/>
+  <path d="M52,76 a9,9 0 0 1 9,-9 h7 v14 h-7 v22 h-9 z"/>
+  <path d="M101,66 a9,9 0 0 0 -9,-9 h-7 v14 h7 v32 h9 z"/>
+  <rect x="164" y="80" width="12" height="42" rx="6"/>
+  <path d="M152,96 a7,7 0 0 1 7,-7 h5 v11 h-5 v16 h-7 z"/>
+ </g>
+ <g fill="#2f5e35"><circle cx="76" cy="60" r="1.8"/><circle cx="76" cy="78" r="1.8"/><circle cx="76" cy="96" r="1.8"/></g>
+ <g fill="#c39a5e"><circle cx="30" cy="124" r="2.4"/><circle cx="214" cy="126" r="2.4"/><circle cx="124" cy="128" r="2"/></g></svg>`,
+P:`<svg viewBox="0 0 260 132" role="img" aria-label="Selva húmeda con cultivos y lluvia"><title>Suelo húmedo, cultivos de mate y café · ${AR}</title>
+ <rect width="260" height="132" fill="#e2f1e7"/>
+ <path d="M0,132 C24,78 62,56 96,62 C130,68 142,96 150,132 Z" fill="#2f7a4e"/>
+ <path d="M110,132 C132,84 170,64 204,72 C238,80 252,104 260,132 Z" fill="#256440"/>
+ <path d="M0,132 C40,110 90,118 130,128 C170,118 220,112 260,130 L260,132 Z" fill="#1b4c31"/>
+ <g stroke="#6fb6d8" stroke-width="2.4" stroke-linecap="round" opacity=".85">
+  <line x1="24" y1="8" x2="18" y2="26"/><line x1="62" y1="4" x2="56" y2="24"/><line x1="100" y1="10" x2="94" y2="28"/>
+  <line x1="140" y1="4" x2="134" y2="22"/><line x1="182" y1="10" x2="176" y2="28"/><line x1="222" y1="6" x2="216" y2="24"/>
+  <line x1="42" y1="30" x2="36" y2="48"/><line x1="120" y1="32" x2="114" y2="50"/><line x1="202" y1="34" x2="196" y2="52"/></g>
+ <g><circle cx="196" cy="100" r="6" fill="#c9332b"/><circle cx="212" cy="108" r="6" fill="#c9332b"/><circle cx="204" cy="118" r="6" fill="#a8241e"/>
+  <circle cx="194" cy="98" r="1.6" fill="#f0c9c6"/><circle cx="210" cy="106" r="1.6" fill="#f0c9c6"/></g>
+ <g fill="#8ac98f"><path d="M54,96 C68,84 86,86 92,96 C80,106 62,106 54,96 Z"/><path d="M34,112 C48,100 66,102 72,112 C60,122 42,122 34,112 Z"/></g></svg>`};
+
+/* ============ FORMAS (animadas) ============ */
+function mycelium(stroke){
+ const hy=[["M10,120 C60,112 96,138 150,126 C196,116 232,132 270,124",0],
+           ["M14,60 C62,52 104,76 158,64 C206,54 240,70 272,62",.5],
+           ["M12,90 C58,96 92,70 146,84 C198,98 236,80 272,92",1]];
+ let s="";
+ hy.forEach(([d,dl])=>{s+=`<path class="hy" d="${d}" fill="none" stroke="${stroke}" stroke-width="7" stroke-linecap="round" style="animation-delay:${dl}s"/>`});
+ return `<svg class="mo" viewBox="0 0 284 180" role="img" aria-label="Micelio tabicado hialino"><title>Micelio tabicado hialino · ${AR}</title>${s}</svg>`;
+}
+function septa(root){
+ const NS="http://www.w3.org/2000/svg";
+ root.querySelectorAll("svg path.hy").forEach(path=>{
+  let L=0;try{L=path.getTotalLength()}catch(e){return} if(!L)return;
+  const svg=path.ownerSVGElement,base=parseFloat(path.style.animationDelay)||0;
+  [.27,.5,.73].forEach((f,i)=>{
+   const p=path.getPointAtLength(L*f),q=path.getPointAtLength(Math.min(L,L*f+1.5));
+   const a=Math.atan2(q.y-p.y,q.x-p.x)+Math.PI/2,h=6;
+   const ln=document.createElementNS(NS,"line");
+   ln.setAttribute("x1",(p.x-Math.cos(a)*h).toFixed(1));ln.setAttribute("y1",(p.y-Math.sin(a)*h).toFixed(1));
+   ln.setAttribute("x2",(p.x+Math.cos(a)*h).toFixed(1));ln.setAttribute("y2",(p.y+Math.sin(a)*h).toFixed(1));
+   ln.setAttribute("stroke","#fff");ln.setAttribute("stroke-width","2.8");ln.setAttribute("stroke-linecap","round");
+   ln.setAttribute("class","sep");ln.style.animationDelay=(base+1+i*.16).toFixed(2)+"s";
+   svg.appendChild(ln);
+  });
+ });
+}
+function histo(){
+ const c="var(--H)";let y="";
+ [[92,70],[140,96],[104,124],[166,62],[156,136],[128,54]].forEach(([x,yy],i)=>{
+  y+=`<g class="an y-body" style="animation-delay:${i*.28}s"><ellipse cx="${x}" cy="${yy}" rx="11" ry="14" fill="${c}"/>
+  <ellipse class="an y-bud" cx="${x+13}" cy="${yy-11}" rx="6.5" ry="8" fill="${c}" opacity=".75" style="animation-delay:${i*.28}s"/></g>`});
+ return `<svg class="mo" viewBox="0 0 284 180" role="img" aria-label="Levaduras brotantes dentro del macrófago"><title>Levadura brotante intracelular · ${AR}</title>
+ <path d="M142,16 C196,10 248,40 256,80 C266,128 216,168 150,166 C88,164 26,138 20,90 C14,44 78,22 142,16 Z" fill="#fff" stroke="${c}" stroke-width="4"/>
+ <path d="M44,56 C34,44 36,32 48,30" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M240,130 C252,134 256,146 248,154" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M60,146 C52,158 56,168 68,170" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M58,88 C58,66 76,54 94,60 C84,74 84,94 96,106 C78,114 58,106 58,88 Z" fill="${c}" opacity=".18"/>${y}</svg>`;
+}
+function cocci(){
+ const c="var(--C)";let e="";
+ for(let i=0;i<14;i++){const a=i/14*Math.PI*2,r=20+(i%3)*8;
+  e+=`<circle class="an endo" cx="${(142+Math.cos(a)*r).toFixed(1)}" cy="${(90+Math.sin(a)*r).toFixed(1)}" r="7" fill="${c}" style="--dx:${(Math.cos(a)*72).toFixed(0)}px;--dy:${(Math.sin(a)*52).toFixed(0)}px;animation-delay:${(i*.035).toFixed(2)}s"/>`}
+ return `<svg class="mo" viewBox="0 0 284 180" role="img" aria-label="Esférula que crece, se llena de endosporas y se rompe"><title>Esférula con endosporas · ${AR}</title>
+ <g class="an sph"><circle cx="142" cy="90" r="62" fill="#fff" stroke="${c}" stroke-width="5"/></g>
+ <g class="an sph-ring"><circle cx="142" cy="90" r="62" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="14 10" opacity=".55"/></g>${e}</svg>`;
+}
+function para(){
+ const c="var(--P)";let b="";
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
+  const x=142+Math.cos(a)*62,yy=90+Math.sin(a)*62,nx=142+Math.cos(a)*42,ny=90+Math.sin(a)*42;
+  b+=`<g class="an wheel-bud" style="animation-delay:${(i*.14).toFixed(2)}s"><line x1="${nx.toFixed(1)}" y1="${ny.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${c}" stroke-width="5"/>
+  <circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="15" fill="#fff" stroke="${c}" stroke-width="5"/></g>`}
+ return `<svg class="mo" viewBox="0 0 284 180" role="img" aria-label="Levadura gigante con múltiples brotes en rueda de timón"><title>Rueda de timón · ${AR}</title>
+ ${b}<circle class="an y-body" cx="142" cy="90" r="42" fill="#fff" stroke="${c}" stroke-width="6"/></svg>`;
+}
+
+/* ============ DIAGRAMITAS DE FV ============ */
+const DG={
+glucano:`<svg viewBox="0 0 262 132" role="img" aria-label="El alfa 1,3 glucano tapa al beta 1,3 glucano"><title>α-1,3-glucano enmascara β-1,3-glucano · ${AR}</title>
+ <circle cx="66" cy="66" r="26" fill="#eef2f8"/>
+ <circle cx="66" cy="66" r="36" fill="none" stroke="#2f7a4e" stroke-width="7"/>
+ <circle cx="66" cy="66" r="46" fill="none" stroke="#d81e1e" stroke-width="8"/>
+ <text x="66" y="70" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5d6680">pared</text>
+ <line x1="126" y1="26" x2="144" y2="26" stroke="#d81e1e" stroke-width="7"/>
+ <text x="150" y="30" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d81e1e">α-1,3-glucano</text>
+ <line x1="126" y1="48" x2="144" y2="48" stroke="#2f7a4e" stroke-width="6"/>
+ <text x="150" y="52" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2f7a4e">β-1,3-glucano</text>
+ <line x1="196" y1="92" x2="132" y2="78" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+ <polygon points="132,78 145,74 142,86" fill="#1d2433"/>
+ <text x="152" y="112" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1d2433" text-anchor="middle">equinocandina</text>
+ <g stroke="#d81e1e" stroke-width="4" stroke-linecap="round"><line x1="112" y1="62" x2="126" y2="76"/><line x1="126" y1="62" x2="112" y2="76"/></g></svg>`,
+rodlet:`<svg viewBox="0 0 262 132" role="img" aria-label="La capa de rodlets resiste la desecación"><title>Capa de rodlets · ${AR}</title>
+ <circle cx="68" cy="68" r="30" fill="#fbeede" stroke="#b2560d" stroke-width="4"/>
+ <g stroke="#b2560d" stroke-width="3.4" stroke-linecap="round">${Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2;return `<line x1="${(68+Math.cos(a)*31).toFixed(1)}" y1="${(68+Math.sin(a)*31).toFixed(1)}" x2="${(68+Math.cos(a)*39).toFixed(1)}" y2="${(68+Math.sin(a)*39).toFixed(1)}"/>`}).join("")}</g>
+ <text x="68" y="122" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#b2560d">artroconidio</text>
+ <circle cx="214" cy="34" r="15" fill="#f2a63b"/>
+ <g stroke="#f2a63b" stroke-width="3" stroke-linecap="round"><line x1="214" y1="8" x2="214" y2="14"/><line x1="236" y1="34" x2="242" y2="34"/><line x1="231" y1="17" x2="235" y2="13"/></g>
+ <text x="196" y="74" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1d2433" text-anchor="middle">desecación</text>
+ <line x1="176" y1="86" x2="128" y2="76" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
+ <polygon points="128,76 141,73 138,85" fill="#1d2433"/>
+ <g stroke="#b2560d" stroke-width="4" stroke-linecap="round"><line x1="110" y1="64" x2="124" y2="78"/><line x1="124" y1="64" x2="110" y2="78"/></g>
+ <text x="196" y="112" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#5d6680" text-anchor="middle">sobrevive en suelo árido</text></svg>`,
+tamano:`<svg viewBox="0 0 262 132" role="img" aria-label="La levadura es más grande que el macrófago"><title>Levadura gigante · ${AR}</title>
+ <circle cx="52" cy="72" r="26" fill="#fff" stroke="#2d3a5c" stroke-width="4"/>
+ <path d="M30,56 C24,48 26,40 34,40" fill="none" stroke="#2d3a5c" stroke-width="4" stroke-linecap="round"/>
+ <path d="M74,92 C82,96 84,104 78,108" fill="none" stroke="#2d3a5c" stroke-width="4" stroke-linecap="round"/>
+ <text x="52" y="120" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#2d3a5c">macrófago</text>
+ <g stroke="#1f7a4d" stroke-width="4" fill="#fff">${Array.from({length:7},(_,i)=>{const a=i/7*Math.PI*2;return `<circle cx="${(176+Math.cos(a)*44).toFixed(1)}" cy="${(64+Math.sin(a)*44).toFixed(1)}" r="10"/>`}).join("")}</g>
+ <circle cx="176" cy="64" r="30" fill="#fff" stroke="#1f7a4d" stroke-width="5"/>
+ <text x="176" y="124" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#1f7a4d">levadura</text>
+ <text x="112" y="36" font-family="Inter,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#d81e1e">no entra</text></svg>`,
+hsp:`<svg viewBox="0 0 262 132" role="img" aria-label="Hsp60 se une al receptor CR3 del macrófago"><title>Hsp60 se une a CD11b/CD18 · ${AR}</title>
+ <path d="M8,100 C70,100 200,100 254,100" stroke="#2d3a5c" stroke-width="6" fill="none"/>
+ <text x="10" y="120" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#5d6680">macrófago</text>
+ <path d="M72,100 L72,78 M104,100 L104,78" stroke="#2d3a5c" stroke-width="6"/>
+ <path d="M66,78 L110,78 L104,66 L72,66 Z" fill="#2d3a5c"/>
+ <text x="120" y="76" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#2d3a5c">CD11b/CD18 (CR3)</text>
+ <circle cx="88" cy="34" r="20" fill="#fff" stroke="#d81e1e" stroke-width="5"/>
+ <text x="88" y="38" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d81e1e">Hsp60</text>
+ <line x1="88" y1="54" x2="88" y2="62" stroke="#d81e1e" stroke-width="5"/>
+ <text x="120" y="40" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#5d6680">se une y entra</text></svg>`};
+/* ============ ICONOS DE FILA ============ */
+const IC={
+var:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg>',
+geo:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+per:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><circle cx="12" cy="7" r="3.4"/><path d="M5 21c0-4 3.2-6.6 7-6.6s7 2.6 7 6.6"/></svg>',
+mor:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><circle cx="8.5" cy="12" r="5"/><circle cx="17" cy="8.5" r="3"/></svg>',
+pro:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><circle cx="6" cy="9" r="2.4"/><circle cx="13" cy="6" r="2.4"/><circle cx="18" cy="12" r="2.4"/><circle cx="9" cy="17" r="2.4"/></svg>',
+ok:'<svg viewBox="0 0 24 24" fill="none" stroke="#1f7a4d" stroke-width="2.2"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>',
+no:'<svg viewBox="0 0 24 24" fill="none" stroke="#d01c24" stroke-width="2.2"><path d="M12 3l7 3v6c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9V6Z"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></svg>',
+fv:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><path d="M10 3h4v5l4.2 8.4A2.4 2.4 0 0 1 16 20H8a2.4 2.4 0 0 1-2.2-3.6L10 8Z"/><path d="M8 14h8"/></svg>'};
+</script>
+
+<style>
+@keyframes bud{0%,12%{transform:scale(.1);opacity:0}30%,74%{transform:scale(1);opacity:1}92%,100%{transform:scale(.1);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes grow{0%{transform:scale(.22)}42%,66%{transform:scale(1)}82%,100%{transform:scale(.22)}}
+@keyframes endo{0%,36%{opacity:0;transform:scale(.3)}52%,66%{opacity:1;transform:scale(1)}80%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(.8)}81%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.8)}}
+@keyframes burst{0%,66%{opacity:1}78%{opacity:.25}80%,100%{opacity:0}}
+@keyframes hypha{0%{stroke-dashoffset:320}55%,100%{stroke-dashoffset:0}}
+@keyframes septum{0%,30%{opacity:0}48%,100%{opacity:1}}
+.an{transform-box:fill-box;transform-origin:center}
+.y-bud{animation:bud 3.4s ease-in-out infinite}
+.y-body{animation:breathe 3.4s ease-in-out infinite}
+.sph{animation:grow 6s ease-in-out infinite}
+.sph-ring{animation:burst 6s ease-in-out infinite}
+.endo{animation:endo 6s ease-in-out infinite}
+.wheel-bud{animation:bud 4.6s ease-in-out infinite}
+.hy{stroke-dasharray:320;animation:hypha 4s ease-out infinite}
+.sep{animation:septum 4s ease-out infinite}
+.eq.y{border-color:#e0b400;color:#8a6a00;background:var(--hi)}
+.cl .momini{width:100%;max-width:190px;margin-top:8px;border:1.5px solid var(--rule);border-radius:11px;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.y-bud,.y-body,.sph,.sph-ring,.endo,.wheel-bud,.hy,.sep{animation:none!important}.hy{stroke-dashoffset:0}}
+</style>
+
+<script>
+/* ============ CONTENIDO DEL CUADRO ============ */
+const COLS=[{k:"H",sp:"Histoplasma",ep:"capsulatum"},{k:"C",sp:"Coccidioides",ep:"posadasii"},{k:"P",sp:"Paracoccidioides",ep:"brasiliensis"}];
+const ROWS=[
+{band:"g",html:"MSE · reactivables con el inmunocompromiso"},
+{head:true},
+{lab:"Variedades",ic:"var",
+ H:`<ul><li>var. <mark>capsulatum</mark> (Argentina)</li><li>var. duboisii (África)</li></ul>`,
+ C:`<ul><li><mark>posadasii</mark> (Argentina)</li><li>immitis (California)</li></ul>`,
+ P:`<ul><li><mark>brasiliensis</mark></li></ul>`},
+{lab:"Geografía",ic:"geo",
+ H:`<div style="display:flex;gap:12px;align-items:flex-start"><div class="pinkbox" style="flex:1"><mark>Pampa húmeda</mark>, cuenca del Río de la Plata.<br>Suelo rico en nitrógeno, <mark>guano de murciélago</mark>.<br>pH <mark>ácido</mark>.</div>__MINI_H__</div>
+  <p class="warn"><span class="bang">≠ !</span><span><b>C. neoformans:</b> pH básico y guano de <b>paloma</b>.</span></p>`,
+ C:`<div style="display:flex;gap:12px;align-items:flex-start"><div class="pinkbox" style="flex:1"><mark>Árido, desértico</mark>, vegetación xerófila (cactus).<br>Suelo arenoso, pH <mark>alcalino</mark>. Precordillera.</div>__MINI_C__</div>
+  <p style="margin:8px 0 0;font-size:13.8px"><span class="eq y" data-eq="arido">↓ árido</span> por eso resiste la desecación (capa de rodlets).</p>`,
+ P:`<div style="display:flex;gap:12px;align-items:flex-start"><div class="pinkbox" style="flex:1"><mark>Mesopotamia</mark>, pH ácido, suelo <mark>húmedo</mark>.<br>Cultivos de café, mate y algodón. <mark>Orán (Salta)</mark>.</div>__MINI_P__</div>`},
+{lab:"Quién se expone",ic:"per",
+ H:`Espeleólogos, arqueólogos, guías turísticos.<p class="bnote" style="margin:6px 0 0">Predomina en hombres.</p>`,
+ C:`Vialidad, construcción, arqueólogos.<p class="bnote" style="margin:6px 0 0">Hombres y mujeres por igual.</p>
+  <p style="margin:6px 0 0"><mark>Embarazo</mark>: las hormonas favorecen la fase parasitaria.</p>`,
+ P:`<p class="warn" style="margin:0"><span class="bang">≠ !</span><span>Casi no afecta a <b>mujeres</b>: el ↑ <b>17-β-estradiol</b> bloquea el pasaje a la fase parasitaria.</span></p>`},
+{band:"o",html:"Dimórficos · geófilos"},
+{band:"b",html:"Fase saprófita = micelio tabicado hialino"},
+{lab:"Forma parasitaria 37 °C",ic:"mor",
+ H:`<mark>Levadura brotante</mark>, intracelular: dentro del macrófago.__MO_H__`,
+ C:`<mark>Esfera con endosporas</mark>. <b>No es una levadura.</b>
+  <p class="warn" style="margin:6px 0 0"><span class="bang">//</span><span>Se parece a los cuerpos escleróticos de la cromoblastomicosis.</span></p>__MO_C__`,
+ P:`<mark>Levadura multibrotante en rueda de timón</mark>.
+  <p class="warn" style="margin:6px 0 0"><span class="bang">!</span><span>Es <b>gigante</b>: el macrófago no la puede comer.</span></p>__MO_P__`},
+{band:"p",html:'Transmisión inhalatoria · <s>interhumana</s> · <span class="no">nunca de persona a persona</span>'},
+{lab:"Propágulo",ic:"pro",
+ H:`↳ <mark>Micro y macroconidios</mark>`,
+ C:`↳ <mark>Artroconidios</mark>`,
+ P:`↳ <mark>Micro y artroconidios</mark>`},
+{lab:"Inmunocompetente",ic:"ok",
+ H:`<div class="pinkbox"><mark>80% asintomático</mark> · 20% neumonía atípica <span class="eq" data-eq="asint">=</span></div>`,
+ C:`Mayoría asintomático.<ul><li>Fiebre del valle</li><li>Lesiones osteolíticas</li><li>Piel, SNC</li></ul>`,
+ P:`<div class="pinkbox">Igual que Histoplasma <span class="eq" data-eq="asint">=</span></div>`},
+{lab:"Inmunocompromiso",ic:"no",
+ H:`Disemina. <mark>Marcadora de SIDA</mark>. Crónica.<br>Piel y suprarrenal → <b>síndrome de Addison</b>.`,
+ C:`Disemina a hueso, piel y SNC.`,
+ P:`<mark><span style="color:var(--red);font-weight:700">NO</span> es marcadora de SIDA</mark>`},
+{lab:"Factores de virulencia",ic:"fv",
+ H:`<b>Hsp60</b> × CD11b/CD18 (CR3) → sobrevive dentro del macrófago.__DG_HSP__
+  <div class="pinkbox" style="margin-top:9px"><b>α-1,3-glucano</b> <span class="eq" data-eq="gluc">=</span><br>enmascara al β-1,3-glucano.
+  <p class="warn" style="margin:6px 0 0"><span class="bang">!</span><span>Resistencia intrínseca a equinocandinas.</span></p></div>
+  <p style="margin:8px 0 0">↑ pH en el lisosoma.</p>__DG_GLU__`,
+ C:`<b>Capa de rodlets</b>: sobrevive a la <mark>desecación</mark> <span class="eq y" data-eq="arido">↑ árido</span>
+  <p class="warn" style="margin:6px 0 0"><span class="bang">=</span><span><b>Aspergillus</b>. (≠ C. neoformans, que es capsulado.)</span></p>
+  __DG_ROD__<p style="margin:8px 0 0">SOWgp y MEP1 → evaden la fagocitosis.</p>
+  <p style="margin:8px 0 0">Ureasa, superóxido dismutasa, asparaginasa y arginasa 1 → sobrevida en el lisosoma. <mark>// TBC</mark></p>`,
+ P:`<b>Gp43</b>: permite la invasión.
+  <div class="pinkbox" style="margin-top:9px"><b>α-1,3-glucano</b> <span class="eq" data-eq="gluc">=</span><br>evade la respuesta inmune.</div>
+  <p style="margin:8px 0 0">Levadura gigante: no se puede fagocitar.</p>__DG_TAM__`}
+];
+
+function lamina(){
+ let g="";
+ for(const r of ROWS){
+  if(r.band){g+=`<div class="band ${r.band}">${r.html}</div>`;continue}
+  if(r.head){
+   g+=`<div class="rl" style="justify-content:flex-end"><b style="font-size:11.5px;color:#8a93a8">${AR}</b></div>`;
+   for(const c of COLS) g+=`<div class="colh ${c.k}"><div class="sp">${c.sp}<em>${c.ep}</em></div><div class="vig">${VIG[c.k]}<span class="vigtag">${AR}</span></div></div>`;
+   continue;
+  }
+  g+=`<div class="rl"><span class="ic">${IC[r.ic]}</span><b>${esc(r.lab)}</b></div>`;
+  for(const c of COLS){
+   let h=r[c.k]
+    .replace("__MINI_H__",`<div style="flex:none">${miniMap("H")}</div>`)
+    .replace("__MINI_C__",`<div style="flex:none">${miniMap("C")}</div>`)
+    .replace("__MINI_P__",`<div style="flex:none">${miniMap("P")}</div>`)
+    .replace("__MO_H__",`<div class="momini">${histo()}</div>`)
+    .replace("__MO_C__",`<div class="momini">${cocci()}</div>`)
+    .replace("__MO_P__",`<div class="momini">${para()}</div>`)
+    .replace("__DG_HSP__",`<figure class="mini" style="margin:9px 0 0">${DG.hsp}<figcaption>Entra al macrófago por CR3.</figcaption></figure>`)
+    .replace("__DG_ROD__",`<figure class="mini" style="margin:9px 0">${DG.rodlet}<figcaption>Vive en suelo árido: resistir la desecación es lo que lo sostiene ahí.</figcaption></figure>`)
+    .replace("__DG_TAM__",`<figure class="mini" style="margin:9px 0 0">${DG.tamano}<figcaption>Más grande que el macrófago: no lo puede fagocitar.</figcaption></figure>`)
+    .replace("__DG_GLU__",`<figure class="mini" style="margin:9px 0 0">${DG.glucano}<figcaption>El α tapa al β: la equinocandina no llega a su blanco.</figcaption></figure>`);
+   g+=`<div class="cl ${c.k}" data-col="${c.k}">${h}</div>`;
+  }
+ }
+ let wm="";for(let i=0;i<14;i++)wm+=`<span>${(AR+" · ").repeat(7)}</span>`;
+ return `<div class="lamwrap"><div class="lam"><div class="wm" aria-hidden="true">${wm}</div>${g}</div></div>
+ <p class="scrollhint">Arrastrá el cuadro para los costados para ver las tres columnas. ${AR}</p>`;
+}
+
+function mapCard(){
+ return `<section class="mapcard"><span class="mapstamp">${AR}</span>
+ <div>${mapSVG(true)}</div>
+ <div><h3>Dónde está cada uno</h3><p class="l">El suelo manda: cada hongo vive donde su pH, su humedad y su vegetación se lo permiten. Tocá una zona.</p>
+ <div class="zbtns">
+  <button class="zb" data-z="H" aria-pressed="false"><span class="sw" style="background:var(--H)">1</span><span><b>Histoplasma · Pampa húmeda</b><span>Cuenca del Plata. Suelo con nitrógeno, guano de murciélago, pH ácido.</span></span></button>
+  <button class="zb" data-z="C" aria-pressed="false"><span class="sw" style="background:var(--C)">2</span><span><b>Coccidioides · Precordillera</b><span>Árido y desértico, cactus, suelo arenoso, pH alcalino.</span></span></button>
+  <button class="zb" data-z="P" aria-pressed="false"><span class="sw" style="background:var(--P)">3</span><span><b>Paracoccidioides · Mesopotamia y Orán</b><span>Suelo húmedo y ácido. Café, mate y algodón.</span></span></button>
+ </div></div></section>`;
+}
+</script>
+
+<script>
+/* ============ DIMORFISMO ============ */
+const SHAPES={
+"25":{lead:"A 25 °C, en el suelo, los tres son exactamente lo mismo: micelio tabicado hialino. Por eso la fase saprófita no sirve para diferenciarlos, y la pregunta siempre va por la fase parasitaria.",
+ H:{nm:"Fase saprófita",t:"Micelio tabicado hialino",d:"Hifas con tabiques, sin pigmento. Acá se forman los micro y macroconidios.",svg:()=>mycelium("var(--H)")},
+ C:{nm:"Fase saprófita",t:"Micelio tabicado hialino",d:"Las hifas se fragmentan en artroconidios, que es lo que se inhala.",svg:()=>mycelium("var(--C)")},
+ P:{nm:"Fase saprófita",t:"Micelio tabicado hialino",d:"Produce microconidios y artroconidios.",svg:()=>mycelium("var(--P)")}},
+"37":{lead:"A 37 °C, en el tejido, cada uno toma su forma propia. Estas tres imágenes son las que hay que poder reconocer y nombrar.",
+ H:{nm:"Fase parasitaria",t:"Levadura brotante intracelular",d:"Levadura chica, con un brote, dentro del macrófago. Sobrevive adentro subiendo el pH del lisosoma.",svg:histo},
+ C:{nm:"Fase parasitaria",t:"Esférula con endosporas",d:"Crece, se llena de endosporas y se rompe. No es una levadura: es el único de los tres que no hace levaduras.",svg:cocci},
+ P:{nm:"Fase parasitaria",t:"Levadura multibrotante en rueda de timón",d:"Una levadura gigante rodeada de brotes. Es tan grande que el macrófago no la puede fagocitar.",svg:para}}};
+let temp="37";
+function dimorfismo(){
+ const S=SHAPES[temp];
+ return `<div class="temp" role="group" aria-label="Temperatura">
+  <button id="t25" aria-pressed="${temp==="25"}">25 °C · suelo</button>
+  <button id="t37" aria-pressed="${temp==="37"}">37 °C · tejido</button></div>
+  <p class="tlead">${esc(S.lead)}</p>
+  <div class="forms">${COLS.map(c=>{const s=S[c.k];
+   return `<article class="form ${c.k}"><div class="box">${s.svg()}<span class="vigtag">${AR}</span></div>
+   <p class="nm">${esc(s.nm)}</p><h4>${esc(c.sp)}</h4><p><b>${esc(s.t)}.</b> ${esc(s.d)}</p></article>`}).join("")}</div>`;
+}
+
+/* ============ QUIZ ============ */
+const H="Histoplasma capsulatum",CO="Coccidioides posadasii",PA="Paracoccidioides brasiliensis",TRES="Los tres por igual",CN="Cryptococcus neoformans";
+const QS=[
+{q:"Suelo con guano de murciélago, pH ácido, cuenca del Río de la Plata",o:[H,CO,PA],a:0,e:"Histoplasma. Ojo con el par: guano de PALOMA y pH alcalino es Cryptococcus neoformans."},
+{q:"Guano de paloma y pH alcalino",o:[H,PA,CN],a:2,e:"Cryptococcus neoformans, que no es una micosis endémica ni es dimórfico. Es el distractor clásico de Histoplasma."},
+{q:"Esférula con endosporas",o:[H,CO,PA],a:1,e:"Coccidioides. Es el único de los tres que no forma levaduras en el tejido."},
+{q:"Levadura multibrotante en rueda de timón",o:[H,CO,PA],a:2,e:"Paracoccidioides. La levadura es gigante y por eso no se puede fagocitar."},
+{q:"Levadura chica y brotante dentro del macrófago",o:[H,CO,PA],a:0,e:"Histoplasma. Es intracelular: sobrevive adentro del macrófago subiendo el pH del lisosoma."},
+{q:"Artroconidios como propágulo infectante",o:[H,CO,PA],a:1,e:"Coccidioides. Paracoccidioides también tiene artroconidios, pero además microconidios; Histoplasma tiene micro y macroconidios."},
+{q:"Es marcadora de SIDA",o:[H,CO,PA],a:0,e:"Histoplasma. Paracoccidioides reactiva con el inmunocompromiso, pero no es marcadora."},
+{q:"Reactiva con el inmunocompromiso, pero NO es marcadora de SIDA",o:[H,CO,PA],a:2,e:"Paracoccidioides. Es el par que más se confunde con Histoplasma: los dos reactivan, pero solo Histoplasma es marcador."},
+{q:"El 17-β-estradiol bloquea el pasaje a la fase parasitaria y protege a las mujeres",o:[H,CO,PA],a:2,e:"Paracoccidioides. Por eso predomina muy marcadamente en hombres."},
+{q:"Afecta por igual a hombres y mujeres, y el embarazo favorece la fase parasitaria",o:[H,CO,PA],a:1,e:"Coccidioides. Es el único de los tres sin predominio por sexo."},
+{q:"Capa de rodlets que le permite resistir la desecación, igual que Aspergillus",o:[H,CO,PA],a:1,e:"Coccidioides. Tiene todo el sentido: vive en suelo árido, así que resistir la desecación es lo que le permite sobrevivir ahí."},
+{q:"Hsp60 se une a CD11b/CD18 (CR3) para entrar al macrófago",o:[H,CO,PA],a:0,e:"Histoplasma. Es el que necesita entrar: es el único intracelular de los tres."},
+{q:"Gp43, que permite la invasión",o:[H,CO,PA],a:2,e:"Paracoccidioides. Además es el antígeno que se usa para el diagnóstico serológico."},
+{q:"SOWgp y MEP1, que evaden la fagocitosis",o:[H,CO,PA],a:1,e:"Coccidioides. Suma ureasa, superóxido dismutasa, asparaginasa y arginasa 1 para sobrevivir en el lisosoma."},
+{q:"Zona árida, vegetación xerófila con cactus, suelo arenoso y pH alcalino",o:[H,CO,PA],a:1,e:"Coccidioides, en la precordillera."},
+{q:"Mesopotamia, suelo húmedo y cultivos de café, mate y algodón",o:[H,CO,PA],a:2,e:"Paracoccidioides. También se lo ve en Orán, Salta."},
+{q:"Fiebre del valle y lesiones osteolíticas",o:[H,CO,PA],a:1,e:"Coccidioides. En clínica e imágenes se parece mucho a la tuberculosis."},
+{q:"Compromiso suprarrenal que puede dar un síndrome de Addison",o:[H,CO,PA],a:0,e:"Histoplasma, en la forma diseminada crónica."},
+{q:"80% asintomático y 20% neumonía atípica en el inmunocompetente",o:[H,CO,PA],a:0,e:"Histoplasma. Paracoccidioides se comporta parecido: la mayoría cursa asintomática."},
+{q:"En la fase saprófita es micelio tabicado hialino",o:[H,CO,TRES],a:2,e:"Los tres. La fase saprófita es idéntica: lo que los diferencia es la fase parasitaria."},
+{q:"Se transmite por vía inhalatoria y no es interhumano",o:[H,CO,TRES],a:2,e:"Los tres. Ninguna micosis endémica se contagia de persona a persona."},
+{q:"Tienen α-1,3-glucano, que al tapar al β-1,3-glucano les da resistencia intrínseca a las equinocandinas",o:["Histoplasma y Paracoccidioides","Coccidioides y Paracoccidioides","Histoplasma y Coccidioides"],a:0,e:"Histoplasma y Paracoccidioides. El β-1,3-glucano es el blanco de las equinocandinas: si está tapado, el antifúngico no llega."}];
+let Q=[],qi=0,score=0,miss=[];
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function startQuiz(){Q=shuffle(QS.slice()).slice(0,14);qi=0;score=0;miss=[];askQ()}
+function askQ(){
+ const box=$("#quizbox"); if(!box)return;
+ if(qi>=Q.length)return endQ();
+ const it=Q[qi],right=it.o[it.a],opts=shuffle(it.o.slice());
+ box.innerHTML=`<div class="qbox"><div class="meta"><span>Pregunta ${qi+1} de ${Q.length}</span><span>${score} bien</span></div>
+ <div class="bar"><i style="width:${qi/Q.length*100}%"></i></div>
+ <div class="q"><span class="qstamp">${AR}</span><div class="lbl">¿De cuál es este dato?</div><div class="feat">${esc(it.q)}</div>
+ <div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div></div>`;
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=b.textContent===right;
+  box.querySelectorAll(".opt").forEach(z=>{z.disabled=true;if(z.textContent===right)z.classList.add("good")});
+  if(ok)score++;else{b.classList.add("bad");miss.push(it)}
+  $("#fb").innerHTML=`<div class="fb">${ok?'<b class="g">¡Bien!</b>':'<b class="r">No:</b> es <b>'+esc(right)+'</b>.'} ${esc(it.e)}</div><button class="next" id="nx">${qi+1<Q.length?"Siguiente":"Ver resultado"}</button>`;
+  $("#nx").focus();$("#nx").onclick=()=>{qi++;askQ()};
+ });
+}
+function endQ(){
+ const box=$("#quizbox"),pct=Math.round(score/Q.length*100);
+ const msg=pct>=90?"Las tres ya las separás.":pct>=60?"Bien. Repasá las que se te cayeron.":"Volvé al cuadro y probá otra vez.";
+ box.innerHTML=`<div class="qbox end"><div class="q"><span class="qstamp">${AR}</span><div class="lbl">Resultado</div><div class="big">${score}/${Q.length}</div><p>${esc(msg)}</p>
+ ${miss.length?`<div class="miss"><b>Para repasar</b><ul>${miss.map(m=>`<li>${esc(m.q)} → <b>${esc(m.o[m.a])}</b></li>`).join("")}</ul></div>`:""}
+ <button class="next" id="again">Otra ronda</button>
+ <a class="cta" href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">Más material gratis en ${AR}</a></div></div>`;
+ $("#again").onclick=startQuiz;
+}
+
+/* ============ UNIDADES Y RUTEO ============ */
+const UNITS=[
+{id:"generalidades",n:"1",t:"Generalidades y taxonomía",soon:true},
+{id:"superficiales",n:"2",t:"Micosis superficiales y cutáneas",soon:true},
+{id:"subcutaneas",n:"3",t:"Micosis subcutáneas",soon:true},
+{id:"mse",n:"4",t:"Micosis sistémicas endémicas"},
+{id:"oportunistas",n:"5",t:"Micosis oportunistas",soon:true},
+{id:"antifungicos",n:"6",t:"Antifúngicos",soon:true}];
+let unit="mse",sub="cuadro";
+
+function drawUnits(){
+ $("#units").innerHTML=UNITS.map(u=>`<button class="unit${u.soon?" soon":""}" data-u="${u.id}" aria-current="${u.id===unit}"><span class="n">${u.n}</span>${esc(u.t)}</button>`).join("");
+ $("#units").querySelectorAll("button").forEach(b=>b.onclick=()=>{unit=b.dataset.u;sub="cuadro";render()});
+}
+function wireCuadro(){
+ document.querySelectorAll(".eq").forEach(e=>e.onclick=()=>{
+  const k=e.dataset.eq;
+  document.querySelectorAll(".cl").forEach(c=>c.classList.remove("flash"));
+  document.querySelectorAll(`.eq[data-eq="${k}"]`).forEach(x=>{
+   const cell=x.closest(".cl"); if(cell){cell.classList.remove("flash");void cell.offsetWidth;cell.classList.add("flash")}
+  });
+ });
+ const zb=document.querySelectorAll(".zb");
+ zb.forEach(b=>b.onclick=()=>{
+  const k=b.dataset.z,was=b.getAttribute("aria-pressed")==="true";
+  zb.forEach(x=>x.setAttribute("aria-pressed","false"));
+  if(!was)b.setAttribute("aria-pressed","true");
+  document.querySelectorAll(".mapcard .zone").forEach(z=>{
+   const hit=was||z.dataset.z===k;
+   z.style.opacity=hit?"1":".16";
+   z.style.transform=(!was&&z.dataset.z===k)?"scale(1.03)":"none";
+   z.style.transformOrigin="center";
+  });
+ });
+}
+function render(){
+ const u=UNITS.find(x=>x.id===unit)||UNITS[3];
+ const pane=$("#pane");
+ if(u.soon){
+  pane.innerHTML=`<div class="soonbox"><h3>${esc(u.t)}</h3>
+   <p>Todavía no cargué esta unidad. Avisame qué temas entran en tu cátedra y la armo.</p>
+   <p><a href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">Pedila en ${AR}</a></p></div>`;
+  history.replaceState(null,"","#"+u.id);drawUnits();return;
+ }
+ pane.innerHTML=`<div class="ctabs" role="tablist">
+   <button role="tab" data-s="cuadro" aria-selected="${sub==="cuadro"}">Cuadro comparativo</button>
+   <button role="tab" data-s="dimorfismo" aria-selected="${sub==="dimorfismo"}">Dimorfismo</button>
+   <button role="tab" data-s="quiz" aria-selected="${sub==="quiz"}">Quiz</button></div>
+  <div id="subpane"></div>`;
+ const sp=$("#subpane");
+ if(sub==="cuadro"){sp.innerHTML=mapCard()+lamina();wireCuadro()}
+ else if(sub==="dimorfismo"){sp.innerHTML=dimorfismo();
+  $("#t25").onclick=()=>{temp="25";sub="dimorfismo";render()};
+  $("#t37").onclick=()=>{temp="37";sub="dimorfismo";render()};
+  if(temp==="25")septa(sp);}
+ else {sp.innerHTML='<div id="quizbox"></div>';startQuiz()}
+ pane.querySelectorAll(".ctabs button").forEach(b=>b.onclick=()=>{sub=b.dataset.s;render()});
+ history.replaceState(null,"","#"+unit+(sub==="cuadro"?"":"/"+sub));
+ drawUnits();
+}
+(function init(){
+ const h=location.hash.slice(1).split("/");
+ if(h[0]&&UNITS.some(u=>u.id===h[0]))unit=h[0];
+ if(["dimorfismo","quiz"].includes(h[1]))sub=h[1];
+ drawUnits();render();
+})();
+</script>
+</body>
+</html>
