@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ojo Clínico · Semiología · @medicinaconfeli</title>
+<meta name="description" content="Simulador de semiología visual (II, III, IV y VI par): vía visual y campos, óptica, motilidad ocular, pupila, examen físico, casos clínicos y glosario.">
+<meta property="og:title" content="Ojo Clínico · @medicinaconfeli">
+<meta property="og:description" content="Simulador de semiología visual (II, III, IV y VI par): vía visual y campos, óptica, motilidad ocular, pupila, examen físico, casos clínicos y glosario.">
+<meta name="author" content="@medicinaconfeli">
+<style>html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>.mcf-crumbs{background:#232d49;color:#fff;font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding-top:env(safe-area-inset-top,0px)}.mcf-crumbs>div{max-width:1120px!important;width:auto!important;margin:0 auto!important;display:flex!important;justify-content:space-between!important;gap:12px;padding:7px max(16px,env(safe-area-inset-left,0px))}.mcf-crumbs a{color:inherit;text-decoration:none;opacity:.85}.mcf-crumbs a:hover{opacity:1;text-decoration:underline}</style>
+</head>
+<body>
+<div class="mcf-crumbs" role="navigation" aria-label="Ubicación"><div><a href="/semio/">← Semiología</a><a href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">@medicinaconfeli</a></div></div>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: banco de examen oftalmológico. Header con módulos, cada módulo = mesa de trabajo (visual a la izquierda, controles a la derecha). */
+:root{
+  --paper:#EEF2F3; --surface:#FFFFFF; --sunk:#E3E9EB; --ink:#13212B; --muted:#55666F; --line:#CFD9DD;
+  --accent:#0A7A72; --accent-ink:#06524C; --accent-bg:#D7EEEA;
+  --nasal:#D98A1E; --temporal:#2F6FB5; --rad:#7B5BB8; --lesion:#C8372D; --lesion-bg:#F8DEDA;
+  --ok:#2E7D4F; --ok-bg:#DCEFE2;
+  --display:"Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#0D1417; --surface:#141E23; --sunk:#0F181C; --ink:#E4ECEF; --muted:#93A6AE; --line:#26363D;
+  --accent:#3DBFB3; --accent-ink:#9BE3DA; --accent-bg:#123632;
+  --nasal:#F0A43C; --temporal:#6FA6E6; --rad:#A88BE6; --lesion:#F0645B; --lesion-bg:#3A1A18;
+  --ok:#6CCB8F; --ok-bg:#16301F; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --paper:#0D1417; --surface:#141E23; --sunk:#0F181C; --ink:#E4ECEF; --muted:#93A6AE; --line:#26363D;
+  --accent:#3DBFB3; --accent-ink:#9BE3DA; --accent-bg:#123632;
+  --nasal:#F0A43C; --temporal:#6FA6E6; --rad:#A88BE6; --lesion:#F0645B; --lesion-bg:#3A1A18;
+  --ok:#6CCB8F; --ok-bg:#16301F; color-scheme:dark }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:16px/1.55 var(--body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.hwrap{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 0;display:flex;flex-direction:column;gap:6px}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font:700 22px/1 var(--display);letter-spacing:-.01em}
+.brand span{font:12px var(--mono);color:var(--muted)}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -4px}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;text-decoration:none;color:var(--muted);font:500 14px var(--body);padding:8px 12px 10px;border-bottom:3px solid transparent;white-space:nowrap}
+nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+nav a:hover{color:var(--ink)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.gl:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+main{max-width:1200px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+h1{font:700 clamp(26px,4vw,36px)/1.1 var(--display);letter-spacing:-.015em;margin:0 0 6px;text-wrap:balance}
+h2{font:700 20px/1.2 var(--display);margin:0 0 8px;text-wrap:balance}
+h3{font:700 16px/1.25 var(--display);margin:0 0 6px}
+.lede{color:var(--muted);max-width:68ch;margin:0 0 18px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+@media (max-width:880px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button,.chip{font:500 14px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;line-height:1.3}
+button:hover{border-color:var(--muted)}
+button[aria-pressed="true"],.chip.on{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+button.sq{border-radius:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ctl{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:14px}
+.ctl label{color:var(--muted)}
+.ctl output{font:500 13px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent)}
+canvas{display:block;width:100%;border-radius:10px}
+.scene{position:relative;background:#000;border-radius:12px;overflow:hidden}
+.scene canvas{border-radius:0}
+.scene .tag{position:absolute;left:10px;top:10px;font:500 12px var(--mono);color:#fff;background:rgba(0,0,0,.55);padding:3px 8px;border-radius:6px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fields figure{margin:0;text-align:center}
+.fields canvas{max-width:240px;margin:0 auto}
+.fields figcaption{font:500 12px var(--mono);color:var(--muted);margin-top:4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:700}
+.note{font-size:13px;color:var(--muted)}
+.callout{border-radius:10px;padding:10px 12px;background:var(--sunk);font-size:14px}
+.callout.bad{background:var(--lesion-bg)}
+.callout.good{background:var(--ok-bg)}
+.mn{border-left:3px solid var(--accent);border-radius:0;padding:4px 0 4px 10px;font-size:14px}
+.pill{display:inline-block;font:500 12px var(--mono);padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.pill.red{background:var(--lesion-bg);color:var(--lesion)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+svg text{font-family:var(--body)}
+.svgt{fill:var(--muted);font-size:11px}
+.svgh{fill:var(--ink);font-size:12px;font-weight:700}
+.marker{cursor:pointer}
+.marker circle.dot{fill:var(--surface);stroke:var(--lesion);stroke-width:2}
+.marker:hover circle.dot,.marker:focus circle.dot{fill:var(--lesion-bg)}
+.marker.on circle.dot{fill:var(--lesion)}
+.marker text{fill:var(--lesion);font:700 10px var(--mono);pointer-events:none}
+.marker.on text{fill:var(--surface)}
+.gl{text-decoration:underline dotted var(--accent);text-underline-offset:3px;text-decoration-thickness:1.5px;cursor:help;color:inherit}
+.gl:hover{background:var(--accent-bg);border-radius:3px}
+#tip{position:fixed;z-index:50;max-width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-size:14px;line-height:1.45;pointer-events:auto}
+#tip h4{font:700 17px/1.1 var(--display);margin:0 0 6px}
+.ety{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.ety span{font:12px var(--mono);background:var(--accent-bg);color:var(--accent-ink);padding:2px 7px;border-radius:6px}
+.ety span b{font-weight:500}
+#tip p{margin:0 0 6px}
+#tip .mn{margin-top:6px}
+#tip a{color:var(--accent);font-size:13px}
+.glgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;scroll-margin-top:120px}
+.card h3{font-size:20px;margin:0}
+.card .ety{margin:0}
+.card p{margin:0;font-size:14px}
+.card.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.search{width:100%;max-width:420px;font:16px var(--body);padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+select{font:14px var(--body);padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.pad{position:relative;aspect-ratio:2/1;max-width:100%;background:var(--sunk);border-radius:12px;touch-action:none;cursor:crosshair;overflow:hidden}
+.pad svg{width:100%;height:100%;display:block}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font:11px/1.25 var(--mono)}
+.hgrid div{background:var(--sunk);border-radius:6px;padding:6px 4px;text-align:center;min-height:44px;border:1.5px solid transparent}
+.hgrid div.cur{border-color:var(--accent)}
+.hgrid div.bad{background:var(--lesion-bg);color:var(--lesion)}
+.eyes svg{width:100%;height:auto;display:block}
+.chain{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:12px}
+.chain span{padding:4px 8px;border-radius:6px;background:var(--sunk)}
+.chain span.hit{background:var(--lesion);color:var(--surface)}
+.chain em{font-style:normal;color:var(--muted)}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border-radius:10px;padding:10px 12px}
+.opts button.right{background:var(--ok-bg);border-color:var(--ok);color:var(--ink)}
+.opts button.wrong{background:var(--lesion-bg);border-color:var(--lesion);color:var(--ink)}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:260px}
+.quad button{border-radius:8px;padding:12px 6px;font-size:13px}
+.quad button.seen{background:var(--ok-bg);border-color:var(--ok)}
+.quad button.miss{background:var(--lesion-bg);border-color:var(--lesion)}
+.lens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.step{display:flex;align-items:center;gap:6px;justify-content:space-between;background:var(--sunk);border-radius:10px;padding:6px 8px}
+.step span{font:500 14px var(--mono);font-variant-numeric:tabular-nums}
+.step small{display:block;font:11px var(--body);color:var(--muted)}
+.step button{width:34px;height:34px;padding:0;border-radius:8px;font:500 18px var(--mono)}
+.hidden-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header>
+  <div class="hwrap">
+    <div class="brand"><b>Ojo Clínico</b><span>simulador de semiología visual · II, III, IV y VI par</span></div>
+    <nav aria-label="Módulos">
+      <a href="#via">Vía visual</a>
+      <a href="#optica">Óptica y lentes</a>
+      <a href="#motilidad">Motilidad</a>
+      <a href="#pupila">Pupila y reflejos</a>
+      <a href="#examen">Examen físico</a>
+      <a href="#casos">Casos clínicos</a>
+      <a href="#glosario">Glosario</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= VÍA VISUAL ================= -->
+<section id="m-via" data-mod="via">
+  <h1>Vía visual y campos</h1>
+  <p class="lede">Tocá un punto rojo de la vía para lesionarlo. Vas a ver el campo visual de cada ojo y cómo se vería el mundo para el paciente. Probá tapar un ojo, usar una foto tuya o la cámara del celular.</p>
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel">
+        <p class="eyebrow">Lo que ve el paciente · mirá la cruz central</p>
+        <div class="scene"><canvas id="vScene"></canvas><span class="tag" id="vTag">Ambos ojos</span></div>
+        <video id="camVideo" playsinline muted hidden></video>
+        <div class="row" style="margin-top:12px">
+          <div class="chips" role="group" aria-label="Ojos abiertos">
+            <button data-view="bin" aria-pressed="true">Ambos ojos</button>
+            <button data-view="OI">Tapar OD (ve el OI)</button>
+            <button data-view="OD">Tapar OI (ve el OD)</button>
+          </div>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div class="chips" role="group" aria-label="Estilo del defecto">
+            <button data-mode="negro" aria-pressed="true">Zonas negras</button>
+            <button data-mode="real">Más realista</button>
+          </div>
+          <div class="chips">
+            <button data-src="paisaje" aria-pressed="true">Paisaje</button>
+            <button data-src="cam" class="camBtn">Usar cámara</button>
+            <label class="chip" for="photoIn">Usar foto</label>
+          </div>
+          <input type="file" accept="image/*" capture="environment" id="photoIn" class="hidden-input">
+        </div>
+        <p class="note" id="camNote" hidden></p>
+      </div>
+      <div class="panel">
+        <div class="fields">
+          <figure><canvas id="fOI"></canvas><figcaption>Campo OI</figcaption></figure>
+          <figure><canvas id="fOD"></canvas><figcaption>Campo OD</figcaption></figure>
+        </div>
+        <p class="note" style="margin:8px 0 0">Los campos se dibujan como los ve el paciente: la derecha del dibujo es su derecha. El óvalo gris es el punto ciego (papila).</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <p class="eyebrow">Vía óptica vista desde arriba</p>
+        <svg id="viaSvg" viewBox="0 0 400 540" role="img" aria-label="Esquema de la vía óptica con puntos de lesión"></svg>
+        <div class="legend"><span><i style="background:var(--temporal)"></i>Fibras temporales (no cruzan)</span><span><i style="background:var(--nasal)"></i>Fibras nasales (cruzan)</span><span><i style="background:var(--rad)"></i>Radiaciones ópticas</span></div>
+        <div class="row" style="margin-top:10px"><button id="vNormal" class="sq">Quitar lesión</button><button id="vBi" class="sq">Lesión occipital bilateral</button></div>
+      </div>
+      <div class="panel" id="vInfo" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ÓPTICA ================= -->
+<section id="m-optica" data-mod="optica" hidden>
+  <h1>Óptica, refracción y caja de lentes</h1>
+  <p class="lede">Armá un paciente con su defecto refractivo y edad. Después graduálo con la caja de prueba: sumá esfera y cilindro hasta que la imagen quede nítida, igual que en el consultorio.</p>
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel">
+        <p class="eyebrow">Lo que ve el paciente</p>
+        <div class="scene"><canvas id="oScene"></canvas><span class="tag" id="oTag">Lejos · sin anteojos</span></div>
+        <div class="row" style="margin-top:12px">
+          <div class="chips" role="group" aria-label="Escena">
+            <button data-oscene="snellen" aria-pressed="true">Cartilla de Snellen</button>
+            <button data-oscene="reloj">Reloj astigmático</button>
+            <button data-oscene="lectura">Texto de cerca</button>
+            <button data-oscene="paisaje">Paisaje</button>
+            <button data-oscene="cam">Cámara</button>
+            <label class="chip" for="photoIn2">Foto</label>
+          </div>
+          <input type="file" accept="image/*" capture="environment" id="photoIn2" class="hidden-input">
+        </div>
+        <div class="row" style="margin-top:10px">
+          <div class="chips" role="group" aria-label="Distancia">
+            <button data-dist="lejos" aria-pressed="true">Mirar lejos (6 m)</button>
+            <button data-dist="cerca">Mirar cerca (40 cm)</button>
+          </div>
+        </div>
+        <p class="note" id="camNote2" hidden></p>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Corte del ojo · trayecto de la luz</p>
+        <svg id="raySvg" viewBox="0 0 520 230" role="img" aria-label="Diagrama de rayos en el ojo"></svg>
+        <p class="note" id="rayNote" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h2>1 · El paciente</h2>
+        <div class="chips" style="margin-bottom:12px" id="oPresets"></div>
+        <div class="stack" style="gap:10px">
+          <div class="ctl"><label for="oA">Esfera (miopía − / hipermetropía +)</label><input type="range" id="oA" min="-8" max="6" step="0.25"><output id="oAo"></output></div>
+          <div class="ctl"><label for="oCyl">Astigmatismo (cilindro)</label><input type="range" id="oCyl" min="0" max="4" step="0.25"><output id="oCylo"></output></div>
+          <div class="ctl"><label for="oAx">Eje del astigmatismo</label><input type="range" id="oAx" min="0" max="180" step="5"><output id="oAxo"></output></div>
+          <div class="ctl"><label for="oAge">Edad</label><input type="range" id="oAge" min="8" max="80" step="1"><output id="oAgeo"></output></div>
+          <div class="ctl"><label for="oCat">Catarata</label><input type="range" id="oCat" min="0" max="1" step="0.05"><output id="oCato"></output></div>
+          <div class="row"><span class="note">Tipo de catarata</span>
+            <div class="chips" role="group" aria-label="Tipo de catarata">
+              <button data-cat="nuclear" aria-pressed="true">Nuclear</button>
+              <button data-cat="cortical">Cortical</button>
+              <button data-cat="subcapsular">Subcapsular posterior</button>
+            </div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>2 · Caja de lentes de prueba</h2>
+        <p class="note" style="margin:0 0 10px">Probá lentes como en el foróptero. La lente negativa aleja el foco, la positiva lo acerca.</p>
+        <div class="lens">
+          <div class="step"><button data-lens="sph" data-d="-0.25" aria-label="Restar esfera">−</button><span><small>Esfera</small><b id="lSph">0,00</b></span><button data-lens="sph" data-d="0.25" aria-label="Sumar esfera">+</button></div>
+          <div class="step"><button data-lens="cyl" data-d="-0.25" aria-label="Restar cilindro">−</button><span><small>Cilindro</small><b id="lCyl">0,00</b></span><button data-lens="cyl" data-d="0.25" aria-label="Sumar cilindro">+</button></div>
+          <div class="step"><button data-lens="ax" data-d="-5" aria-label="Rotar eje">−</button><span><small>Eje</small><b id="lAx">180°</b></span><button data-lens="ax" data-d="5" aria-label="Rotar eje">+</button></div>
+          <div class="step"><button data-lens="add" data-d="-0.25" aria-label="Restar adición">−</button><span><small>Adición (cerca)</small><b id="lAdd">0,00</b></span><button data-lens="add" data-d="0.25" aria-label="Sumar adición">+</button></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button id="lWear" class="sq" aria-pressed="false">Ponerle los anteojos</button>
+          <button id="lAuto" class="sq">Graduar automáticamente</button>
+          <button id="lReset" class="sq">Vaciar montura</button>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h2>3 · Resultado</h2>
+        <dl class="kv" id="oKv"></dl>
+        <div class="callout" id="oMsg" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOTILIDAD ================= -->
+<section id="m-motilidad" data-mod="motilidad" hidden>
+  <h1>Motilidad ocular extrínseca</h1>
+  <p class="lede">Arrastrá la linterna en el recuadro para que el paciente la siga con la mirada. Paralizá un nervio y fijate qué ojo se queda atrás, hacia dónde se desvía y cómo aparece la diplopía.</p>
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel">
+        <p class="eyebrow">El paciente, de frente (su ojo derecho está a tu izquierda)</p>
+        <div class="eyes" id="mEyes"></div>
+        <div class="pad" id="mPad" aria-label="Mové la linterna para dirigir la mirada" tabindex="0"></div>
+        <div class="row" style="margin-top:10px"><button class="sq" id="mH">Recorrer la H</button><button class="sq" id="mCenter">Al centro</button><span class="note">Teclado: flechas para mover la linterna.</span></div>
+      </div>
+      <div class="panel">
+        <p class="eyebrow">Lo que ve el paciente</p>
+        <canvas id="mDip"></canvas>
+        <p class="note" id="mDipNote" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h2>Lesión</h2>
+        <div class="chips" role="group" aria-label="Nervio" id="mPalsy">
+          <button data-palsy="normal" aria-pressed="true">Normal</button>
+          <button data-palsy="III">III par</button>
+          <button data-palsy="IV">IV par</button>
+          <button data-palsy="VI">VI par</button>
+          <button data-palsy="OIN">Oftalmoplejía internuclear</button>
+        </div>
+        <div class="chips" role="group" aria-label="Lado" style="margin-top:8px">
+          <button data-mside="D" aria-pressed="true">Lado derecho</button>
+          <button data-mside="I">Lado izquierdo</button>
+        </div>
+        <div id="mInfo" style="margin-top:12px"></div>
+      </div>
+      <div class="panel">
+        <h3>Las 9 posiciones de mirada</h3>
+        <p class="note" style="margin:0 0 8px">Cada casilla muestra los músculos que trabajan juntos (yunta, ley de Hering), vistos por el examinador. En rojo, los que fallan.</p>
+        <div class="hgrid" id="mHgrid"></div>
+      </div>
+      <div class="panel">
+        <h2>Nistagmo</h2>
+        <div class="eyes" id="nEyes"></div>
+        <canvas id="nTrace" style="margin-top:8px"></canvas>
+        <div class="chips" role="group" aria-label="Tipo de nistagmo" style="margin-top:10px" id="nType">
+          <button data-nys="jerkR" aria-pressed="true">Horizontal, batiente a la derecha</button>
+          <button data-nys="jerkL">Horizontal, batiente a la izquierda</button>
+          <button data-nys="pend">Pendular</button>
+          <button data-nys="down">Vertical hacia abajo</button>
+          <button data-nys="up">Vertical hacia arriba</button>
+        </div>
+        <div class="stack" style="gap:8px;margin-top:10px">
+          <div class="ctl"><label for="nAmp">Amplitud</label><input type="range" id="nAmp" min="0.05" max="0.5" step="0.01" value="0.22"><output id="nAmpo"></output></div>
+          <div class="ctl"><label for="nFreq">Frecuencia</label><input type="range" id="nFreq" min="0.5" max="5" step="0.1" value="2"><output id="nFreqo"></output></div>
+        </div>
+        <canvas id="nScene" style="margin-top:10px"></canvas>
+        <p class="note" id="nNote" style="margin:6px 0 0"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PUPILA ================= -->
+<section id="m-pupila" data-mod="pupila" hidden>
+  <h1>Pupila y reflejos</h1>
+  <p class="lede">Iluminá cada ojo, hacé la prueba de la linterna oscilante o acercale un objeto para ver la tríada de cerca. Elegí una lesión y observá qué pupila falla y cuándo.</p>
+  <div class="grid2">
+    <div class="stack">
+      <div class="panel">
+        <p class="eyebrow">El paciente, de frente</p>
+        <div class="eyes" id="pEyes"></div>
+        <dl class="kv" id="pKv" style="margin-top:10px"></dl>
+        <div class="row" style="margin-top:12px">
+          <button class="sq" data-light="OD">Linterna en OD</button>
+          <button class="sq" data-light="OI">Linterna en OI</button>
+          <button class="sq" data-light="swing">Linterna oscilante</button>
+          <button class="sq" data-light="off">Apagar</button>
+          <button class="sq" id="pNear" aria-pressed="false">Acercar objeto (cerca)</button>
+        </div>
+        <div class="ctl" style="margin-top:12px"><label for="pAmb">Luz de la sala</label><input type="range" id="pAmb" min="0" max="1" step="0.05" value="0.35"><output id="pAmbo"></output></div>
+      </div>
+      <div class="panel">
+        <h3>Vía del reflejo</h3>
+        <p class="eyebrow" style="margin-top:8px">Fotomotor (parasimpático)</p>
+        <div class="chain" id="pChainPara"></div>
+        <p class="eyebrow" style="margin-top:12px">Dilatación (simpático, 3 neuronas)</p>
+        <div class="chain" id="pChainSymp"></div>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="panel">
+        <h2>Lesión</h2>
+        <div class="chips" role="group" aria-label="Lesión pupilar" id="pCond"></div>
+        <div id="pInfo" style="margin-top:12px"></div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h3>Qué está pasando</h3>
+        <div class="callout" id="pLive"></div>
+        <p class="mn" id="pRule" style="margin-top:12px"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXAMEN ================= -->
+<section id="m-examen" data-mod="examen" hidden>
+  <h1>Examen físico simulado</h1>
+  <p class="lede">Tres maniobras de consultorio: campimetría por confrontación con un paciente misterioso, cover test y fondo de ojo con oftalmoscopio.</p>
+  <div class="grid3">
+    <div class="panel">
+      <h2>Campimetría por confrontación</h2>
+      <p class="note" style="margin:0 0 10px">Hay un paciente con un defecto oculto. Tapale un ojo, mostrá el dedo en cada cuadrante y anotá si lo ve.</p>
+      <div class="chips" role="group" aria-label="Ojo evaluado" style="margin-bottom:10px">
+        <button data-ceye="OD" aria-pressed="true">Evaluar OD</button>
+        <button data-ceye="OI">Evaluar OI</button>
+      </div>
+      <div class="row" style="align-items:flex-start;gap:16px">
+        <div>
+          <p class="eyebrow">Cuadrantes del campo (vista del paciente)</p>
+          <div class="quad" id="cQuad"></div>
+        </div>
+        <div style="flex:1;min-width:150px">
+          <div class="fields" style="grid-template-columns:1fr 1fr;gap:8px">
+            <figure><canvas id="cFOI"></canvas><figcaption>OI</figcaption></figure>
+            <figure><canvas id="cFOD"></canvas><figcaption>OD</figcaption></figure>
+          </div>
+        </div>
+      </div>
+      <p class="eyebrow" style="margin-top:12px">¿Qué defecto tiene?</p>
+      <div class="opts" id="cOpts"></div>
+      <div id="cRes" style="margin-top:10px"></div>
+      <button class="sq" id="cNew" style="margin-top:10px">Nuevo paciente</button>
+    </div>
+    <div class="panel">
+      <h2>Cover test</h2>
+      <p class="note" style="margin:0 0 10px">Tapá un ojo y mirá el otro: si se mueve para fijar, había una desviación manifiesta (tropía). Al destapar, un ojo que se reacomoda indica foria.</p>
+      <div class="eyes" id="ctEyes"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="sq" data-cover="OD">Tapar OD</button>
+        <button class="sq" data-cover="OI">Tapar OI</button>
+        <button class="sq" data-cover="none">Destapar</button>
+      </div>
+      <p class="eyebrow" style="margin-top:12px">Paciente</p>
+      <div class="chips" role="group" aria-label="Desviación" id="ctDev"></div>
+      <div class="callout" id="ctMsg" style="margin-top:10px" aria-live="polite"></div>
+    </div>
+    <div class="panel">
+      <h2>Fondo de ojo (OD)</h2>
+      <p class="note" style="margin:0 0 10px">Con el oftalmoscopio ves un círculo chico: recorré la retina con el dedo o el mouse hasta encontrar la papila.</p>
+      <canvas id="fdCanvas" style="touch-action:none;cursor:crosshair"></canvas>
+      <div class="chips" role="group" aria-label="Hallazgo" style="margin-top:10px" id="fdType">
+        <button data-fd="normal" aria-pressed="true">Normal</button>
+        <button data-fd="edema">Papiledema</button>
+        <button data-fd="atrofia">Atrofia óptica</button>
+        <button data-fd="glaucoma">Excavación glaucomatosa</button>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="sq" id="fdScope" aria-pressed="true">Modo oftalmoscopio</button></div>
+      <div class="callout" id="fdMsg" style="margin-top:10px"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASOS ================= -->
+<section id="m-casos" data-mod="casos" hidden>
+  <h1>Casos clínicos</h1>
+  <p class="lede">Leé el caso, mirá los hallazgos y ubicá la lesión. Después abrilo en el simulador para jugar con él.</p>
+  <div class="grid2">
+    <div class="panel">
+      <div class="row" style="justify-content:space-between"><p class="eyebrow" id="kNum" style="margin:0"></p><div class="row"><button class="sq" id="kPrev">Anterior</button><button class="sq" id="kNext">Siguiente</button></div></div>
+      <h2 id="kTitle" style="margin-top:10px"></h2>
+      <p id="kText"></p>
+      <div id="kVis"></div>
+    </div>
+    <div class="panel">
+      <h3 id="kQ"></h3>
+      <div class="opts" id="kOpts"></div>
+      <div id="kExp" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GLOSARIO ================= -->
+<section id="m-glosario" data-mod="glosario" hidden>
+  <h1>Glosario</h1>
+  <p class="lede">Cada término separado en sus raíces y con un truco para recordarlo. En el resto del simulador, pasá el mouse (o tocá) cualquier palabra subrayada para ver su definición sin salir de donde estás.</p>
+  <div class="row" style="margin-bottom:14px">
+    <input type="search" class="search" id="gSearch" placeholder="Buscar: hemianopsia, ptosis, quiasma…" aria-label="Buscar en el glosario">
+  </div>
+  <div class="chips" id="gCats" style="margin-bottom:16px"></div>
+  <div class="glgrid" id="gGrid"></div>
+</section>
+</main>
+<div id="tip" hidden role="tooltip"></div>
+
+<script>
+"use strict";
+/* ============ utilidades ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const fmtD=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2).replace('.',',');
+const SVGNS='http://www.w3.org/2000/svg';
+function fit(c,aspect){const w=Math.max(10,c.clientWidth),h=Math.round(w*aspect),d=Math.min(2,window.devicePixelRatio||1);
+  const W=Math.round(w*d),H=Math.round(h*d); if(c.width!==W||c.height!==H){c.width=W;c.height=H;} c.style.height=h+'px';
+  const ctx=c.getContext('2d'); ctx.setTransform(d,0,0,d,0,0); return {ctx,w,h};}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;}}
+function setPressed(group,attr,val){$$(`[${attr}]`,group).forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute(attr)===val)));}
+
+/* ============ GLOSARIO: datos ============ */
+const GL=[
+ {id:'amaurosis',t:'Amaurosis',k:['amaurosis'],c:'Campo visual',e:[['amaurós','oscuro (gr.)'],['-osis','estado']],d:'Pérdida total de la visión de un ojo (o de ambos). La lesión completa de un nervio óptico produce amaurosis de ese ojo.',m:'Pensá en "quedar a oscuras": un ojo apagado = nervio óptico de ese ojo.'},
+ {id:'hemianopsia',t:'Hemianopsia',k:['hemianopsia','hemianopsias','hemianopía'],c:'Campo visual',e:[['hemi-','mitad'],['an-','sin'],['ópsis','visión']],d:'Pérdida de la visión en la mitad del campo visual de uno o ambos ojos.',m:'"Media sin vista". El nombre describe el CAMPO perdido, no la retina dañada.'},
+ {id:'homonima',t:'Homónima',k:['homónima','homónimas','homónimo','homónimos'],c:'Campo visual',e:[['homós','igual'],['ónoma','nombre']],d:'Defecto del mismo lado del campo en ambos ojos (por ejemplo, las dos mitades izquierdas). Indica lesión retroquiasmática (cintilla, radiaciones o corteza) del lado opuesto.',m:'"Mismo nombre": izquierda con izquierda. Lesión detrás del quiasma, del lado contrario.'},
+ {id:'heteronima',t:'Heterónima',k:['heterónima','heterónimas'],c:'Campo visual',e:[['héteros','distinto'],['ónoma','nombre']],d:'Cada ojo pierde un lado diferente del campo (bitemporal o binasal). Indica lesión a nivel del quiasma.',m:'Hetero = distinto: cada ojo pierde un lado distinto → pensá en el quiasma.'},
+ {id:'bitemporal',t:'Bitemporal',k:['bitemporal'],c:'Campo visual',e:[['bi-','dos'],['temporal','hacia la sien']],d:'Pérdida de las dos mitades temporales (externas) del campo. Típica de la compresión central del quiasma por un adenoma de hipófisis.',m:'Visión con "anteojeras de caballo": se ve el centro, se pierden los costados.'},
+ {id:'binasal',t:'Binasal',k:['binasal'],c:'Campo visual',e:[['bi-','dos'],['nasal','hacia la nariz']],d:'Pérdida de las dos mitades nasales del campo. Rara: requiere lesión de ambos bordes laterales del quiasma (carótidas ateromatosas) o glaucoma.',m:'Dos lesiones que aprietan el quiasma desde afuera.'},
+ {id:'cuadrantopsia',t:'Cuadrantopsia',k:['cuadrantopsia','cuadrantopsias','cuadrantanopsia'],c:'Campo visual',e:[['quadrans','cuarta parte (lat.)'],['ópsis','visión (gr.)']],d:'Pérdida de un cuadrante del campo. Homónima superior: asa de Meyer (lóbulo temporal). Homónima inferior: radiaciones parietales.',m:'T de Temporal → Techo (superior). P de Parietal → Piso (inferior). "Pie en el cielo" = temporal.'},
+ {id:'escotoma',t:'Escotoma',k:['escotoma','escotomas','hemiescotoma'],c:'Campo visual',e:[['skótos','oscuridad'],['-oma','formación']],d:'Área ciega rodeada de visión conservada. El punto ciego fisiológico corresponde a la papila.',m:'Una isla de oscuridad en un mar de visión.'},
+ {id:'puntociego',t:'Punto ciego',k:['punto ciego'],c:'Campo visual',e:[['papila','sin fotorreceptores']],d:'Escotoma fisiológico de cada ojo, unos 15° hacia temporal de la fijación. Corresponde a la papila, que no tiene conos ni bastones.',m:'Está del lado de la sien en el campo, porque la papila está del lado de la nariz en la retina: todo se invierte.'},
+ {id:'congruencia',t:'Congruencia',k:['congruente','incongruente','congruencia'],c:'Campo visual',e:[['congruere','coincidir (lat.)']],d:'Grado de semejanza del defecto entre ambos ojos en una hemianopsia homónima. Más congruente cuanto más posterior la lesión; incongruente en la cintilla.',m:'Cuanto más atrás, más parecidos los dos ojos.'},
+ {id:'respeto',t:'Respeto macular',k:['respeto macular','preservación macular'],c:'Campo visual',e:[['macula','mancha (lat.)']],d:'Conservación de la visión central en una hemianopsia homónima. Sugiere lesión occipital: el polo occipital tiene doble irrigación (cerebral posterior y media).',m:'El centro se salva porque tiene dos arterias.'},
+ {id:'campimetria',t:'Campimetría',k:['campimetría','confrontación','campo visual','campos visuales'],c:'Campo visual',e:[['campus','llanura (lat.)'],['métron','medida (gr.)']],d:'Medición del campo visual: lo que ve un ojo quieto (≈ 90° temporal, 60° nasal, 60° superior, 70° inferior). En la consulta se hace por confrontación.',m:'Medir el "terreno" que el ojo cubre sin moverse.'},
+ {id:'quiasma',t:'Quiasma óptico',k:['quiasma'],c:'Anatomía',e:[['chíasma','cruce en X (letra χ)']],d:'Cruce de las fibras nasales de ambas retinas, por encima de la silla turca. Las fibras temporales siguen del mismo lado.',m:'χ = cruce. Cruzan las nasales, que traen el campo temporal.'},
+ {id:'cintilla',t:'Cintilla óptica',k:['cintilla','cintillas','tracto óptico'],c:'Anatomía',e:[['cinctus','ceñido, banda (lat.)']],d:'Sigue al quiasma y lleva fibras temporales del ojo homolateral y nasales del contralateral hasta el cuerpo geniculado lateral. Su lesión da hemianopsia homónima contralateral incongruente.',m:'Después del quiasma, cada cintilla "ve" la mitad opuesta del mundo.'},
+ {id:'geniculado',t:'Cuerpo geniculado lateral',k:['geniculado','CGL'],c:'Anatomía',e:[['geniculum','rodillita (lat.)']],d:'Núcleo del tálamo donde hacen sinapsis las fibras de la cintilla; de allí parten las radiaciones ópticas. Las fibras pupilares no pasan por él: salen antes hacia el mesencéfalo.',m:'Tiene forma de rodilla doblada.'},
+ {id:'radiaciones',t:'Radiaciones ópticas',k:['radiaciones ópticas','radiaciones'],c:'Anatomía',e:[['radiatio','emisión de rayos (lat.)']],d:'Fibras del geniculado a la corteza occipital. Las inferiores rodean el asta temporal (asa de Meyer, campo superior); las superiores pasan por el parietal (campo inferior).',m:'Se abren como los rayos de un abanico.'},
+ {id:'meyer',t:'Asa de Meyer',k:['asa de Meyer'],c:'Anatomía',e:[['Adolf Meyer','psiquiatra suizo (1866-1950)']],d:'Fibras inferiores de las radiaciones que hacen un rodeo por el lóbulo temporal. Su lesión: cuadrantopsia homónima superior contralateral ("pie en el cielo").',m:'Meyer = temporal = Techo.'},
+ {id:'calcarina',t:'Cisura calcarina',k:['calcarina','área 17'],c:'Anatomía',e:[['calcar','espolón (lat.)']],d:'Cisura de la cara medial del occipital con la corteza visual primaria (área 17 de Brodmann). Su labio superior representa el campo inferior y viceversa.',m:'El espolón del occipital. Todo invertido: arriba ve abajo.'},
+ {id:'macula',t:'Mácula y fóvea',k:['mácula','fóvea','macular'],c:'Anatomía',e:[['macula','mancha'],['fovea','hoyo (lat.)']],d:'La mácula es la zona central de la retina, de visión fina. La fóvea es su depresión central, solo con conos: máxima agudeza.',m:'La fóvea es el "hoyito" donde cae la letra que estás leyendo.'},
+ {id:'papila',t:'Papila óptica',k:['papila','disco óptico'],c:'Anatomía',e:[['papilla','botoncito (lat.)']],d:'Lugar donde los axones de las células ganglionares salen del ojo formando el nervio óptico. No tiene fotorreceptores: es el punto ciego.',m:'Es el "enchufe" del ojo.'},
+ {id:'papiledema',t:'Papiledema',k:['papiledema','edema de papila'],c:'Anatomía',e:[['papilla','botoncito (lat.)'],['oídema','hinchazón (gr.)']],d:'Edema bilateral de la papila por hipertensión endocraneal: bordes borrosos, papila elevada, venas ingurgitadas, hemorragias en llama, sin pulso venoso.',m:'Papila que "se desborda": bordes borrados = presión alta adentro del cráneo.'},
+ {id:'agudeza',t:'Agudeza visual',k:['agudeza visual','agudeza'],c:'Refracción',e:[['acutus','afilado (lat.)']],d:'Capacidad de distinguir detalles finos. Se mide con la cartilla de Snellen de lejos y Jaeger de cerca. 20/20 (10/10) es lo normal.',m:'20/40: ve a 20 pies lo que un ojo normal ve a 40.'},
+ {id:'dioptria',t:'Dioptría',k:['dioptría','dioptrías'],c:'Refracción',e:[['dióptra','instrumento para mirar a través (gr.)']],d:'Unidad de potencia de una lente: inversa de la distancia focal en metros. Leer a 40 cm exige 2,5 D de acomodación.',m:'D = 1 / metros. 1 / 0,4 m = 2,5 D.'},
+ {id:'miopia',t:'Miopía',k:['miopía','miope','miopes'],c:'Refracción',e:[['mýein','entrecerrar'],['ops','ojo']],d:'La imagen de lo lejano se enfoca por delante de la retina (ojo largo o muy potente). Ve bien de cerca y mal de lejos. Se corrige con lentes negativas (divergentes).',m:'El miope entrecierra los ojos para ver lejos. Miope = Menos (lente −).'},
+ {id:'hipermetropia',t:'Hipermetropía',k:['hipermetropía','hipermétrope','hipermétropes'],c:'Refracción',e:[['hypér','más allá'],['métron','medida'],['ops','vista']],d:'La imagen se enfoca por detrás de la retina (ojo corto). El joven compensa acomodando; con la edad le cuesta ver de cerca y después de lejos. Se corrige con lentes positivas.',m:'Hiper = el foco queda más allá de la retina. Hipermétrope = Más (lente +).'},
+ {id:'astigmatismo',t:'Astigmatismo',k:['astigmatismo'],c:'Refracción',e:[['a-','sin'],['stígma','punto']],d:'La córnea tiene distinta curvatura en dos meridianos: en vez de un punto focal hay dos líneas focales. Visión borrosa y distorsionada a toda distancia. Se corrige con lente cilíndrica en el eje correcto.',m:'Sin punto: la córnea es una cuchara, no una pelota.'},
+ {id:'presbicia',t:'Presbicia',k:['presbicia','présbita','présbitas'],c:'Refracción',e:[['présbys','anciano'],['ops','vista']],d:'Pérdida fisiológica de la acomodación con la edad: el cristalino se endurece. Aparece hacia los 40-45 años: hay que alejar el texto para leer. Se corrige con una adición positiva para cerca.',m:'"Brazos cortos": el présbita aleja el diario cada vez más.'},
+ {id:'acomodacion',t:'Acomodación',k:['acomodación','acomodar','acomoda'],c:'Refracción',e:[['accommodare','adaptar (lat.)']],d:'Aumento de la potencia del cristalino para enfocar de cerca, por contracción del músculo ciliar (III par, parasimpático). Forma la tríada de cerca con la convergencia y la miosis.',m:'Tríada de cerca: acomodo, converjo y achico la pupila.'},
+ {id:'catarata',t:'Catarata',k:['catarata','cataratas'],c:'Refracción',e:[['katarrháktes','cascada, compuerta que cae (gr.)']],d:'Opacidad del cristalino. Baja la agudeza y el contraste, da deslumbramiento y amarillea los colores (nuclear). El reflejo rojo se ve opaco.',m:'Como mirar a través de una cascada o un vidrio empañado.'},
+ {id:'ambliopia',t:'Ambliopía',k:['ambliopía'],c:'Refracción',e:[['amblýs','débil, romo'],['ops','vista']],d:'Baja agudeza de un ojo sin lesión orgánica, por falta de estímulo en la infancia (estrabismo, diferencia de graduación).',m:'El "ojo vago".'},
+ {id:'diplopia',t:'Diplopía',k:['diplopía','diplopia'],c:'Motilidad',e:[['diplóos','doble'],['ops','vista']],d:'Visión doble. Si desaparece al tapar un ojo es binocular, por desalineación ocular (parálisis del III, IV o VI par). La imagen falsa es la más periférica y pertenece al ojo parético.',m:'Si al tapar un ojo se va, el problema es la alineación.'},
+ {id:'estrabismo',t:'Estrabismo',k:['estrabismo'],c:'Motilidad',e:[['strabós','bizco']],d:'Desalineación de los ejes visuales. Paralítico (por lesión de nervio o músculo) o concomitante (igual en todas las miradas).',m:'Ojos que no apuntan al mismo blanco.'},
+ {id:'endotropia',t:'Endotropía',k:['endotropía','esotropía','endoforia'],c:'Motilidad',e:[['éndon / éso','hacia adentro'],['trópos','giro']],d:'Desviación del ojo hacia adentro (convergente). Típica de la parálisis del VI par. Si solo aparece al tapar el ojo es una endoforia.',m:'Endo = adentro: sin el VI, el recto medial arrastra el ojo hacia la nariz.'},
+ {id:'exotropia',t:'Exotropía',k:['exotropía','exoforia'],c:'Motilidad',e:[['éxo','hacia afuera'],['trópos','giro']],d:'Desviación del ojo hacia afuera (divergente). En la parálisis del III par el ojo queda "abajo y afuera".',m:'Exo = exit: se va para afuera.'},
+ {id:'hipertropia',t:'Hipertropía',k:['hipertropía'],c:'Motilidad',e:[['hypér','arriba'],['trópos','giro']],d:'Un ojo queda más alto que el otro. En la parálisis del IV par el ojo afectado queda alto, sobre todo al mirar hacia la nariz y abajo.',m:'El IV baja el ojo; si falla, el ojo flota hacia arriba.'},
+ {id:'nistagmo',t:'Nistagmo',k:['nistagmo','nistagmos','nistagmus'],c:'Motilidad',e:[['nystagmós','cabeceo de sueño (gr.)']],d:'Oscilación rítmica e involuntaria de los ojos. En resorte (fase lenta + fase rápida) o pendular. Se nombra por la dirección de la fase rápida.',m:'Como la cabeza que se cae de sueño (lento) y se levanta de golpe (rápido).'},
+ {id:'oscilopsia',t:'Oscilopsia',k:['oscilopsia'],c:'Motilidad',e:[['oscillare','balancearse (lat.)'],['ópsis','visión (gr.)']],d:'Ilusión de que el entorno se mueve. Frecuente en los nistagmos adquiridos.',m:'El mundo se balancea.'},
+ {id:'oftalmoplejia',t:'Oftalmoplejía',k:['oftalmoplejía'],c:'Motilidad',e:[['ophthalmós','ojo'],['plegé','golpe, parálisis']],d:'Parálisis de uno o varios músculos oculares.',m:'Ojo + "plejía", como en hemiplejía.'},
+ {id:'oin',t:'Oftalmoplejía internuclear',k:['oftalmoplejía internuclear','fascículo longitudinal medial'],c:'Motilidad',e:[['inter-','entre'],['nucleus','núcleo']],d:'Lesión del fascículo longitudinal medial, que une el núcleo del VI con el del III contralateral. En la mirada lateral, el ojo del lado lesionado no aduce y el otro tiene nistagmo al abducir. La convergencia se conserva. Esclerosis múltiple en jóvenes, ACV en mayores.',m:'El ojo que debía acompañar se queda; el otro tiembla.'},
+ {id:'convergencia',t:'Convergencia',k:['convergencia'],c:'Motilidad',e:[['con-','juntos'],['vergere','inclinarse (lat.)']],d:'Ambos ojos rotan hacia adentro para mirar algo cercano (rectos mediales, III par).',m:'Los dos ojos se juntan en la punta de la nariz.'},
+ {id:'ptosis',t:'Ptosis',k:['ptosis'],c:'Pupila',e:[['ptôsis','caída']],d:'Caída del párpado superior. Completa en la parálisis del III par (elevador del párpado); leve en el Horner (músculo de Müller).',m:'Ptosis grande = III par. Ptosis chiquita + pupila chica = Horner.'},
+ {id:'anisocoria',t:'Anisocoria',k:['anisocoria'],c:'Pupila',e:[['an-','no'],['ísos','igual'],['kóre','pupila, "niña"']],d:'Pupilas de distinto tamaño. Si la diferencia aumenta en la oscuridad, la anormal es la chica (no dilata: Horner). Si aumenta con luz, la anormal es la grande (no contrae: III par, Adie).',m:'Oscuro agranda la diferencia → culpable la chica. Luz la agranda → culpable la grande.'},
+ {id:'miosis',t:'Miosis',k:['miosis','miótica','mióticas'],c:'Pupila',e:[['mýein','cerrar (gr.)']],d:'Pupila contraída (menos de 2 mm). Con luz, acomodación, opiáceos o síndrome de Horner.',m:'Miosis = mínima.'},
+ {id:'midriasis',t:'Midriasis',k:['midriasis','midriática','midriáticas'],c:'Pupila',e:[['amydrós','oscuro (gr.; origen discutido)']],d:'Pupila dilatada (más de 6 mm). Paralítica en la lesión del III par; también por oscuridad o fármacos.',m:'Midriasis = muy grande. Midriasis fija + ptosis = III par.'},
+ {id:'fotomotor',t:'Reflejo fotomotor',k:['fotomotor'],c:'Pupila',e:[['phôs','luz'],['motor','que mueve']],d:'Contracción de la pupila iluminada. Aferencia: II par. Eferencia: III par (Edinger-Westphal, ganglio ciliar, esfínter del iris).',m:'La luz entra por el II y la pupila se cierra por el III.'},
+ {id:'consensual',t:'Reflejo consensual',k:['consensual'],c:'Pupila',e:[['consensus','acuerdo (lat.)']],d:'Contracción de la pupila del ojo no iluminado. Existe porque cada núcleo pretectal proyecta a ambos núcleos de Edinger-Westphal.',m:'Las dos pupilas están de acuerdo.'},
+ {id:'dpar',t:'Pupila de Marcus Gunn (DPAR)',k:['Marcus Gunn','DPAR','defecto pupilar aferente'],c:'Pupila',e:[['R. Marcus Gunn','oftalmólogo escocés (1850-1909)']],d:'Defecto pupilar aferente relativo: en la linterna oscilante, al pasar la luz al ojo enfermo ambas pupilas se dilatan, porque ese ojo envía menos señal. Indica lesión del nervio óptico de ese lado.',m:'La pupila "se escapa" cuando la luz llega al ojo enfermo.'},
+ {id:'horner',t:'Síndrome de Horner',k:['Claude Bernard-Horner','Horner'],c:'Pupila',e:[['J. F. Horner','oftalmólogo suizo (1831-1886)']],d:'Lesión de la vía simpática: ptosis leve, miosis, enoftalmos aparente y anhidrosis del mismo lado. La anisocoria aumenta en la oscuridad y la pupila dilata con retraso.',m:'P-M-A: Ptosis, Miosis, Anhidrosis. Buscá Pancoast, disección carotídea o Wallenberg.'},
+ {id:'argyll',t:'Pupila de Argyll Robertson',k:['Argyll Robertson'],c:'Pupila',e:[['D. Argyll Robertson','oftalmólogo escocés (1837-1909)']],d:'Pupilas chicas e irregulares que no reaccionan a la luz pero sí a la acomodación (disociación luz-cerca). Clásico de la neurosífilis.',m:'"Acomoda pero no reacciona".'},
+ {id:'adie',t:'Pupila tónica de Adie',k:['Adie','pupila tónica'],c:'Pupila',e:[['W. J. Adie','neurólogo australiano (1886-1935)']],d:'Pupila grande que reacciona poco y muy lento a la luz, algo mejor (pero lento) a la cerca. Lesión del ganglio ciliar; con arreflexia es el síndrome de Holmes-Adie.',m:'La pupila perezosa: tarda en cerrarse y tarda en volver.'},
+ {id:'enoftalmos',t:'Enoftalmos',k:['enoftalmos'],c:'Pupila',e:[['en-','adentro'],['ophthalmós','ojo']],d:'Hundimiento del globo en la órbita. En el Horner es aparente, por la hendidura palpebral más chica.',m:'Ojo metido para adentro.'},
+ {id:'anhidrosis',t:'Anhidrosis',k:['anhidrosis'],c:'Pupila',e:[['an-','sin'],['hidrós','sudor']],d:'Falta de sudoración. En el Horner preganglionar, de la hemicara del mismo lado.',m:'Sin sudor de ese lado de la cara.'},
+ {id:'parinaud',t:'Síndrome de Parinaud',k:['Parinaud'],c:'Pupila',e:[['H. Parinaud','oftalmólogo francés (1844-1905)']],d:'Síndrome mesencefálico dorsal (por ejemplo, tumor pineal): no puede mirar hacia arriba, disociación luz-cerca y nistagmo de convergencia-retracción.',m:'La pineal aprieta el techo: no puede mirar arriba.'}
+];
+const GLK=[]; GL.forEach(g=>g.k.forEach(k=>GLK.push([k.toLowerCase(),g])));
+GLK.sort((a,b)=>b[0].length-a[0].length);
+const GLMAP=new Map(GLK);
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const GLRE=new RegExp('(?<![\\p{L}\\p{N}])('+GLK.map(x=>esc(x[0])).join('|')+')(?![\\p{L}\\p{N}])','giu');
+
+function glossify(root){
+  if(!root) return;
+  const seen=new Set();
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode(n){
+    const p=n.parentElement; if(!p) return NodeFilter.FILTER_REJECT;
+    if(p.closest('script,style,button,.gl,svg,canvas,input,select,textarea,label,#m-glosario,#tip,nav,header,.nogl,h1')) return NodeFilter.FILTER_REJECT;
+    return /\S/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}});
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(n=>{
+    const txt=n.nodeValue; GLRE.lastIndex=0; let m, last=0, frag=null;
+    while((m=GLRE.exec(txt))){
+      const g=GLMAP.get(m[1].toLowerCase()); if(!g||seen.has(g.id)) continue;
+      seen.add(g.id); frag=frag||document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(txt.slice(last,m.index)));
+      const s=document.createElement('span'); s.className='gl'; s.tabIndex=0; s.dataset.g=g.id; s.textContent=m[1];
+      frag.appendChild(s); last=m.index+m[1].length;
+    }
+    if(frag){frag.appendChild(document.createTextNode(txt.slice(last))); n.parentNode.replaceChild(frag,n);}
+  });
+}
+const GLID=Object.fromEntries(GL.map(g=>[g.id,g]));
+function etyHTML(g){return '<div class="ety">'+g.e.map(p=>`<span><b>${p[0]}</b> · ${p[1]}</span>`).join('')+'</div>';}
+const tip=$('#tip'); let tipFor=null, tipHideT=0;
+function showTip(el){
+  const g=GLID[el.dataset.g]; if(!g) return; clearTimeout(tipHideT); tipFor=el;
+  tip.innerHTML=`<h4>${g.t}</h4>${etyHTML(g)}<p>${g.d}</p><p class="mn">${g.m}</p><a href="#glosario" data-goto="${g.id}">Ver en el glosario</a>`;
+  tip.hidden=false;
+  const r=el.getBoundingClientRect(), tw=tip.offsetWidth, th=tip.offsetHeight, vw=innerWidth, vh=innerHeight;
+  let x=clamp(r.left+r.width/2-tw/2,12,vw-tw-12), y=r.bottom+8;
+  if(y+th>vh-12) y=Math.max(12,r.top-th-8);
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+function hideTip(now){clearTimeout(tipHideT); tipHideT=setTimeout(()=>{tip.hidden=true;tipFor=null;},now?0:180);}
+document.addEventListener('mouseover',e=>{const el=e.target.closest('.gl'); if(el) showTip(el); else if(e.target.closest('#tip')) clearTimeout(tipHideT);});
+document.addEventListener('mouseout',e=>{if(e.target.closest('.gl')||e.target.closest('#tip')) hideTip();});
+document.addEventListener('focusin',e=>{const el=e.target.closest('.gl'); if(el) showTip(el);});
+document.addEventListener('focusout',e=>{if(e.target.closest('.gl')) hideTip();});
+document.addEventListener('click',e=>{
+  const el=e.target.closest('.gl'); if(el){ if(tipFor===el&&!tip.hidden) hideTip(true); else showTip(el); return; }
+  const go=e.target.closest('[data-goto]'); if(go){ e.preventDefault(); hideTip(true); location.hash='glosario'; setTimeout(()=>focusCard(go.dataset.goto),60); return; }
+  if(!e.target.closest('#tip')) hideTip(true);
+});
+addEventListener('scroll',()=>{if(!tip.hidden) hideTip(true);},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') hideTip(true);});
+
+/* ============ ROUTER ============ */
+const MODS=['via','optica','motilidad','pupila','examen','casos','glosario'];
+let current='via';
+const modInit={}, modRender={}, modTick={};
+function route(){
+  const h=(location.hash||'').slice(1); const m=MODS.includes(h)?h:'via'; current=m;
+  MODS.forEach(k=>{$('#m-'+k).hidden=(k!==m);});
+  $$('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+m?'page':'false'));
+  if(modInit[m]&&!modInit[m].done){modInit[m](); modInit[m].done=true;}
+  if(modRender[m]) modRender[m]();
+  hideTip(true); stopCamIfUnused();
+}
+addEventListener('hashchange',route);
+let rT=0; addEventListener('resize',()=>{clearTimeout(rT); rT=setTimeout(()=>{if(modRender[current]) modRender[current]();},120);});
+let lastT=performance.now();
+function loop(t){const dt=Math.min(0.05,(t-lastT)/1000); lastT=t; if(modTick[current]) modTick[current](dt,t/1000); requestAnimationFrame(loop);}
+
+/* ============ CÁMARA Y FOTO compartidas ============ */
+const cam={stream:null, video:$('#camVideo'), photo:null, users:new Set()};
+async function startCam(noteEl){
+  if(cam.stream) return true;
+  try{
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('sin API');
+    cam.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    cam.video.srcObject=cam.stream; await cam.video.play(); noteEl.hidden=true; return true;
+  }catch(err){
+    noteEl.hidden=false;
+    noteEl.innerHTML='Este visor no da acceso a la cámara en vivo. Tocá <b>Usar foto</b> / <b>Foto</b>: en el celular abre la cámara para sacar una foto y el defecto se aplica sobre ella. Si descargás este archivo y lo abrís en el navegador del celular, la cámara en vivo sí funciona.';
+    return false;
+  }
+}
+function stopCamIfUnused(){
+  const need=(current==='via'&&V.src==='cam')||(current==='optica'&&O.scene==='cam');
+  if(!need&&cam.stream){cam.stream.getTracks().forEach(t=>t.stop()); cam.stream=null; cam.video.srcObject=null;}
+}
+function loadPhoto(file,cb){ if(!file) return; const url=URL.createObjectURL(file); const im=new Image(); im.onload=()=>{cam.photo=im; cb();}; im.src=url; }
+function drawCover(ctx,src,w,h,sw,sh){ const s=Math.max(w/sw,h/sh), dw=sw*s, dh=sh*s; ctx.drawImage(src,(w-dw)/2,(h-dh)/2,dw,dh); }
+
+/* ============ PAISAJE procedural ============ */
+let LAND=null;
+function makeLandscape(){
+  const W=1280,H=720, c=document.createElement('canvas'); c.width=W;c.height=H; const x=c.getContext('2d'); const R=rng(7);
+  let g=x.createLinearGradient(0,0,0,H*.55); g.addColorStop(0,'#5E9FD8'); g.addColorStop(1,'#CFE4F2'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  x.fillStyle='#FFE9A8'; x.beginPath(); x.arc(W*.8,H*.17,46,0,7); x.fill(); x.fillStyle='rgba(255,236,170,.25)'; x.beginPath(); x.arc(W*.8,H*.17,80,0,7); x.fill();
+  function cloud(cx,cy,s){x.fillStyle='rgba(255,255,255,.92)'; [[0,0,1],[.9,.15,.8],[-.9,.18,.75],[.35,-.35,.8],[-.3,-.3,.7]].forEach(p=>{x.beginPath();x.arc(cx+p[0]*s,cy+p[1]*s,p[2]*s,0,7);x.fill();});}
+  cloud(W*.22,H*.14,34); cloud(W*.55,H*.09,26); cloud(W*.38,H*.24,20);
+  function ridge(base,amp,col,seed){const r=rng(seed); x.fillStyle=col; x.beginPath(); x.moveTo(0,H); let y=base; for(let i=0;i<=64;i++){y=base-amp*(.5+.5*Math.sin(i*.35+seed))-amp*.6*r(); x.lineTo(W*i/64,y);} x.lineTo(W,H); x.fill();}
+  ridge(H*.47,70,'#8FA7BE',3); ridge(H*.52,50,'#6E8EA6',11);
+  g=x.createLinearGradient(0,H*.5,0,H); g.addColorStop(0,'#86B86C'); g.addColorStop(1,'#4E8A40'); x.fillStyle=g; x.fillRect(0,H*.55,W,H*.45);
+  x.fillStyle='#4F8FC2'; x.beginPath(); x.ellipse(W*.75,H*.6,W*.2,H*.035,0,0,7); x.fill(); x.fillStyle='rgba(255,255,255,.35)'; x.fillRect(W*.62,H*.598,W*.18,2);
+  x.fillStyle='#6E6A66'; x.beginPath(); x.moveTo(W*.47,H*.555); x.lineTo(W*.53,H*.555); x.lineTo(W*.78,H); x.lineTo(W*.22,H); x.fill();
+  x.strokeStyle='#F5F1E6'; x.lineWidth=5; x.setLineDash([26,22]); x.beginPath(); x.moveTo(W*.5,H*.56); x.lineTo(W*.5,H); x.stroke(); x.setLineDash([]);
+  function tree(tx,ty,s){x.fillStyle='#6B4A2E'; x.fillRect(tx-s*.08,ty-s*.5,s*.16,s*.5); x.fillStyle='#2F6B35'; [[0,-.75,.42],[-.25,-.6,.3],[.26,-.62,.3],[0,-1.02,.3]].forEach(p=>{x.beginPath();x.arc(tx+p[0]*s,ty+p[1]*s,p[2]*s,0,7);x.fill();}); x.fillStyle='rgba(255,255,255,.08)'; x.beginPath(); x.arc(tx-s*.12,ty-s*.85,s*.18,0,7); x.fill();}
+  [[.05,.8,150],[.12,.66,90],[.34,.62,70],[.62,.6,60],[.9,.75,140],[.97,.62,80],[.42,.585,40],[.58,.58,36]].forEach(p=>tree(W*p[0],H*p[1],p[2]));
+  x.fillStyle='#EFE3CF'; x.fillRect(W*.15,H*.56,170,120); x.fillStyle='#B6452F'; x.beginPath(); x.moveTo(W*.15-16,H*.56); x.lineTo(W*.15+85,H*.56-70); x.lineTo(W*.15+186,H*.56); x.fill();
+  x.fillStyle='#5D86A8'; x.fillRect(W*.15+18,H*.56+24,40,34); x.fillRect(W*.15+110,H*.56+24,40,34); x.fillStyle='#7A4B2A'; x.fillRect(W*.15+66,H*.56+52,36,68);
+  x.fillStyle='#5A4636'; x.fillRect(W*.31,H*.74,8,90); x.fillStyle='#1F6E43'; x.fillRect(W*.31-70,H*.74-10,150,46); x.fillStyle='#fff'; x.font='bold 20px sans-serif'; x.textAlign='center'; x.fillText('HOSPITAL 2 km',W*.31+5,H*.74+20);
+  function person(px,py,s,shirt){x.fillStyle='#E0B08C'; x.beginPath(); x.arc(px,py-s*.88,s*.1,0,7); x.fill(); x.fillStyle=shirt; x.fillRect(px-s*.12,py-s*.76,s*.24,s*.38); x.fillStyle='#2B3A55'; x.fillRect(px-s*.11,py-s*.38,s*.09,s*.38); x.fillRect(px+s*.02,py-s*.38,s*.09,s*.38);}
+  person(W*.7,H*.86,170,'#D9534F'); person(W*.76,H*.85,150,'#F0B429');
+  x.fillStyle='#8A5A35'; x.beginPath(); x.ellipse(W*.83,H*.86,34,16,0,0,7); x.fill(); x.beginPath(); x.arc(W*.86,H*.83,13,0,7); x.fill(); x.fillRect(W*.81,H*.86,6,22); x.fillRect(W*.85,H*.86,6,22);
+  x.fillStyle='#2A6FB0'; x.fillRect(W*.505,H*.66,90,34); x.fillStyle='#1B2833'; x.fillRect(W*.515,H*.645,60,20); x.fillStyle='#222'; x.beginPath(); x.arc(W*.52,H*.66+36,10,0,7); x.arc(W*.505+78,H*.66+36,10,0,7); x.fill();
+  x.strokeStyle='#26323B'; x.lineWidth=3; [[.3,.2],[.33,.18],[.6,.28]].forEach(p=>{x.beginPath(); x.moveTo(W*p[0]-14,H*p[1]); x.quadraticCurveTo(W*p[0]-7,H*p[1]-9,W*p[0],H*p[1]); x.quadraticCurveTo(W*p[0]+7,H*p[1]-9,W*p[0]+14,H*p[1]); x.stroke();});
+  x.fillStyle='#F4E04D'; for(let i=0;i<70;i++){x.beginPath(); x.arc(R()*W, H*.82+R()*H*.18,3,0,7); x.fill();}
+  LAND=c;
+}
+
+/* ============ VÍA VISUAL ============ */
+const LES={
+  normal:{f:()=>0},
+  nervio:{f:(e)=>e==='OD'?1:0},
+  union:{f:(e,x,y,r)=>e==='OD'?(r<0.38?1:0):(x<0&&y>0&&r>0.2?1:0)},
+  quiasma:{bil:true,f:(e,x)=>((e==='OI'&&x<0)||(e==='OD'&&x>0))?1:0},
+  quiasmaLat:{f:(e,x)=>(e==='OD'&&x<0)?1:0},
+  cintilla:{f:(e,x,y)=>(x<0&&(e==='OI'||!(y<-0.38&&x>-0.62)))?1:0},
+  meyer:{f:(e,x,y)=>(x<0&&y>0)?1:0},
+  parietal:{f:(e,x,y)=>(x<0&&y<0)?1:0},
+  occipital:{f:(e,x,y,r)=>(x<0&&r>0.15)?1:0},
+  polo:{f:(e,x,y,r)=>(x<0&&r<0.3)?1:0},
+  bioccipital:{bil:true,f:()=>1}
+};
+function blindAt(L,side,eye,x,y){const l=LES[L]; const r=Math.hypot(x,y); if(l.bil||side==='R') return l.f(eye,x,y,r); return l.f(eye==='OD'?'OI':'OD',-x,y,r);}
+function physIn(eye,x,y){const temporal=eye==='OD'?x>0:x<0; const ax=temporal?1:0.66, ay=y>0?0.64:0.78; return (x/ax)**2+(y/ay)**2<=1;}
+function inH(eye,x){const nasal=eye==='OD'?x<0:x>0; return !(nasal&&Math.abs(x)>0.64);}
+function bspot(eye,x,y){const bx=eye==='OD'?0.17:-0.17; return ((x-bx)/0.045)**2+((y+0.02)/0.065)**2<1;}
+
+function lesionInfo(L,side){
+  const lado=side==='R'?'derecho':'izquierdo', ladoA=side==='R'?'derecha':'izquierda', contra=side==='R'?'izquierda':'derecha';
+  const ojo=side==='R'?'OD':'OI', otro=side==='R'?'OI':'OD';
+  const I={
+   normal:{t:'Sin lesión',c:'Campo visual normal',d:'Cada ojo ve unos 90° hacia la sien y 60° hacia la nariz. La zona central la ven los dos ojos: por eso, con ambos abiertos, el punto ciego no se nota.',k:'Tocá cualquier punto rojo de la vía para lesionarlo.'},
+   nervio:{t:`Nervio óptico ${lado}`,c:`Amaurosis del ${ojo}`,d:`Se pierde toda la visión del ${ojo}. Con los dos ojos abiertos solo falta la medialuna temporal ${ladoA}: el otro ojo cubre el resto. Tapá el ${otro} para verlo.`,k:`Reflejo fotomotor directo abolido en el ${ojo}, consensual conservado. Con lesión parcial: DPAR (Marcus Gunn) del ${ojo}.`,x:'Neuritis óptica, neuropatía isquémica, trauma, compresión orbitaria.'},
+   union:{t:`Unión nervio-quiasma ${ladoA}`,c:`Escotoma central del ${ojo} + defecto temporal superior del ${otro}`,d:'Escotoma de unión: se lesiona el nervio y las fibras nasales inferiores del otro ojo que acaban de cruzar.',k:'Siempre que haya un escotoma central, mirá el campo temporal superior del otro ojo.',x:'Meningioma del tubérculo selar, adenoma de hipófisis con crecimiento anterior.'},
+   quiasma:{t:'Quiasma (centro)',c:'Hemianopsia heterónima bitemporal',d:'Se cortan las fibras nasales que cruzan, que traen la información de los dos campos temporales. El paciente choca con objetos de los costados y le cuesta manejar.',k:'Suele empezar por los cuadrantes temporales superiores porque el adenoma comprime desde abajo.',x:'Adenoma de hipófisis, craneofaringioma, meningioma, aneurisma.'},
+   quiasmaLat:{t:`Borde lateral ${lado} del quiasma`,c:`Hemianopsia nasal del ${ojo}`,d:'Se lesionan las fibras temporales que no cruzan. Si los dos bordes están comprimidos aparece una hemianopsia binasal.',k:'Patrón raro: pensá en la carótida interna.',x:'Aneurisma o ateroma de la carótida interna; el glaucoma imita un defecto binasal.'},
+   cintilla:{t:`Cintilla óptica ${ladoA}`,c:`Hemianopsia homónima ${contra} incongruente`,d:`Desde acá, cada lado del cerebro ve la mitad opuesta del mundo. Las fibras de los dos ojos todavía no están ordenadas, por eso el defecto no es igual en ambos ojos.`,k:`Puede haber DPAR leve en el ${otro}, porque la cintilla también lleva las fibras pupilares.`,x:'ACV, tumores, desmielinización.'},
+   meyer:{t:`Asa de Meyer ${ladoA} (lóbulo temporal)`,c:`Cuadrantopsia homónima superior ${contra}`,d:'"Pie en el cielo": las fibras inferiores de las radiaciones rodean el asta temporal del ventrículo y llevan el campo superior.',k:'Si es el hemisferio dominante puede acompañarse de afasia de Wernicke.',x:'Lobectomía temporal, ACV de la arteria cerebral media, tumores temporales.'},
+   parietal:{t:`Radiaciones parietales ${ladoA}s`,c:`Cuadrantopsia homónima inferior ${contra}`,d:'"Pie en el piso": las fibras superiores atraviesan el lóbulo parietal y llevan el campo inferior.',k:'Puede asociarse a negligencia, agrafestesia o extinción sensitiva.',x:'ACV de la arteria cerebral media, tumores parietales.'},
+   occipital:{t:`Corteza occipital ${ladoA}`,c:`Hemianopsia homónima ${contra} congruente con respeto macular`,d:'La corteza calcarina recibe un mapa ordenado: el defecto es igual en los dos ojos. El polo occipital tiene doble irrigación (cerebral posterior y media), por eso suele salvarse la visión central.',k:'El paciente puede leer y mirar a la cara, pero se choca con lo que viene de un costado.',x:'ACV de la arteria cerebral posterior (embolia por fibrilación auricular), tumores.'},
+   polo:{t:`Polo occipital ${lado}`,c:`Hemiescotoma homónimo central ${contra}`,d:'El polo representa la mácula, que ocupa una superficie cortical enorme. Se pierde la visión central de un lado: dificultad para leer.',k:'Visión periférica conservada con dificultad para leer.',x:'Trauma occipital, infarto en la zona limítrofe entre cerebral media y posterior.'},
+   bioccipital:{t:'Ambas cortezas occipitales',c:'Ceguera cortical',d:'Pérdida total de la visión con reflejos pupilares conservados: las fibras pupilares abandonan la vía antes del geniculado. A veces el paciente niega estar ciego (síndrome de Anton).',k:'Ciego con pupilas que reaccionan normalmente → corteza.',x:'Embolia del tope de la basilar, hipoxia, eclampsia.'}
+  };
+  return I[L];
+}
+const V={L:'normal',side:'R',view:'bin',mode:'negro',src:'paisaje',maskKey:'',mask:null};
+const MARKS=[ // [key,x,y,label] lado derecho; el izquierdo se espeja
+  ['nervio',244,164,'1'],['union',222,190,'2'],['quiasmaLat',224,214,'3'],['cintilla',240,258,'4'],['meyer',326,356,'5'],['parietal',284,396,'6'],['occipital',246,458,'7'],['polo',220,500,'8']];
+
+function buildViaSvg(){
+  const s=$('#viaSvg');
+  let h=`<defs><clipPath id="clipOD"><circle cx="285" cy="78" r="44"/></clipPath><clipPath id="clipOI"><circle cx="115" cy="78" r="44"/></clipPath></defs>`;
+  h+=`<path d="M200 128 C 120 128 56 170 50 250 C 44 330 70 400 104 450 C 130 490 166 522 200 524 C 234 522 270 490 296 450 C 330 400 356 330 350 250 C 344 170 280 128 200 128 Z" fill="var(--sunk)" stroke="var(--line)"/>`;
+  h+=`<path d="M200 140 L200 520" stroke="var(--line)" stroke-dasharray="3 5"/>`;
+  h+=`<path d="M128 470 C 160 505 240 505 272 470 L 262 512 C 230 528 170 528 138 512 Z" fill="var(--accent-bg)" opacity=".9"/>`;
+  h+=`<text class="svgt" x="200" y="537" text-anchor="middle">Corteza occipital (cisura calcarina)</text>`;
+  h+=`<ellipse cx="200" cy="232" rx="15" ry="9" fill="var(--line)" opacity=".7"/><text class="svgt" x="200" y="254" text-anchor="middle" style="font-size:9px">hipófisis</text>`;
+  ['OD','OI'].forEach(e=>{const cx=e==='OD'?285:115;
+    h+=`<g><circle cx="${cx}" cy="78" r="44" fill="#F6F3EE" stroke="var(--muted)" stroke-width="1.2"/>`;
+    h+=`<path d="M${cx-24} 40 Q ${cx} 22 ${cx+24} 40" fill="none" stroke="#9CC9E0" stroke-width="4"/>`;
+    h+=`<ellipse cx="${cx}" cy="52" rx="16" ry="7" fill="#DCE9F1" stroke="#9CC9E0"/>`;
+    const arc=(a0,a1,col)=>{const p=a=>[cx+42*Math.cos(a*Math.PI/180),78+42*Math.sin(a*Math.PI/180)];const A=p(a0),B=p(a1);return `<path d="M${A[0].toFixed(1)} ${A[1].toFixed(1)} A42 42 0 0 1 ${B[0].toFixed(1)} ${B[1].toFixed(1)}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`;};
+    if(e==='OD'){h+=arc(15,88,'var(--temporal)')+arc(92,165,'var(--nasal)');} else {h+=arc(15,88,'var(--nasal)')+arc(92,165,'var(--temporal)');}
+    h+=`<text class="svgh" x="${cx}" y="16" text-anchor="middle">${e}</text></g>`;});
+  h+=`<text class="svgt" x="344" y="60">temporal</text><text class="svgt" x="210" y="60" text-anchor="start">nasal</text>`;
+  h+=`<text class="svgt" x="56" y="60" text-anchor="end"></text>`;
+  const F=[
+   ['var(--temporal)','M318 106 C 300 150 236 172 214 200 C 222 222 236 242 252 270 L 264 300'],
+   ['var(--nasal)','M268 120 C 258 150 220 176 200 205 C 180 230 164 248 148 270 L 136 300'],
+   ['var(--temporal)','M82 106 C 100 150 164 172 186 200 C 178 222 164 242 148 270 L 136 300'],
+   ['var(--nasal)','M132 120 C 142 150 180 176 200 205 C 220 230 236 248 252 270 L 264 300']];
+  F.forEach(f=>h+=`<path d="${f[1]}" fill="none" stroke="${f[0]}" stroke-width="5" stroke-linecap="round" opacity=".9"/>`);
+  h+=`<g id="radR"><path d="M264 302 C 322 300 350 348 322 384 C 302 412 264 444 240 492" fill="none" stroke="var(--rad)" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+  h+=`<path d="M264 302 C 300 324 300 372 286 402 C 272 432 254 462 236 492" fill="none" stroke="var(--rad)" stroke-width="5" stroke-linecap="round" opacity=".65"/>`;
+  h+=`<ellipse cx="264" cy="302" rx="11" ry="8" fill="var(--surface)" stroke="var(--rad)" stroke-width="2"/></g>`;
+  h+=`<use href="#radR" transform="translate(400 0) scale(-1 1)"/>`;
+  h+=`<text class="svgt" x="200" y="176" text-anchor="middle" style="font-size:10px">quiasma</text>`;
+  h+=`<text class="svgt" x="282" y="296">CGL</text><text class="svgt" x="118" y="296" text-anchor="end">CGL</text>`;
+  h+=`<text class="svgt" x="396" y="318" text-anchor="end">asa de Meyer</text><text class="svgt" x="396" y="330" text-anchor="end">(temporal)</text>`;
+  h+=`<text class="svgt" x="300" y="420">radiaciones</text><text class="svgt" x="300" y="432">parietales</text>`;
+  h+=`<text class="svgt" x="56" y="250" text-anchor="middle">IZQ.</text><text class="svgt" x="344" y="250" text-anchor="middle">DER.</text>`;
+  h+=`<g id="vMarks"></g><g id="vCut"></g>`;
+  s.innerHTML=h;
+  const gm=$('#vMarks',s); let mh='';
+  ['R','L'].forEach(side=>MARKS.forEach(m=>{const x=side==='R'?m[1]:400-m[1];
+    mh+=`<g class="marker" tabindex="0" role="button" data-l="${m[0]}" data-side="${side}" aria-label="${lesionInfo(m[0],side).t}" transform="translate(${x} ${m[2]})"><circle class="dot" r="9"/><text text-anchor="middle" dy="3.5">${m[3]}</text></g>`;}));
+  mh+=`<g class="marker" tabindex="0" role="button" data-l="quiasma" data-side="R" aria-label="Quiasma (centro)" transform="translate(200 214)"><circle class="dot" r="9"/><text text-anchor="middle" dy="3.5">Q</text></g>`;
+  gm.innerHTML=mh;
+  gm.addEventListener('click',e=>{const m=e.target.closest('.marker'); if(m) setLesion(m.dataset.l,m.dataset.side);});
+  gm.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const m=e.target.closest('.marker'); if(m){e.preventDefault(); setLesion(m.dataset.l,m.dataset.side);}}});
+}
+function setLesion(L,side){V.L=L;V.side=side||'R';V.maskKey='';renderVia();}
+function updateMarks(){
+  $$('#vMarks .marker').forEach(m=>{const on=(m.dataset.l===V.L&&(LES[V.L].bil||m.dataset.side===V.side)); m.classList.toggle('on',on);});
+  const cut=$('#vCut'); cut.innerHTML='';
+  if(V.L==='normal') return;
+  if(V.L==='bioccipital'){cut.innerHTML=`<path d="M150 492 l 20 20 M170 492 l -20 20 M230 492 l 20 20 M250 492 l -20 20" stroke="var(--lesion)" stroke-width="4" stroke-linecap="round"/>`;return;}
+}
+function fieldCanvas(c,eye,L,side){
+  const {ctx,w,h}=fit(c,1); const N=220, id=new ImageData(N,N), bg=hexRGB(css('--surface')), bl=[8,10,14], sp=[150,155,160];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=(i+.5)/N*2.1-1.05, y=-((j+.5)/N*2.1-1.05); const o=(j*N+i)*4;
+    if(!physIn(eye,x,y)){id.data[o+3]=0;continue;}
+    let col=bg; if(blindAt(L,side,eye,x,y)) col=bl; else if(bspot(eye,x,y)) col=sp;
+    id.data[o]=col[0];id.data[o+1]=col[1];id.data[o+2]=col[2];id.data[o+3]=255;}
+  const t=document.createElement('canvas'); t.width=N;t.height=N; t.getContext('2d').putImageData(id,0,0);
+  ctx.clearRect(0,0,w,h); ctx.fillStyle=css('--sunk'); ctx.beginPath(); ctx.arc(w/2,h/2,w/2*1/1.05,0,7); ctx.fill();
+  ctx.imageSmoothingEnabled=true; ctx.drawImage(t,0,0,w,h);
+  const R=w/2/1.05; ctx.strokeStyle=css('--line'); ctx.lineWidth=1;
+  [1/3,2/3,1].forEach(k=>{ctx.beginPath();ctx.arc(w/2,h/2,R*k,0,7);ctx.stroke();});
+  for(let a=0;a<4;a++){ctx.beginPath();ctx.moveTo(w/2+Math.cos(a*Math.PI/4)*R,h/2+Math.sin(a*Math.PI/4)*R);ctx.lineTo(w/2-Math.cos(a*Math.PI/4)*R,h/2-Math.sin(a*Math.PI/4)*R);ctx.stroke();}
+  ctx.fillStyle=css('--accent'); ctx.beginPath(); ctx.arc(w/2,h/2,3,0,7); ctx.fill();
+  ctx.fillStyle=css('--muted'); ctx.font='11px "IBM Plex Mono", monospace'; ctx.textAlign='center';
+  const T=eye==='OD'?w-12:12, Nn=eye==='OD'?12:w-12; ctx.lineWidth=3; ctx.strokeStyle=css('--surface'); ctx.font='700 11px "IBM Plex Mono", monospace'; [['T',T],['N',Nn]].forEach(q=>{ctx.strokeText(q[0],q[1],h/2-6); ctx.fillText(q[0],q[1],h/2-6);});
+}
+function hexRGB(h){h=h.replace('#',''); if(h.length===3) h=h.split('').map(c=>c+c).join(''); const n=parseInt(h,16); return [n>>16&255,n>>8&255,n&255];}
+function buildMask(){
+  const key=[V.L,V.side,V.view].join('|'); if(V.maskKey===key&&V.mask) return V.mask;
+  const MW=224,MH=126,c=document.createElement('canvas'); c.width=MW;c.height=MH; const x=c.getContext('2d'); const id=x.createImageData(MW,MH);
+  for(let j=0;j<MH;j++)for(let i=0;i<MW;i++){const X=(i+.5)/MW*2-1, Y=-((j+.5)/MH*2-1)*(MH/MW);
+    const seeOI=inH('OI',X)&&!blindAt(V.L,V.side,'OI',X,Y)&&!(V.view==='OI'&&bspot('OI',X,Y));
+    const seeOD=inH('OD',X)&&!blindAt(V.L,V.side,'OD',X,Y)&&!(V.view==='OD'&&bspot('OD',X,Y));
+    const see=V.view==='bin'?(seeOI||seeOD):V.view==='OI'?seeOI:seeOD;
+    const o=(j*MW+i)*4; id.data[o]=5;id.data[o+1]=6;id.data[o+2]=8;id.data[o+3]=see?0:255;}
+  x.putImageData(id,0,0); V.mask=c; V.maskKey=key; return c;
+}
+const HAS_FILTER=(()=>{try{return 'filter' in document.createElement('canvas').getContext('2d');}catch(e){return false;}})();
+function applyMask(ctx,w,h,mask,mode){
+  ctx.imageSmoothingEnabled=true;
+  if(mode==='real'&&HAS_FILTER){
+    const t=document.createElement('canvas'); t.width=Math.round(w);t.height=Math.round(h); const tx=t.getContext('2d');
+    tx.filter='blur(18px) grayscale(1) brightness(0.55)'; tx.drawImage(ctx.canvas,0,0,ctx.canvas.width,ctx.canvas.height,0,0,w,h); tx.filter='none';
+    tx.globalCompositeOperation='destination-in'; tx.drawImage(mask,0,0,w,h);
+    ctx.drawImage(t,0,0,w,h);
+  } else { ctx.drawImage(mask,0,0,w,h); }
+}
+function drawFix(ctx,w,h){ctx.strokeStyle='rgba(255,40,40,.95)'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(w/2-9,h/2);ctx.lineTo(w/2+9,h/2);ctx.moveTo(w/2,h/2-9);ctx.lineTo(w/2,h/2+9);ctx.stroke();}
+function drawViaScene(){
+  const c=$('#vScene'); const {ctx,w,h}=fit(c,9/16);
+  if(V.src==='cam'&&cam.stream&&cam.video.videoWidth) drawCover(ctx,cam.video,w,h,cam.video.videoWidth,cam.video.videoHeight);
+  else if(V.src==='foto'&&cam.photo) drawCover(ctx,cam.photo,w,h,cam.photo.width,cam.photo.height);
+  else ctx.drawImage(LAND,0,0,w,h);
+  applyMask(ctx,w,h,buildMask(),V.mode); drawFix(ctx,w,h);
+  $('#vTag').textContent={bin:'Ambos ojos',OI:'Solo OI',OD:'Solo OD'}[V.view]+(V.src==='cam'?' · cámara':V.src==='foto'?' · tu foto':'');
+}
+function renderVia(){
+  fieldCanvas($('#fOI'),'OI',V.L,V.side); fieldCanvas($('#fOD'),'OD',V.L,V.side); drawViaScene(); updateMarks();
+  const I=lesionInfo(V.L,V.side);
+  const p=$('#vInfo'); p.innerHTML=`<p class="eyebrow">${V.L==='normal'?'Estado':'Lesión seleccionada'}</p><h2>${I.t}</h2><p><span class="pill ${V.L==='normal'?'':'red'}">${I.c}</span></p><p>${I.d}</p><p class="mn">${I.k}</p>${I.x?`<p class="note"><b>Causas típicas:</b> ${I.x}</p>`:''}`;
+  glossify(p);
+}
+modInit.via=()=>{
+  buildViaSvg();
+  $('#vNormal').onclick=()=>setLesion('normal','R');
+  $('#vBi').onclick=()=>setLesion('bioccipital','R');
+  $$('[data-view]').forEach(b=>b.onclick=()=>{V.view=b.dataset.view; setPressed($('#m-via'),'data-view',V.view); V.maskKey=''; drawViaScene();});
+  $$('[data-mode]').forEach(b=>b.onclick=()=>{V.mode=b.dataset.mode; setPressed($('#m-via'),'data-mode',V.mode); drawViaScene();});
+  $$('[data-src]').forEach(b=>b.onclick=async()=>{
+    if(b.dataset.src==='cam'){ const ok=await startCam($('#camNote')); if(!ok) return; }
+    V.src=b.dataset.src; setPressed($('#m-via'),'data-src',V.src); stopCamIfUnused(); drawViaScene();});
+  $('#photoIn').addEventListener('change',e=>loadPhoto(e.target.files[0],()=>{V.src='foto'; setPressed($('#m-via'),'data-src','foto'); stopCamIfUnused(); drawViaScene();}));
+  glossify($('#m-via .lede')); $$('#m-via .panel p.note').forEach(glossify);
+};
+modRender.via=renderVia;
+modTick.via=()=>{if(V.src==='cam'&&cam.stream) drawViaScene();};
+
+/* ============ ÓPTICA ============ */
+const O={A:-3,cyl:0,axis:180,age:25,cat:0,catType:'nuclear',dist:'lejos',scene:'snellen',wear:false,lens:{sph:0,cyl:0,ax:180,add:0}};
+const DUANE=[[8,14],[20,11],[30,8.5],[40,6],[45,3.7],[50,2.3],[55,1.6],[60,1.1],[70,1],[80,0.9]];
+function ampAcc(age){for(let i=1;i<DUANE.length;i++){if(age<=DUANE[i][0]){const a=DUANE[i-1],b=DUANE[i];return lerp(a[1],b[1],(age-a[0])/(b[0]-a[0]));}}return 0.9;}
+function crossCyl(c1,a1,c2,a2){const d=(a1-a2)*Math.PI/90; return Math.sqrt(Math.max(0,c1*c1+c2*c2-2*c1*c2*Math.cos(d)));}
+function opt(){
+  const Amax=ampAcc(O.age), usable=Amax*0.67, demand=O.dist==='lejos'?0:2.5;
+  const L=O.wear?O.lens:{sph:0,cyl:0,ax:O.axis,add:0};
+  const addUsed=O.dist==='cerca'?L.add:0;
+  const residual=O.A-L.sph;
+  const required=demand+residual-addUsed;
+  let blur=0,sign=0,used=0;
+  if(required<0){blur=-required;sign=-1;used=0;}
+  else if(required>usable){blur=required-usable;sign=1;used=usable;}
+  else used=required;
+  const cylRes=crossCyl(O.cyl,O.axis,L.cyl,L.ax);
+  const total=blur+cylRes*0.5+O.cat*1.4;
+  const va=1/(1+1.5*total);
+  const lines=[20,25,30,40,50,60,70,80,100,200,400]; const raw=20/va; let sn=lines[lines.length-1]; for(const l of lines){if(raw<=l*1.08){sn=l;break;}}
+  const addNeed=Math.max(0,Math.round((2.5-usable)*4)/4);
+  return {Amax,usable,demand,required,blur,sign,used,cylRes,total,sn,addNeed,addUsed,residual};
+}
+function snellenScene(c,w,h){c.fillStyle='#FBFAF6';c.fillRect(0,0,w,h);c.fillStyle='#111';c.textAlign='center';c.textBaseline='middle';
+  const rows=[['E',.2],['F P',.12],['T O Z',.085],['L P E D',.062],['P E C F D',.046],['E D F C Z P',.034],['F E L O P Z D',.026],['D E F P O T E C',.02]];
+  const tot=rows.reduce((a,r)=>a+r[1]*1.35*1.35,0), sc=0.9/tot; let y=h*.05; rows.forEach((r,i)=>{const s=r[1]*h*1.35*sc; c.font=`700 ${s}px "Atkinson Hyperlegible", sans-serif`; c.fillText(r[0].split(' ').join('  '),w/2,y+s/2); c.font=`${Math.max(9,h*.022)}px "IBM Plex Mono", monospace`; c.fillStyle='#C33'; c.fillText(['20/200','20/100','20/70','20/50','20/40','20/30','20/25','20/20'][i],w*.9,y+s/2); c.fillStyle='#111'; y+=s*1.35;});}
+function clockScene(c,w,h){c.fillStyle='#FBFAF6';c.fillRect(0,0,w,h); const cx=w/2,cy=h/2,R=h*.42; c.strokeStyle='#111'; c.lineCap='round';
+  for(let i=0;i<12;i++){const a=i*Math.PI/12-Math.PI/2; for(let k=-1;k<=1;k++){const ox=Math.cos(a+Math.PI/2)*k*h*.012, oy=Math.sin(a+Math.PI/2)*k*h*.012; c.lineWidth=h*.008; c.beginPath(); c.moveTo(cx+Math.cos(a)*R*.25+ox,cy+Math.sin(a)*R*.25+oy); c.lineTo(cx+Math.cos(a)*R+ox,cy+Math.sin(a)*R+oy); c.stroke(); c.beginPath(); c.moveTo(cx-Math.cos(a)*R*.25+ox,cy-Math.sin(a)*R*.25+oy); c.lineTo(cx-Math.cos(a)*R+ox,cy-Math.sin(a)*R+oy); c.stroke();}}
+  c.fillStyle='#111'; c.font=`700 ${h*.05}px "IBM Plex Mono", monospace`; c.textAlign='center'; c.textBaseline='middle';
+  for(let i=1;i<=12;i++){const a=i*Math.PI/6-Math.PI/2; c.fillText(String(i),cx+Math.cos(a)*R*1.12,cy+Math.sin(a)*R*1.12);} }
+function readingScene(c,w,h){c.fillStyle='#FBFAF6';c.fillRect(0,0,w,h); c.fillStyle='#1a1a1a'; c.textAlign='left'; c.textBaseline='top';
+  const lines=['Prospecto: tomar un comprimido cada 8 horas,','preferentemente con las comidas. No superar','la dosis indicada. Conservar a temperatura','ambiente, lejos de la humedad y la luz solar.','Ante cualquier duda consulte a su médico.','','Jaeger J1 · J2 · J3: letra de diario y de','etiquetas de medicamentos, la primera que','cuesta leer cuando empieza la presbicia.'];
+  let y=h*.08; const s=h*.055; lines.forEach((l,i)=>{c.font=`${i>5?s*.8:s}px "Atkinson Hyperlegible", serif`; c.fillText(l,w*.06,y); y+=s*1.45;});}
+let OSRC=null;
+function opticSource(w,h){
+  const s=document.createElement('canvas'); s.width=Math.round(w*1.5); s.height=Math.round(h*1.5); const c=s.getContext('2d'); const W=s.width,H=s.height;
+  if(O.scene==='snellen') snellenScene(c,W,H);
+  else if(O.scene==='reloj') clockScene(c,W,H);
+  else if(O.scene==='lectura') readingScene(c,W,H);
+  else if(O.scene==='cam'&&cam.stream&&cam.video.videoWidth) drawCover(c,cam.video,W,H,cam.video.videoWidth,cam.video.videoHeight);
+  else if(O.scene==='foto'&&cam.photo) drawCover(c,cam.photo,W,H,cam.photo.width,cam.photo.height);
+  else c.drawImage(LAND,0,0,W,H);
+  return s;
+}
+function blurDraw(ctx,src,w,h,rx,ry,ang){
+  if(rx<0.35&&ry<0.35){ctx.drawImage(src,0,0,w,h);return;}
+  const N=Math.min(48,10+Math.round(Math.max(rx,ry)*2.2)); const ca=Math.cos(ang),sa=Math.sin(ang);
+  ctx.save(); for(let i=0;i<N;i++){const r=Math.sqrt((i+.5)/N), t=i*2.39996; const dx0=Math.cos(t)*r*rx, dy0=Math.sin(t)*r*ry;
+    const dx=dx0*ca-dy0*sa, dy=dx0*sa+dy0*ca; ctx.globalAlpha=1/(i+1); ctx.drawImage(src,dx,dy,w,h);} ctx.restore(); ctx.globalAlpha=1;
+}
+function cataract(ctx,w,h){
+  const k=O.cat; if(k<=0) return;
+  if(O.catType==='nuclear'){ctx.fillStyle=`rgba(170,120,30,${.32*k})`; ctx.globalCompositeOperation='multiply'; ctx.fillRect(0,0,w,h); ctx.globalCompositeOperation='source-over'; ctx.fillStyle=`rgba(235,225,200,${.38*k})`; ctx.fillRect(0,0,w,h);}
+  else if(O.catType==='cortical'){ctx.fillStyle=`rgba(225,225,225,${.22*k})`; ctx.fillRect(0,0,w,h); ctx.save(); ctx.translate(w/2,h/2); const R=Math.hypot(w,h)/2; for(let i=0;i<14;i++){const a=i*0.45+.2; ctx.fillStyle=`rgba(230,230,230,${.55*k})`; ctx.beginPath(); ctx.moveTo(Math.cos(a)*R*.38,Math.sin(a)*R*.38); ctx.lineTo(Math.cos(a-0.12)*R,Math.sin(a-0.12)*R); ctx.lineTo(Math.cos(a+0.12)*R,Math.sin(a+0.12)*R); ctx.fill();} ctx.restore();}
+  else {const g=ctx.createRadialGradient(w/2,h/2,0,w/2,h/2,h*.5); g.addColorStop(0,`rgba(255,255,255,${.85*k})`); g.addColorStop(.5,`rgba(255,255,255,${.4*k})`); g.addColorStop(1,'rgba(255,255,255,0)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h);}
+}
+function drawOptScene(){
+  const c=$('#oScene'); const {ctx,w,h}=fit(c,9/16); const r=opt();
+  const src=opticSource(w,h); const k=w/120;
+  const sph=r.blur*k+O.cat*1.6*k, cyl=r.cylRes*k*1.1;
+  const ang=(O.axis)*Math.PI/180;
+  ctx.fillStyle='#fff'; ctx.fillRect(0,0,w,h);
+  blurDraw(ctx,src,w,h,Math.min(40,sph+cyl),Math.min(40,sph+cyl*0.12),-ang);
+  cataract(ctx,w,h);
+  $('#oTag').textContent=(O.dist==='lejos'?'Lejos':'Cerca')+' · '+(O.wear?'con anteojos de prueba':'sin anteojos');
+  return r;
+}
+function raySvg(r){
+  const s=$('#raySvg'); const cy=115, corneaX=150, lensX=196;
+  const retinaX=420+clamp(-O.A,-6,8)*5;
+  const lensT=8+r.used*1.6;
+  const unmet=r.sign<0?-r.blur:r.sign>0?r.blur:0;
+  const fX=retinaX+unmet*16;
+  const f2X=fX-r.cylRes*16;
+  let h=`<rect x="0" y="0" width="520" height="230" fill="none"/>`;
+  h+=`<ellipse cx="${(140+retinaX+10)/2}" cy="${cy}" rx="${(retinaX+10-140)/2}" ry="96" fill="var(--sunk)" stroke="var(--line)"/>`;
+  h+=`<path d="M${corneaX+6} ${cy-62} Q ${corneaX-20} ${cy} ${corneaX+6} ${cy+62}" fill="none" stroke="#7DB8D8" stroke-width="3"/>`;
+  h+=`<ellipse cx="${lensX}" cy="${cy}" rx="${lensT}" ry="36" fill="rgba(170,210,230,.35)" stroke="#7DB8D8" stroke-width="2"/>`;
+  if(O.cat>0) h+=`<ellipse cx="${lensX}" cy="${cy}" rx="${lensT-1}" ry="35" fill="${O.catType==='nuclear'?'rgba(180,130,40,'+(.25+.6*O.cat)+')':'rgba(230,230,230,'+(.3+.6*O.cat)+')'}"/>`;
+  h+=`<path d="M${retinaX-3} ${cy-80} Q ${retinaX+14} ${cy} ${retinaX-3} ${cy+80}" fill="none" stroke="var(--lesion)" stroke-width="4" opacity=".75"/>`;
+  h+=`<text class="svgt" x="${retinaX+16}" y="${cy-60}">retina</text><text class="svgt" x="${lensX-14}" y="${cy-44}">cristalino</text><text class="svgt" x="${corneaX-28}" y="${cy-66}">córnea</text>`;
+  if(O.wear&&(O.lens.sph!==0||(O.dist==='cerca'&&O.lens.add))){const p=O.lens.sph+(O.dist==='cerca'?O.lens.add:0); const x0=88;
+    h+= p<0?`<path d="M${x0-8} ${cy-50} Q ${x0+2} ${cy} ${x0-8} ${cy+50} L ${x0+8} ${cy+50} Q ${x0-2} ${cy} ${x0+8} ${cy-50} Z" fill="rgba(110,170,220,.35)" stroke="var(--temporal)"/>`:`<path d="M${x0} ${cy-50} Q ${x0+14} ${cy} ${x0} ${cy+50} Q ${x0-14} ${cy} ${x0} ${cy-50} Z" fill="rgba(240,170,60,.3)" stroke="var(--nasal)"/>`;
+    h+=`<text class="svgt" x="${x0}" y="${cy+66}" text-anchor="middle">lente ${fmtD(p)}</text>`;}
+  const ys=[-30,-15,0,15,30];
+  ys.forEach(dy=>{const sx=O.dist==='lejos'?10:22, sy=O.dist==='lejos'?cy+dy:cy;
+    const cxp=corneaX-6, cyp=cy+dy;
+    const slope=(cy-cyp)/(fX-cxp); const endX=retinaX+30, endY=cyp+slope*(endX-cxp);
+    h+=`<path d="M${sx} ${sy} L ${cxp} ${cyp} L ${endX} ${endY.toFixed(1)}" fill="none" stroke="var(--nasal)" stroke-width="1.6" opacity=".9"/>`;});
+  if(O.dist==='cerca') h+=`<circle cx="22" cy="${cy}" r="4" fill="var(--ink)"/><text class="svgt" x="16" y="${cy-12}">objeto a 40 cm</text>`;
+  else h+=`<text class="svgt" x="6" y="${cy-60}">luz desde lejos</text>`;
+  h+=`<circle cx="${fX}" cy="${cy}" r="5" fill="var(--accent)"/><text class="svgh" x="${fX}" y="${cy+112}" text-anchor="middle" style="font-size:11px">foco</text>`;
+  if(r.cylRes>0.2) h+=`<circle cx="${f2X}" cy="${cy}" r="4" fill="none" stroke="var(--accent)" stroke-width="2"/><text class="svgt" x="${f2X}" y="${cy+30}" text-anchor="middle">2.º foco (astig.)</text>`;
+  s.innerHTML=h;
+  let note='';
+  if(r.blur<0.13&&r.cylRes<0.2) note='El foco cae sobre la retina: imagen nítida.';
+  else if(r.sign<0) note='El foco cae por delante de la retina, como en la miopía. Una lente negativa lo corre hacia atrás.';
+  else if(r.sign>0) note='El foco cae por detrás de la retina y el cristalino no alcanza a compensarlo. Una lente positiva lo trae hacia adelante.';
+  if(r.cylRes>0.2) note+=' Con astigmatismo hay dos focos (conoide de Sturm): una lente cilíndrica en el eje correcto los junta.';
+  $('#rayNote').textContent=note; glossify($('#rayNote'));
+}
+function renderOpt(){
+  ['A','Cyl','Ax','Age','Cat'].forEach(k=>{const el=$('#o'+k); const key={A:'A',Cyl:'cyl',Ax:'axis',Age:'age',Cat:'cat'}[k]; el.value=O[key];});
+  $('#oAo').textContent=fmtD(O.A); $('#oCylo').textContent=O.cyl?'−'+O.cyl.toFixed(2).replace('.',','):'0'; $('#oAxo').textContent=O.axis+'°'; $('#oAgeo').textContent=O.age+' a'; $('#oCato').textContent=Math.round(O.cat*100)+'%';
+  $('#lSph').textContent=fmtD(O.lens.sph); $('#lCyl').textContent=O.lens.cyl?'−'+O.lens.cyl.toFixed(2).replace('.',','):'0,00'; $('#lAx').textContent=O.lens.ax+'°'; $('#lAdd').textContent=fmtD(O.lens.add);
+  $('#lWear').setAttribute('aria-pressed',String(O.wear)); $('#lWear').textContent=O.wear?'Sacarle los anteojos':'Ponerle los anteojos';
+  setPressed($('#m-optica'),'data-oscene',O.scene); setPressed($('#m-optica'),'data-dist',O.dist); setPressed($('#m-optica'),'data-cat',O.catType);
+  const r=drawOptScene(); raySvg(r);
+  const rx=`Esf ${fmtD(O.A)}${O.cyl?` · Cil −${O.cyl.toFixed(2).replace('.',',')} × ${O.axis}°`:''}${r.addNeed?` · Add ${fmtD(r.addNeed)}`:''}`;
+  $('#oKv').innerHTML=`<dt>Agudeza visual estimada</dt><dd>20/${r.sn}</dd><dt>Desenfoque residual</dt><dd>${r.blur.toFixed(2).replace('.',',')} D${r.cylRes>0.1?` + cil ${r.cylRes.toFixed(2).replace('.',',')} D`:''}</dd><dt>Acomodación (amplitud)</dt><dd>${r.Amax.toFixed(1).replace('.',',')} D a los ${O.age} años</dd><dt>Acomodación en uso</dt><dd>${r.used.toFixed(2).replace('.',',')} D</dd><dt>Graduación real del paciente</dt><dd>${rx}</dd>`;
+  let msg='', cls='';
+  const tags=[]; if(O.A<=-0.5) tags.push('miopía'); if(O.A>=0.5) tags.push('hipermetropía'); if(O.cyl>=0.5) tags.push('astigmatismo'); if(r.Amax*0.67<2.5) tags.push('presbicia'); if(O.cat>=0.15) tags.push('catarata');
+  if(r.total<0.15){msg=O.wear?'Nítido: la lente de prueba corrige el defecto para esta distancia.':'Nítido a esta distancia sin anteojos.'; cls='good';}
+  else{
+    const tips=[];
+    if(r.sign<0) tips.push(`el foco cae delante de la retina: agregá esfera negativa (faltan ${fmtD(-r.blur)})`);
+    if(r.sign>0&&O.dist==='lejos') tips.push(`le falta potencia: subí la esfera positiva (${fmtD(r.blur)} más)`);
+    if(r.sign>0&&O.dist==='cerca') tips.push(r.Amax*0.67<2.5?`no le alcanza la acomodación: agregá adición (${fmtD(r.blur)} más)`:`subí esfera positiva`);
+    if(r.cylRes>0.2) tips.push(O.wear&&O.lens.cyl>0&&Math.abs(O.lens.ax-O.axis)>2?`el cilindro está en el eje equivocado (paciente ${O.axis}°, lente ${O.lens.ax}°)`:`falta cilindro: ${O.cyl.toFixed(2).replace('.',',')} D en el eje ${O.axis}°`);
+    if(O.cat>=0.15) tips.push('la catarata no se corrige con lentes: el tratamiento es quirúrgico');
+    msg='Borroso. '+tips.map(t=>t[0].toUpperCase()+t.slice(1)).join('. ')+'.'; cls='bad';
+  }
+  if(tags.length) msg+=` <br><span class="note">Este paciente tiene: ${tags.join(', ')}.</span>`;
+  const m=$('#oMsg'); m.className='callout '+cls; m.innerHTML=msg; glossify(m);
+}
+const PRESETS=[
+  ['Emétrope joven',{A:0,cyl:0,age:22,cat:0}],
+  ['Miope −3',{A:-3,cyl:0,age:25,cat:0}],
+  ['Hipermétrope +2, 20 años',{A:2,cyl:0,age:20,cat:0}],
+  ['Hipermétrope +2, 50 años',{A:2,cyl:0,age:50,cat:0}],
+  ['Présbita de 55',{A:0,cyl:0,age:55,cat:0}],
+  ['Astigmatismo −2 × 180',{A:0,cyl:2,axis:180,age:28,cat:0}],
+  ['Catarata nuclear',{A:0,cyl:0,age:74,cat:0.65,catType:'nuclear'}]];
+modInit.optica=()=>{
+  const pr=$('#oPresets'); PRESETS.forEach((p,i)=>{const b=document.createElement('button'); b.textContent=p[0]; b.onclick=()=>{Object.assign(O,{axis:180,catType:O.catType},p[1]); O.wear=false; O.lens={sph:0,cyl:0,ax:180,add:0}; if(/Présbita|50 años/.test(p[0])) {O.dist='cerca'; O.scene='lectura';} else O.dist='lejos'; if(/Astig/.test(p[0])) O.scene='reloj'; renderOpt();}; pr.appendChild(b);});
+  const map={oA:'A',oCyl:'cyl',oAx:'axis',oAge:'age',oCat:'cat'};
+  Object.keys(map).forEach(id=>$('#'+id).addEventListener('input',e=>{O[map[id]]=parseFloat(e.target.value); renderOpt();}));
+  $$('[data-oscene]').forEach(b=>b.onclick=async()=>{ if(b.dataset.oscene==='cam'){const ok=await startCam($('#camNote2')); if(!ok) return;} O.scene=b.dataset.oscene; stopCamIfUnused(); renderOpt();});
+  $('#photoIn2').addEventListener('change',e=>loadPhoto(e.target.files[0],()=>{O.scene='foto'; stopCamIfUnused(); renderOpt();}));
+  $$('[data-dist]').forEach(b=>b.onclick=()=>{O.dist=b.dataset.dist; renderOpt();});
+  $$('[data-cat]').forEach(b=>b.onclick=()=>{O.catType=b.dataset.cat; renderOpt();});
+  $$('[data-lens]').forEach(b=>b.onclick=()=>{const k=b.dataset.lens, d=parseFloat(b.dataset.d);
+    if(k==='ax'){O.lens.ax=((O.lens.ax+d-1+180)%180)+1;} else if(k==='cyl'){O.lens.cyl=clamp(O.lens.cyl+d,0,6);} else if(k==='add'){O.lens.add=clamp(O.lens.add+d,0,3.5);} else O.lens.sph=clamp(O.lens.sph+d,-12,10);
+    O.wear=true; renderOpt();});
+  $('#lWear').onclick=()=>{O.wear=!O.wear; renderOpt();};
+  $('#lAuto').onclick=()=>{const r=opt(); O.lens={sph:O.A,cyl:O.cyl,ax:O.axis,add:r.addNeed}; O.wear=true; renderOpt();};
+  $('#lReset').onclick=()=>{O.lens={sph:0,cyl:0,ax:180,add:0}; renderOpt();};
+  glossify($('#m-optica .lede')); glossify($('#m-optica .panel p.note'));
+};
+modRender.optica=renderOpt;
+let optAcc=0; modTick.optica=(dt)=>{if(O.scene==='cam'&&cam.stream){optAcc+=dt; if(optAcc>0.08){optAcc=0; drawOptScene();}}};
+
+/* ============ OJOS (SVG reutilizable) ============ */
+let EYEID=0;
+function makeEyes(container,opt={}){
+  const id='e'+(EYEID++); const W=420,H=170;
+  const eyeX={OD:120,OI:300}, cy=88;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Ojos del paciente vistos de frente"><defs>`;
+  ['OD','OI'].forEach(e=>{const cx=eyeX[e]; s+=`<clipPath id="${id}c${e}"><path d="M${cx-70} ${cy} C ${cx-40} ${cy-50} ${cx+40} ${cy-50} ${cx+70} ${cy} C ${cx+40} ${cy+46} ${cx-40} ${cy+46} ${cx-70} ${cy} Z"/></clipPath>`;});
+  s+=`<radialGradient id="${id}ir" cx="50%" cy="50%" r="50%"><stop offset="35%" stop-color="#7A5A2E"/><stop offset="75%" stop-color="#4F6B4A"/><stop offset="100%" stop-color="#2A3A2A"/></radialGradient></defs>`;
+  s+=`<rect x="0" y="0" width="${W}" height="${H}" rx="16" fill="#D9AE90"/>`;
+  s+=`<path d="M205 70 C 200 110 196 140 186 158 M 215 70 C 220 110 224 140 234 158" stroke="#B98468" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  ['OD','OI'].forEach(e=>{const cx=eyeX[e];
+    s+=`<path d="M${cx-62} 34 Q ${cx} 10 ${cx+62} 30" stroke="#5B3B2A" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    s+=`<g clip-path="url(#${id}c${e})"><rect x="${cx-72}" y="${cy-52}" width="144" height="104" fill="#F7F4EF"/>`;
+    s+=`<g data-iris="${e}"><circle r="30" fill="url(#${id}ir)"/>`;
+    for(let i=0;i<24;i++){const a=i*Math.PI/12; s+=`<line x1="${(Math.cos(a)*11).toFixed(1)}" y1="${(Math.sin(a)*11).toFixed(1)}" x2="${(Math.cos(a)*28).toFixed(1)}" y2="${(Math.sin(a)*28).toFixed(1)}" stroke="rgba(30,25,10,.25)" stroke-width="1"/>`;}
+    s+=`<ellipse data-pup="${e}" rx="10" ry="10" fill="#0A0A0A"/><circle cx="-9" cy="-10" r="4" fill="rgba(255,255,255,.85)"/></g>`;
+    s+=`<path data-lid="${e}" fill="#D9AE90"/><path data-lash="${e}" fill="none" stroke="#3A2A20" stroke-width="2.5"/>`;
+    s+=`<path d="M${cx-70} ${cy} C ${cx-40} ${cy+46} ${cx+40} ${cy+46} ${cx+70} ${cy}" fill="none" stroke="#B98468" stroke-width="2"/></g>`;
+    s+=`<path d="M${cx-70} ${cy} C ${cx-40} ${cy-50} ${cx+40} ${cy-50} ${cx+70} ${cy} C ${cx+40} ${cy+46} ${cx-40} ${cy+46} ${cx-70} ${cy} Z" fill="none" stroke="#9C6B52" stroke-width="1.5"/>`;
+    s+=`<g data-occ="${e}" opacity="0"><rect x="${cx-78}" y="${cy-60}" width="156" height="120" rx="20" fill="#20262B" opacity=".72"/><text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#fff" style="font:600 13px var(--body)">tapado</text></g>`;
+    s+=`<g data-beam="${e}" opacity="0"><path d="M${cx} 166 L ${cx-26} ${cy+6} L ${cx+26} ${cy+6} Z" fill="rgba(255,240,170,.35)"/><circle cx="${cx}" cy="${cy}" r="40" fill="rgba(255,245,190,.22)"/></g>`;
+    s+=`<text x="${cx}" y="164" text-anchor="middle" style="font:600 12px var(--mono);fill:#5A3A2A">${e}</text>`;
+  });
+  s+=`<g data-near opacity="0"><rect x="203" y="20" width="14" height="60" rx="4" fill="#C8372D"/><text x="210" y="16" text-anchor="middle" style="font:600 10px var(--mono);fill:#5A3A2A">lápiz</text></g>`;
+  s+='</svg>';
+  container.innerHTML=s; const root=container.firstElementChild;
+  const els={};
+  ['OD','OI'].forEach(e=>{els[e]={iris:root.querySelector(`[data-iris="${e}"]`),pup:root.querySelector(`[data-pup="${e}"]`),lid:root.querySelector(`[data-lid="${e}"]`),lash:root.querySelector(`[data-lash="${e}"]`),occ:root.querySelector(`[data-occ="${e}"]`),beam:root.querySelector(`[data-beam="${e}"]`)};});
+  const near=root.querySelector('[data-near]');
+  return {set(st){
+    ['OD','OI'].forEach(e=>{const cx=eyeX[e]; const g=st[e]||{}; const gx=clamp(g.x||0,-1.15,1.15), gy=clamp(g.y||0,-1.15,1.15);
+      els[e].iris.setAttribute('transform',`translate(${(cx+gx*40).toFixed(2)} ${(cy+gy*24).toFixed(2)})`);
+      const r=clamp((g.pupil||3.5)*3.1,3,27); const irr=g.irregular?0.82:1;
+      els[e].pup.setAttribute('rx',r.toFixed(2)); els[e].pup.setAttribute('ry',(r*irr).toFixed(2)); els[e].pup.setAttribute('transform',g.irregular?'rotate(25)':'');
+      const pt=clamp(g.ptosis||0,0,1); const ly=cy-50+pt*62;
+      els[e].lid.setAttribute('d',`M${cx-74} ${cy-56} L ${cx+74} ${cy-56} L ${cx+74} ${cy} L ${cx+70} ${cy} C ${cx+40} ${ly} ${cx-40} ${ly} ${cx-70} ${cy} L ${cx-74} ${cy} Z`);
+      els[e].lash.setAttribute('d',`M${cx-70} ${cy} C ${cx-40} ${ly} ${cx+40} ${ly} ${cx+70} ${cy}`);
+      els[e].occ.setAttribute('opacity',g.covered?'1':'0');
+      els[e].beam.setAttribute('opacity',g.light?'1':'0');
+    });
+    near.setAttribute('opacity',st.near?'1':'0');
+  }};
+}
+
+/* ============ MOTILIDAD ============ */
+const M={palsy:'normal',side:'D',tx:0,ty:0,hAnim:null,eyes:null,t:0};
+function eyePos(eye,dx,dy,t){
+  const p=M.palsy, affected=p!=='normal'&&((M.side==='D'&&eye==='OD')||(M.side==='I'&&eye==='OI'));
+  const abd=eye==='OD'?-1:1; const h=dx*abd, v=-dy;
+  let RL=1,RM=1,RS=1,RI=1,OS=1,OIm=1;
+  if(affected){ if(p==='III'){RM=RS=RI=OIm=0.06;} if(p==='IV'){OS=0.08;} if(p==='VI'){RL=0.06;} if(p==='OIN'){RM=0.12;} }
+  let hh=h>=0?h*RL:h*RM;
+  const a=clamp((h+1)/2,0,1);
+  const capUp=a*RS+(1-a)*OIm, capDn=a*RI+(1-a)*OS;
+  let vv=v>=0?v*capUp:v*capDn;
+  if(affected){ if(p==='III'){hh+=0.45; vv-=0.22;} if(p==='VI'){hh-=0.32;} if(p==='IV'){vv+=0.16*(1.3-a);} }
+  if(p==='OIN'&&!affected){ const other=M.side==='D'?'OD':'OI'; if(h>0.35){ const ph=(t*3)%1; hh+=0.07*(ph<0.8?-ph/0.8:(ph-0.8)/0.2-1)+0.035; } }
+  return {x:clamp(hh,-1.1,1.1)*abd, y:-clamp(vv,-1.1,1.1)};
+}
+function muscleInfo(){
+  const s=M.side==='D'?'derecho':'izquierdo', o=M.side==='D'?'OD':'OI';
+  const T={
+   normal:['Motilidad normal','Los dos ojos se mueven juntos en las 9 posiciones: los músculos yunta reciben la misma inervación (ley de Hering).',''],
+   III:[`Parálisis del III par ${s}`,`Ptosis completa, midriasis paralítica y ojo "abajo y afuera" (exotropía) por acción sin oposición del recto lateral (VI) y el oblicuo superior (IV). No puede aducir, elevar ni descender bien el ${o}.`,'Una parálisis del III par con midriasis y dolor es un aneurisma de la comunicante posterior hasta que se demuestre lo contrario.'],
+   IV:[`Parálisis del IV par ${s}`,`Falla el oblicuo superior: el ${o} queda alto (hipertropía), peor al mirar hacia abajo y hacia la nariz. Diplopía vertical al bajar escaleras o leer.`,`Inclina la cabeza hacia el lado contrario para compensar (prueba de Bielschowsky).`],
+   VI:[`Parálisis del VI par ${s}`,`Falla el recto lateral: el ${o} no abduce y queda desviado hacia adentro (endotropía). Diplopía horizontal que empeora al mirar hacia el lado afectado.`,'El VI tiene un largo trayecto en el clivus: en la hipertensión endocraneal puede paralizarse sin estar en el sitio de la lesión (falso signo localizador).'],
+   OIN:[`Oftalmoplejía internuclear ${s}`,`Lesión del fascículo longitudinal medial ${s}: al mirar hacia el lado contrario, el ${o} no aduce y el otro ojo abduce con nistagmo. La convergencia está conservada.`,'Bilateral en un joven: pensá en esclerosis múltiple.']
+  }[M.palsy];
+  const el=$('#mInfo'); el.innerHTML=`<h3>${T[0]}</h3><p style="margin:0 0 8px">${T[1]}</p>${T[2]?`<p class="mn">${T[2]}</p>`:''}`; glossify(el);
+}
+function hGrid(){
+  const aff=M.palsy==='normal'?null:(M.side==='D'?'OD':'OI');
+  const bad={III:['RM','RS','RI','OI'],IV:['OS'],VI:['RL'],OIN:['RM'],normal:[]}[M.palsy];
+  const cells=[ // posiciones vistas por el examinador: columna 0 = mirada a la derecha del paciente
+    [['RS','OI'],['RS+OI','RS+OI'],['OI','RS']],
+    [['RL','RM'],['',''],['RM','RL']],
+    [['RI','OS'],['RI+OS','RI+OS'],['OS','RI']]];
+  const g=$('#mHgrid'); let h='';
+  const col=clamp(Math.round(M.tx+1),0,2), row=clamp(Math.round(M.ty+1),0,2);
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){const [od,oi]=cells[r][c];
+    const isBad=aff&&((aff==='OD'&&od.split('+').some(m=>bad.includes(m)))||(aff==='OI'&&oi.split('+').some(m=>bad.includes(m))));
+    h+=`<div class="${isBad?'bad':''} ${(r===row&&c===col)?'cur':''}">${od?`OD ${od}<br>OI ${oi}`:'PPM'}</div>`;}
+  g.innerHTML=h;
+}
+function padSvg(){
+  const p=$('#mPad'); p.innerHTML=`<svg viewBox="-1.2 -0.6 2.4 1.2" aria-hidden="true"><g stroke="var(--line)" stroke-width="0.01"><line x1="-1" y1="-0.5" x2="-1" y2="0.5"/><line x1="0" y1="-0.5" x2="0" y2="0.5"/><line x1="1" y1="-0.5" x2="1" y2="0.5"/><line x1="-1" y1="-0.5" x2="1" y2="-0.5"/><line x1="-1" y1="0" x2="1" y2="0"/><line x1="-1" y1="0.5" x2="1" y2="0.5"/></g><g id="padT"><circle r="0.09" fill="rgba(255,220,90,.35)"/><circle r="0.045" fill="#F2C230" stroke="#8A6A00" stroke-width="0.012"/></g></svg>`;
+}
+function updatePad(){const t=$('#padT'); if(t) t.setAttribute('transform',`translate(${M.tx} ${M.ty*0.5})`);}
+function drawDip(pOD,pOI){
+  const c=$('#mDip'); const {ctx,w,h}=fit(c,0.42);
+  ctx.fillStyle=css('--sunk'); ctx.fillRect(0,0,w,h);
+  const dx=(pOD.x-pOI.x), dy=(pOD.y-pOI.y); const d=Math.hypot(dx,dy);
+  const aff=M.palsy==='normal'?null:(M.side==='D'?'OD':'OI');
+  const cx=w/2, cy=h/2, k=w*0.35;
+  function light(x,y,alpha){ctx.globalAlpha=alpha; ctx.fillStyle='rgba(255,215,80,.35)'; ctx.beginPath(); ctx.arc(x,y,22,0,7); ctx.fill(); ctx.fillStyle='#F2C230'; ctx.beginPath(); ctx.arc(x,y,9,0,7); ctx.fill(); ctx.strokeStyle='#8A6A00'; ctx.lineWidth=1.5; ctx.stroke(); ctx.globalAlpha=1;}
+  let note;
+  if(d<0.07){light(cx,cy,1); note='Una sola imagen: los ejes visuales están alineados.';}
+  else{
+    const sgn=aff==='OI'?-1:1;
+    light(cx,cy,1); light(cx-dx*k*sgn*-1, cy+dy*k*sgn*-1, .55);
+    ctx.fillStyle=css('--muted'); ctx.font='12px "IBM Plex Mono", monospace'; ctx.textAlign='center';
+    ctx.fillText('real',cx,cy+34); ctx.fillText('falsa',cx+dx*k*sgn,cy-dy*k*sgn+34);
+    const horiz=Math.abs(dx)>Math.abs(dy);
+    note=`Diplopía ${horiz?'horizontal':'vertical'}: separación ${Math.round(d*20)}°. La imagen falsa es la más periférica y pertenece al ojo parético; se separa más cuando mira hacia el músculo débil.`;
+  }
+  $('#mDipNote').textContent=note; glossify($('#mDipNote'));
+}
+function renderMot(){
+  setPressed($('#m-motilidad'),'data-palsy',M.palsy); setPressed($('#m-motilidad'),'data-mside',M.side);
+  muscleInfo(); updatePad(); hGrid(); motFrame(M.t);
+}
+function motFrame(t){
+  const pOD=eyePos('OD',M.tx,M.ty,t), pOI=eyePos('OI',M.tx,M.ty,t);
+  const aff=M.palsy==='III'?(M.side==='D'?'OD':'OI'):null;
+  M.eyes.set({OD:{x:pOD.x,y:pOD.y,pupil:aff==='OD'?6.8:3.2,ptosis:aff==='OD'?0.9:0.05},OI:{x:pOI.x,y:pOI.y,pupil:aff==='OI'?6.8:3.2,ptosis:aff==='OI'?0.9:0.05}});
+  drawDip(pOD,pOI);
+}
+const HPATH=[[0,0],[-1,0],[-1,-1],[-1,1],[-1,0],[0,0],[1,0],[1,-1],[1,1],[1,0],[0,0]];
+modInit.motilidad=()=>{
+  M.eyes=makeEyes($('#mEyes')); padSvg();
+  const pad=$('#mPad'); let drag=false;
+  const setFrom=e=>{const r=pad.getBoundingClientRect(); M.tx=clamp(((e.clientX-r.left)/r.width)*2.4-1.2,-1,1); M.ty=clamp((((e.clientY-r.top)/r.height)*1.2-0.6)/0.5,-1,1); M.hAnim=null; updatePad(); hGrid();};
+  pad.addEventListener('pointerdown',e=>{drag=true; pad.setPointerCapture(e.pointerId); setFrom(e);});
+  pad.addEventListener('pointermove',e=>{if(drag) setFrom(e);});
+  pad.addEventListener('pointerup',()=>drag=false);
+  pad.addEventListener('keydown',e=>{const s=0.1; if(e.key==='ArrowLeft'){M.tx=clamp(M.tx-s,-1,1);} else if(e.key==='ArrowRight'){M.tx=clamp(M.tx+s,-1,1);} else if(e.key==='ArrowUp'){M.ty=clamp(M.ty-s,-1,1);} else if(e.key==='ArrowDown'){M.ty=clamp(M.ty+s,-1,1);} else return; e.preventDefault(); updatePad(); hGrid();});
+  $('#mH').onclick=()=>{M.hAnim={i:0,t:0};};
+  $('#mCenter').onclick=()=>{M.tx=0;M.ty=0;M.hAnim=null;updatePad();hGrid();};
+  $$('[data-palsy]').forEach(b=>b.onclick=()=>{M.palsy=b.dataset.palsy; renderMot();});
+  $$('[data-mside]').forEach(b=>b.onclick=()=>{M.side=b.dataset.mside; renderMot();});
+  initNys();
+  glossify($('#m-motilidad .lede'));
+};
+modRender.motilidad=()=>{renderMot(); renderNysStatic();};
+modTick.motilidad=(dt,t)=>{
+  M.t=t;
+  if(M.hAnim){const a=M.hAnim; a.t+=dt*1.4; if(a.t>=1){a.t=0;a.i++; if(a.i>=HPATH.length-1){M.hAnim=null;}}
+    if(M.hAnim){const p=HPATH[a.i],q=HPATH[a.i+1]; const e=a.t<.5?2*a.t*a.t:1-Math.pow(-2*a.t+2,2)/2; M.tx=lerp(p[0],q[0],e); M.ty=lerp(p[1],q[1],e); updatePad(); hGrid();}}
+  motFrame(t); nysTick(dt,t);
+};
+
+/* ---- nistagmo ---- */
+const NY={type:'jerkR',amp:0.22,freq:2,eyes:null,trace:[],ph:0};
+const NYT={
+  jerkR:{ax:'h',dir:1,jerk:true,t:'Nistagmo horizontal en resorte batiente a la derecha',d:'Fase lenta hacia la izquierda del paciente, fase rápida (que le da el nombre) hacia su derecha. En el periférico vestibular izquierdo bate hacia el lado sano y aumenta al mirar hacia la fase rápida (ley de Alexander).'},
+  jerkL:{ax:'h',dir:-1,jerk:true,t:'Nistagmo horizontal en resorte batiente a la izquierda',d:'Fase rápida hacia la izquierda del paciente. Si es periférico, se inhibe con la fijación visual y se acompaña de vértigo intenso.'},
+  pend:{ax:'h',dir:1,jerk:false,t:'Nistagmo pendular',d:'Las dos fases tienen la misma velocidad, como un péndulo. Suele ser congénito o por mala visión desde la infancia; en adultos puede verse en la esclerosis múltiple.'},
+  down:{ax:'v',dir:1,jerk:true,t:'Nistagmo vertical hacia abajo',d:'Fase rápida hacia abajo. Es central: unión cervicomedular (Arnold-Chiari) o cerebelo (flóculo). Da mucha oscilopsia.'},
+  up:{ax:'v',dir:-1,jerk:true,t:'Nistagmo vertical hacia arriba',d:'Fase rápida hacia arriba. Central: tronco encefálico (bulbo, mesencéfalo) o cerebelo.'}
+};
+function nysPos(ph){const T=NYT[NY.type]; if(!T.jerk) return Math.sin(ph*2*Math.PI)*NY.amp; const f=ph%1; const slow=0.82; const v=f<slow?(-1+2*f/slow):(1-2*(f-slow)/(1-slow)); return -T.dir*v*NY.amp;}
+function initNys(){
+  NY.eyes=makeEyes($('#nEyes'));
+  $$('[data-nys]').forEach(b=>b.onclick=()=>{NY.type=b.dataset.nys; NY.trace=[]; renderNysStatic();});
+  $('#nAmp').oninput=e=>{NY.amp=parseFloat(e.target.value); renderNysStatic();};
+  $('#nFreq').oninput=e=>{NY.freq=parseFloat(e.target.value); renderNysStatic();};
+}
+function renderNysStatic(){setPressed($('#m-motilidad'),'data-nys',NY.type); $('#nAmpo').textContent=Math.round(NY.amp*40)+'°'; $('#nFreqo').textContent=NY.freq.toFixed(1).replace('.',',')+' Hz';
+  const T=NYT[NY.type]; const n=$('#nNote'); n.innerHTML=`<b>${T.t}.</b> ${T.d} Abajo, la escena muestra la oscilopsia que siente el paciente.`; glossify(n);}
+function nysTick(dt){
+  if(!NY.eyes) return; NY.ph+=dt*NY.freq; const p=nysPos(NY.ph); const T=NYT[NY.type];
+  const st=T.ax==='h'?{x:-p,y:0}:{x:0,y:p}; NY.eyes.set({OD:{...st,pupil:3.3},OI:{...st,pupil:3.3}});
+  NY.trace.push(p); if(NY.trace.length>240) NY.trace.shift();
+  const c=$('#nTrace'); const {ctx,w,h}=fit(c,0.22); ctx.fillStyle=css('--sunk'); ctx.fillRect(0,0,w,h);
+  ctx.strokeStyle=css('--line'); ctx.beginPath(); ctx.moveTo(0,h/2); ctx.lineTo(w,h/2); ctx.stroke();
+  ctx.strokeStyle=css('--accent'); ctx.lineWidth=2; ctx.beginPath(); NY.trace.forEach((v,i)=>{const x=i/240*w, y=h/2-v/0.5*h*0.45; i?ctx.lineTo(x,y):ctx.moveTo(x,y);}); ctx.stroke();
+  ctx.fillStyle=css('--muted'); ctx.font='11px "IBM Plex Mono", monospace'; ctx.fillText(T.ax==='h'?'↑ der. del paciente / ↓ izq.':'↑ arriba / ↓ abajo',8,14);
+  const s=$('#nScene'); const r=fit(s,0.4); const off=T.ax==='h'?{x:p*r.w*0.25,y:0}:{x:0,y:-p*r.h*0.4};
+  r.ctx.fillStyle='#000'; r.ctx.fillRect(0,0,r.w,r.h); r.ctx.drawImage(LAND,-r.w*0.1+off.x,-r.h*0.1+off.y,r.w*1.2,r.h*1.2);
+}
+
+/* ============ PUPILA ============ */
+const P={cond:'normal',light:'off',near:false,amb:0.35,swingT:0,d:{OD:5,OI:5},eyes:null,lastLit:null,events:[]};
+const PCOND={
+  normal:{n:'Normal',t:'Pupilas normales',d:'Iguales, redondas, reactivas a la luz (directo y consensual) y a la acomodación.',r:'Fotomotor: aferencia II par, eferencia III par.',para:[],symp:[]},
+  dpar:{n:'Marcus Gunn OD',t:'Defecto pupilar aferente relativo del OD',d:'El nervio óptico derecho conduce menos señal. Al iluminar el OD ambas pupilas se contraen poco; con la linterna oscilante, al pasar del OI al OD las dos pupilas se dilatan.',r:'Las pupilas siguen siendo iguales (la eferencia está sana): la clave es la linterna oscilante.',para:['II OD'],symp:[]},
+  amaurosis:{n:'Amaurosis OD',t:'Lesión aferente completa del OD',d:'El OD no manda señal: al iluminarlo ninguna pupila se contrae. Al iluminar el OI se contraen las dos (el III derecho funciona).',r:'Pupilas iguales en reposo: la anisocoria nunca es por un problema aferente.',para:['Retina OD','II OD'],symp:[]},
+  III:{n:'III par OD',t:'Lesión eferente: III par derecho',d:'Pupila derecha dilatada y fija (midriasis paralítica): no se contrae con luz en ningún ojo ni con la cerca. Hay ptosis completa y el ojo está abajo y afuera. La izquierda reacciona normal a la luz de ambos lados.',r:'Anisocoria mayor con luz → la pupila anormal es la grande.',para:['III OD'],symp:[]},
+  horner:{n:'Horner OD',t:'Síndrome de Claude Bernard-Horner derecho',d:'Pupila derecha chica (miosis) con ptosis leve. Reacciona bien a la luz. La diferencia aumenta en la oscuridad y la pupila derecha tarda en dilatarse.',r:'Anisocoria mayor en la oscuridad → la pupila anormal es la chica.',para:[],symp:['Hipotálamo','Centro de Budge (C8-T1)','Ganglio cervical superior','Dilatador OD']},
+  argyll:{n:'Argyll Robertson',t:'Pupilas de Argyll Robertson',d:'Ambas pupilas chicas e irregulares. No se contraen con la luz pero sí con la acomodación (disociación luz-cerca). Lesión en el mesencéfalo dorsal, cerca del núcleo pretectal.',r:'"Acomoda pero no reacciona". Pedí serología para sífilis.',para:['Pretectal'],symp:[]},
+  adie:{n:'Adie OD',t:'Pupila tónica de Adie derecha',d:'Pupila derecha grande que se contrae muy poco y muy lento a la luz; con la cerca se contrae algo mejor pero lenta, y tarda en volver a dilatarse.',r:'Lesión del ganglio ciliar. Mujer joven con arreflexia = síndrome de Holmes-Adie.',para:['G. ciliar OD'],symp:[]}
+};
+function pTargets(lit){
+  const c=P.cond, amb=P.amb;
+  const aff={OD:(c==='dpar'?0.4:(c==='amaurosis'?0:1)),OI:1};
+  const L={OD:lit==='OD'?1:0,OI:lit==='OI'?1:0};
+  const drive=clamp(0.55*(L.OD*aff.OD+L.OI*aff.OI)+amb*0.45*(aff.OD+aff.OI)/2,0,1);
+  const near=P.near?1:0;
+  const out={};
+  ['OD','OI'].forEach(e=>{
+    let base=7.2; let eL=1,eN=1;
+    if(e==='OD'&&c==='III'){eL=0;eN=0;base=7.4;}
+    if(e==='OD'&&c==='adie'){eL=0.18;eN=0.7;base=7.2;}
+    if(c==='argyll'){eL=0;eN=1;base=3.4;}
+    if(e==='OD'&&c==='horner'){base=4.8;}
+    let d=base-eL*drive*(base-2)-eN*near*2.2*(c==='argyll'?0.5:1);
+    if(e==='OD'&&c==='horner') d=Math.max(d,1.8);
+    out[e]=clamp(d,1.6,8);
+  });
+  return out;
+}
+function pupilTick(dt){
+  if(P.light==='swing'){P.swingT+=dt; }
+  const lit=P.light==='swing'?((Math.floor(P.swingT/1.8)%2===0)?'OD':'OI'):(P.light==='off'?null:P.light);
+  const tg=pTargets(lit);
+  ['OD','OI'].forEach(e=>{const cur=P.d[e], t=tg[e]; let tau=t<cur?0.28:0.9;
+    if(e==='OD'&&P.cond==='adie') tau=t<cur?3.5:5;
+    if(e==='OD'&&P.cond==='horner'&&t>cur) tau=2.6;
+    P.d[e]=cur+(t-cur)*(1-Math.exp(-dt/tau));});
+  const III=P.cond==='III';
+  P.eyes.set({near:P.near,
+    OD:{pupil:P.d.OD,light:lit==='OD',ptosis:III?0.92:(P.cond==='horner'?0.28:0.05),x:III?-0.45:(P.near?0.35:0),y:III?0.25:0,irregular:P.cond==='argyll'},
+    OI:{pupil:P.d.OI,light:lit==='OI',ptosis:0.05,x:P.near?-0.35:0,y:0,irregular:P.cond==='argyll'}});
+  const an=Math.abs(P.d.OD-P.d.OI);
+  $('#pKv').innerHTML=`<dt>Pupila OD</dt><dd>${P.d.OD.toFixed(1).replace('.',',')} mm</dd><dt>Pupila OI</dt><dd>${P.d.OI.toFixed(1).replace('.',',')} mm</dd><dt>Anisocoria</dt><dd>${an<0.4?'no':an.toFixed(1).replace('.',',')+' mm'}</dd>`;
+  if(lit!==P.lastLit){P.lastLit=lit; pLive(lit);}
+}
+function pLive(lit){
+  const c=P.cond; let s;
+  if(P.near&&!lit) s=c==='argyll'?'Con el objeto cerca las pupilas se contraen aunque no reaccionen a la luz: disociación luz-cerca.':c==='III'?'Al mirar cerca, la pupila derecha no se contrae y el OD no converge.':c==='adie'?'La pupila derecha se contrae lentamente con la cerca: más que con la luz.':'Tríada de cerca: convergen, acomodan y se contraen las pupilas.';
+  else if(!lit) s=P.amb<0.2?'Sala oscura: las pupilas se dilatan. Mirá si la diferencia aumenta.':'Sin linterna. Iluminá un ojo o probá la linterna oscilante.';
+  else {
+    const o=lit, ot=lit==='OD'?'OI':'OD';
+    const map={
+      normal:`Luz en el ${o}: se contrae (fotomotor directo) y también el ${ot} (consensual).`,
+      dpar:o==='OD'?'Luz en el OD: las dos pupilas se dilatan respecto de cuando la luz estaba en el OI. DPAR del OD.':'Luz en el OI: las dos pupilas se contraen bien.',
+      amaurosis:o==='OD'?'Luz en el OD: ninguna pupila reacciona (no entra señal).':'Luz en el OI: se contraen las dos, incluida la derecha (consensual conservado).',
+      III:o==='OD'?'Luz en el OD: el OI se contrae (consensual), pero el OD no puede (eferencia cortada).':'Luz en el OI: el OI se contrae, el OD queda dilatado.',
+      horner:`Luz en el ${o}: las dos se contraen normalmente. La derecha sigue más chica.`,
+      argyll:'Luz: ninguna pupila reacciona. Probá con el objeto cerca.',
+      adie:o==='OD'?'Luz en el OD: el OI se contrae normal; el OD casi nada y muy lento.':'Luz en el OI: el OI se contrae; el OD apenas y con retraso.'
+    }; s=map[c];
+  }
+  if(P.light==='swing') s='Linterna oscilante. '+s;
+  const el=$('#pLive'); el.textContent=s; glossify(el);
+}
+function renderPupil(){
+  setPressed($('#pCond'),'data-pc',P.cond);
+  const C=PCOND[P.cond]; const el=$('#pInfo'); el.innerHTML=`<h3>${C.t}</h3><p style="margin:0">${C.d}</p>`; glossify(el);
+  const r=$('#pRule'); r.textContent=C.r; glossify(r);
+  const para=['Retina OD','II OD','Quiasma','Cintilla','Pretectal','Edinger-Westphal','III OD','G. ciliar OD','Esfínter OD'];
+  $('#pChainPara').innerHTML=para.map(x=>`<span class="${C.para.includes(x)?'hit':''}">${x}</span>`).join('<em>→</em>');
+  const symp=['Hipotálamo','Centro de Budge (C8-T1)','Ganglio cervical superior','Dilatador OD'];
+  $('#pChainSymp').innerHTML=symp.map(x=>`<span class="${C.symp.includes(x)?'hit':''}">${x}</span>`).join('<em>→</em>');
+  $('#pAmbo').textContent=P.amb<0.2?'oscura':P.amb>0.7?'clara':'media';
+  $('#pNear').setAttribute('aria-pressed',String(P.near)); P.lastLit='x';
+}
+modInit.pupila=()=>{
+  P.eyes=makeEyes($('#pEyes'));
+  const g=$('#pCond'); Object.keys(PCOND).forEach(k=>{const b=document.createElement('button'); b.dataset.pc=k; b.textContent=PCOND[k].n; b.onclick=()=>{P.cond=k; renderPupil();}; g.appendChild(b);});
+  $$('[data-light]').forEach(b=>b.onclick=()=>{P.light=b.dataset.light; P.swingT=0; P.lastLit='x'; setPressed($('#m-pupila'),'data-light',P.light);});
+  $('#pNear').onclick=()=>{P.near=!P.near; P.lastLit='x'; renderPupil();};
+  $('#pAmb').oninput=e=>{P.amb=parseFloat(e.target.value); P.lastLit='x'; renderPupil();};
+  glossify($('#m-pupila .lede'));
+};
+modRender.pupila=renderPupil;
+modTick.pupila=(dt)=>pupilTick(dt);
+
+/* ============ EXAMEN ============ */
+const CF={eye:'OD',L:null,side:'R',probes:{OD:{},OI:{},},answered:false};
+const CF_POOL=[['nervio','R'],['nervio','L'],['quiasma','R'],['quiasmaLat','R'],['cintilla','L'],['meyer','R'],['meyer','L'],['parietal','R'],['occipital','L'],['occipital','R'],['normal','R']];
+function cfName(L,side){const lado=side==='R'?'derecha':'izquierda', contra=side==='R'?'izquierda':'derecha', ojo=side==='R'?'OD':'OI';
+  return {normal:'Campo normal',nervio:`Amaurosis del ${ojo}`,quiasma:'Hemianopsia bitemporal',quiasmaLat:`Hemianopsia nasal del ${ojo}`,cintilla:`Hemianopsia homónima ${contra}`,occipital:`Hemianopsia homónima ${contra}`,meyer:`Cuadrantopsia homónima superior ${contra}`,parietal:`Cuadrantopsia homónima inferior ${contra}`}[L];}
+function cfNew(){const p=CF_POOL[Math.floor(Math.random()*CF_POOL.length)]; CF.L=p[0]; CF.side=p[1]; CF.probes={OD:{},OI:{}}; CF.answered=false; $('#cOpts').dataset.k=''; renderCF();}
+function cfOptions(){
+  const right=cfName(CF.L,CF.side);
+  const all=['Campo normal','Amaurosis del OD','Amaurosis del OI','Hemianopsia bitemporal','Hemianopsia homónima izquierda','Hemianopsia homónima derecha','Cuadrantopsia homónima superior izquierda','Cuadrantopsia homónima superior derecha','Cuadrantopsia homónima inferior izquierda','Hemianopsia nasal del OD'];
+  const others=all.filter(x=>x!==right).sort(()=>Math.random()-.5).slice(0,4);
+  return [right,...others].sort(()=>Math.random()-.5);
+}
+function renderCF(){
+  setPressed($('#m-examen'),'data-ceye',CF.eye);
+  const q=$('#cQuad'); const e=CF.eye; const temporalLeft=e==='OI';
+  const quads=[['sup',temporalLeft?'T':'N'],['sup',temporalLeft?'N':'T'],['inf',temporalLeft?'T':'N'],['inf',temporalLeft?'N':'T']];
+  q.innerHTML=quads.map((Q,i)=>{const key=Q[0]+Q[1]; const st=CF.probes[e][key]; return `<button data-q="${key}" class="${st===true?'seen':st===false?'miss':''}">${Q[1]==='T'?'Temporal':'Nasal'} ${Q[0]==='sup'?'superior':'inferior'}<br><small>${st===true?'lo ve':st===false?'no lo ve':'mostrar dedo'}</small></button>`;}).join('');
+  $$('button',q).forEach(b=>b.onclick=()=>{const k=b.dataset.q; const temporal=k.endsWith('T'); const x=(e==='OD'?1:-1)*(temporal?0.5:-0.4), y=k.startsWith('sup')?0.38:-0.42;
+    CF.probes[e][k]=!blindAt(CF.L,CF.side,e,x,y); renderCF();});
+  ['OI','OD'].forEach(eye=>{const c=$('#cF'+eye); if(CF.answered) fieldCanvas(c,eye,CF.L,CF.side); else probeCanvas(c,eye);});
+  if(!CF.answered){const o=$('#cOpts'); if(!o.dataset.k||o.dataset.k!==CF.L+CF.side){o.dataset.k=CF.L+CF.side; o.innerHTML=cfOptions().map(x=>`<button>${x}</button>`).join(''); $('#cRes').innerHTML='';
+    $$('button',o).forEach(b=>b.onclick=()=>{if(CF.answered) return; CF.answered=true; const right=cfName(CF.L,CF.side); $$('button',o).forEach(x=>{if(x.textContent===right) x.classList.add('right'); else if(x===b) x.classList.add('wrong');});
+      const I=lesionInfo(CF.L,CF.side); const res=$('#cRes'); res.innerHTML=`<div class="callout ${b.textContent===right?'good':'bad'}"><b>${b.textContent===right?'Correcto.':'No era eso.'}</b> ${right}. Lesión: ${I.t.toLowerCase()}. ${I.x?'Causas: '+I.x:''}</div>`; glossify(res); renderCF();});}}
+}
+function probeCanvas(c,eye){const {ctx,w,h}=fit(c,1); ctx.clearRect(0,0,w,h); const R=w/2-2; ctx.fillStyle=css('--sunk'); ctx.beginPath(); ctx.arc(w/2,h/2,R,0,7); ctx.fill();
+  const P=CF.probes[eye]; const temporalLeft=eye==='OI';
+  [['supT',temporalLeft?-1:1,-1],['supN',temporalLeft?1:-1,-1],['infT',temporalLeft?-1:1,1],['infN',temporalLeft?1:-1,1]].forEach(q=>{const st=P[q[0]]; if(st===undefined) return;
+    ctx.fillStyle=st?css('--ok-bg'):'#0a0d10'; ctx.beginPath(); ctx.moveTo(w/2,h/2); const a0=q[1]>0?(q[2]<0?-Math.PI/2:0):(q[2]<0?Math.PI:Math.PI/2); ctx.arc(w/2,h/2,R,a0,a0+Math.PI/2); ctx.fill();});
+  ctx.strokeStyle=css('--line'); ctx.beginPath(); ctx.arc(w/2,h/2,R,0,7); ctx.moveTo(w/2-R,h/2); ctx.lineTo(w/2+R,h/2); ctx.moveTo(w/2,h/2-R); ctx.lineTo(w/2,h/2+R); ctx.stroke();}
+
+const CT={dev:'endoT',cover:'none',pos:{OD:{x:0,y:0},OI:{x:0,y:0}},eyes:null,msg:''};
+const CTDEV={orto:['Ortoforia',0,0,false],endoT:['Endotropía OD',1,0,true],exoT:['Exotropía OD',-1,0,true],hiperT:['Hipertropía OD',0,-1,true],endoF:['Endoforia',1,0,false],exoF:['Exoforia',-1,0,false]};
+function ctTarget(){
+  const D=CTDEV[CT.dev], tropia=D[3]; const mag=0.38;
+  const inward={OD:{x:1,y:0},OI:{x:-1,y:0}};
+  const dv=e=>({x:(D[1]>0?inward[e].x:D[1]<0?-inward[e].x:0)*mag, y:D[2]*mag});
+  const T={OD:{x:0,y:0},OI:{x:0,y:0}};
+  if(CT.dev==='orto') return T;
+  if(tropia){
+    const fix=CT.cover==='OI'?'OD':'OI'; const dev=fix==='OD'?'OI':'OD'; T[dev]=dv(dev);
+  } else { if(CT.cover!=='none') T[CT.cover]=dv(CT.cover); }
+  return T;
+}
+function ctMsg(prev){
+  const D=CTDEV[CT.dev]; const tg=ctTarget(); let s='';
+  const moved=e=>Math.hypot(tg[e].x-prev[e].x,tg[e].y-prev[e].y)>0.05;
+  const dir=(e)=>{const dx=tg[e].x-prev[e].x, dy=tg[e].y-prev[e].y; if(Math.abs(dy)>Math.abs(dx)) return dy>0?'hacia abajo':'hacia arriba'; const towardNose=(e==='OD'?dx>0:dx<0); return towardNose?'hacia adentro':'hacia afuera';};
+  if(CT.cover==='none'){
+    const m=['OD','OI'].filter(e=>moved(e));
+    s=m.length?`Al destapar, el ${m[0]} se movió ${dir(m[0])} para volver a fijar: estaba desviado solo mientras estaba tapado → ${D[3]?'el ojo dominante retoma la fijación':'foria (desviación latente)'}.`:'Ambos ojos destapados: mirá si alguno está desviado.';
+  } else {
+    const un=CT.cover==='OD'?'OI':'OD';
+    s=moved(un)?`Tapaste el ${CT.cover}: el ${un} se movió ${dir(un)} para fijar. Estaba desviado al revés de ese movimiento → tropía (desviación manifiesta).`:`Tapaste el ${CT.cover}: el ${un} no se movió (ya estaba fijando). Ahora destapá y mirá el ojo que estaba tapado.`;
+  }
+  return s;
+}
+function renderCT(){setPressed($('#ctDev'),'data-dev',CT.dev);}
+modInit.examen=()=>{
+  $$('[data-ceye]').forEach(b=>b.onclick=()=>{CF.eye=b.dataset.ceye; renderCF();});
+  $('#cNew').onclick=cfNew; cfNew();
+  CT.eyes=makeEyes($('#ctEyes'));
+  const g=$('#ctDev'); Object.keys(CTDEV).forEach(k=>{const b=document.createElement('button'); b.dataset.dev=k; b.textContent=CTDEV[k][0]; b.onclick=()=>{CT.dev=k; CT.cover='none'; CT.pos={OD:{...ctTarget().OD},OI:{...ctTarget().OI}}; $('#ctMsg').textContent='Paciente nuevo. Empezá tapando un ojo.'; renderCT();}; g.appendChild(b);});
+  $$('[data-cover]').forEach(b=>b.onclick=()=>{const prev={OD:{...CT.pos.OD},OI:{...CT.pos.OI}}; CT.cover=b.dataset.cover; const m=$('#ctMsg'); m.textContent=ctMsg(prev); glossify(m);});
+  CT.pos=ctTarget(); $('#ctMsg').textContent='Elegí un paciente y empezá tapando un ojo.';
+  $$('[data-fd]').forEach(b=>b.onclick=()=>{FD.type=b.dataset.fd; FD.cache=null; renderFD();});
+  $('#fdScope').onclick=()=>{FD.scope=!FD.scope; renderFD();};
+  const c=$('#fdCanvas'); const mv=e=>{const r=c.getBoundingClientRect(); FD.px=(e.clientX-r.left)/r.width; FD.py=(e.clientY-r.top)/r.height; drawFD();};
+  c.addEventListener('pointermove',mv); c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId); mv(e);});
+  glossify($('#m-examen .lede')); $$('#m-examen .panel > p.note').forEach(glossify);
+};
+modRender.examen=()=>{renderCF(); renderCT(); renderFD();};
+modTick.examen=(dt)=>{const tg=ctTarget(); ['OD','OI'].forEach(e=>{CT.pos[e].x+=(tg[e].x-CT.pos[e].x)*(1-Math.exp(-dt/0.12)); CT.pos[e].y+=(tg[e].y-CT.pos[e].y)*(1-Math.exp(-dt/0.12));});
+  CT.eyes.set({OD:{x:CT.pos.OD.x,y:CT.pos.OD.y,pupil:3.4,covered:CT.cover==='OD'},OI:{x:CT.pos.OI.x,y:CT.pos.OI.y,pupil:3.4,covered:CT.cover==='OI'}});};
+
+/* ---- fondo de ojo ---- */
+const FD={type:'normal',scope:true,px:0.3,py:0.5,cache:null};
+const FDTXT={normal:['Fondo de ojo normal','Papila rosada-anaranjada con bordes nítidos y excavación central chica (relación excavación/papila ≈ 0,3). Arterias más finas y claras que las venas (relación 2:3). Mácula más oscura con reflejo foveal.'],
+  edema:['Papiledema','Papila elevada y congestiva, bordes borrados, vasos que se "pierden" al cruzar el borde, venas ingurgitadas, hemorragias en llama y exudados algodonosos. Bilateral: hipertensión endocraneal.'],
+  atrofia:['Atrofia óptica','Papila blanco-nacarada, de bordes nítidos, con pocos capilares. Secuela de neuritis, compresión crónica o isquemia.'],
+  glaucoma:['Excavación glaucomatosa','Excavación grande (relación ≥ 0,7), con adelgazamiento del anillo neurorretiniano y vasos que se doblan al entrar en la excavación.']};
+function fundusCanvas(W,H){
+  const c=document.createElement('canvas'); c.width=W;c.height=H; const x=c.getContext('2d'); const R=rng(23);
+  let g=x.createRadialGradient(W*.45,H*.5,10,W*.5,H*.5,W*.62); g.addColorStop(0,'#D8693A'); g.addColorStop(.6,'#B54A24'); g.addColorStop(1,'#6E2410'); x.fillStyle=g; x.fillRect(0,0,W,H);
+  for(let i=0;i<900;i++){x.fillStyle=`rgba(${120+R()*60},${30+R()*20},10,.06)`; x.beginPath(); x.arc(R()*W,R()*H,2+R()*6,0,7); x.fill();}
+  const dx=W*.66, dy=H*.48, dr=W*.075;
+  const mx=W*.32, my=H*.52; g=x.createRadialGradient(mx,my,2,mx,my,W*.11); g.addColorStop(0,'rgba(60,15,5,.75)'); g.addColorStop(1,'rgba(60,15,5,0)'); x.fillStyle=g; x.beginPath(); x.arc(mx,my,W*.11,0,7); x.fill();
+  x.fillStyle='rgba(255,240,220,.85)'; x.beginPath(); x.arc(mx,my,2.5,0,7); x.fill();
+  const t=FD.type;
+  function vessel(sx,sy,pts,wd,col){x.strokeStyle=col; x.lineWidth=wd; x.lineCap='round'; x.beginPath(); x.moveTo(sx,sy); for(let i=0;i<pts.length;i+=3) x.bezierCurveTo(...pts.slice(i,i+3).flat()); x.stroke();}
+  const vw=t==='atrofia'?0.75:t==='edema'?1.25:1;
+  const V=[ [[-1,-1],[dx-W*.1,dy-H*.28],[mx+W*.12,dy-H*.3],[mx-W*.05,dy-H*.32],[W*.12,dy-H*.25],[W*.02,dy-H*.12]],
+            [[-1,1],[dx-W*.1,dy+H*.28],[mx+W*.12,dy+H*.3],[mx-W*.05,dy+H*.3],[W*.12,dy+H*.25],[W*.02,dy+H*.14]],
+            [[1,-1],[dx+W*.08,dy-H*.2],[W*.88,dy-H*.32],[W*.98,dy-H*.38],[W*.98,dy-H*.4],[W*.99,dy-H*.42]],
+            [[1,1],[dx+W*.08,dy+H*.2],[W*.88,dy+H*.3],[W*.98,dy+H*.36],[W*.98,dy+H*.38],[W*.99,dy+H*.4]]];
+  V.forEach(v=>{const p=v.slice(1);
+    vessel(dx,dy-v[0][1]*dr*.2,[p[0],p[1],p[2],p[3],p[4],[p[4][0]-6,p[4][1]+4]],W*.012*vw,t==='edema'?'#5A0F0A':'#7A1A10');
+    vessel(dx+4,dy+v[0][1]*dr*.15,[[p[0][0]+6,p[0][1]+8],[p[1][0]+6,p[1][1]+10],[p[2][0],p[2][1]+12],[p[3][0],p[3][1]+10],[p[4][0],p[4][1]+8],[p[4][0]-6,p[4][1]+12]],W*.008*vw,'#C3462A');});
+  for(let i=0;i<10;i++){const a=R()*7, l=W*(.08+R()*.12); vessel(dx,dy,[[dx+Math.cos(a)*l*.4,dy+Math.sin(a)*l*.4],[dx+Math.cos(a+.3)*l*.7,dy+Math.sin(a+.3)*l*.7],[dx+Math.cos(a+.2)*l,dy+Math.sin(a+.2)*l]],W*.004,'#9A2A18');}
+  if(t==='edema'){for(let i=0;i<14;i++){const a=R()*7, d=dr*(1.2+R()*.9); x.save(); x.translate(dx+Math.cos(a)*d,dy+Math.sin(a)*d); x.rotate(a); x.fillStyle='rgba(120,10,5,.85)'; x.beginPath(); x.ellipse(0,0,dr*.35,dr*.08,0,0,7); x.fill(); x.restore();}
+    for(let i=0;i<5;i++){const a=R()*7, d=dr*(1.6+R()*.8); x.fillStyle='rgba(250,240,225,.75)'; x.beginPath(); x.arc(dx+Math.cos(a)*d,dy+Math.sin(a)*d,dr*.18,0,7); x.fill();}
+    for(let k=6;k>0;k--){x.fillStyle=`rgba(240,170,130,${.12})`; x.beginPath(); x.arc(dx,dy,dr*(1+k*.12),0,7); x.fill();}
+    x.fillStyle='#EDA27E'; x.beginPath(); x.arc(dx,dy,dr*1.08,0,7); x.fill();}
+  else { x.fillStyle=t==='atrofia'?'#F6EFE4':'#EFB27A'; x.beginPath(); x.arc(dx,dy,dr,0,7); x.fill(); x.strokeStyle='rgba(255,230,200,.6)'; x.lineWidth=2; x.stroke();
+    const cup={normal:.3,atrofia:.35,glaucoma:.78}[t]; x.fillStyle=t==='atrofia'?'#FFFFFF':'#F8DDB2'; x.beginPath(); x.arc(dx+dr*.08,dy,dr*cup,0,7); x.fill();
+    if(t==='glaucoma'){x.strokeStyle='#7A1A10'; x.lineWidth=W*.008; x.beginPath(); x.moveTo(dx-dr*.7,dy-dr*.2); x.lineTo(dx-dr*.5,dy-dr*.1); x.lineTo(dx-dr*.58,dy+dr*.15); x.stroke();}}
+  ['#7A1A10','#C3462A'].forEach((col,i)=>{x.strokeStyle=col; x.lineWidth=W*(i?.006:.009)*vw; x.beginPath(); x.moveTo(dx,dy-dr*.6); x.lineTo(dx-i*3,dy-dr*(t==='edema'?.4:1.1)); x.moveTo(dx,dy+dr*.6); x.lineTo(dx+i*3,dy+dr*(t==='edema'?.4:1.1)); x.stroke();});
+  return c;
+}
+function drawFD(){
+  const c=$('#fdCanvas'); const {ctx,w,h}=fit(c,0.85);
+  const key=FD.type+'|'+Math.round(w); if(!FD.cache||FD.cache.k!==key){FD.cache={k:key,c:fundusCanvas(Math.round(w*1.5),Math.round(h*1.5))};}
+  ctx.fillStyle='#050505'; ctx.fillRect(0,0,w,h);
+  if(FD.scope){const cx=FD.px*w, cy=FD.py*h, R=w*.17; ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.clip(); ctx.drawImage(FD.cache.c,0,0,w,h);
+    const g=ctx.createRadialGradient(cx,cy,R*.6,cx,cy,R); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(0,0,0,.65)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); ctx.restore();
+    ctx.strokeStyle='rgba(255,255,255,.25)'; ctx.beginPath(); ctx.arc(cx,cy,R,0,7); ctx.stroke();}
+  else{ctx.save(); ctx.beginPath(); ctx.arc(w/2,h/2,Math.min(w,h)*.49,0,7); ctx.clip(); ctx.drawImage(FD.cache.c,0,0,w,h); ctx.restore();}
+  ctx.fillStyle='rgba(255,255,255,.75)'; ctx.font='11px "IBM Plex Mono", monospace'; ctx.fillText('OD · temporal ←   → nasal',10,h-10);
+}
+function renderFD(){setPressed($('#fdType'),'data-fd',FD.type); $('#fdScope').setAttribute('aria-pressed',String(FD.scope)); drawFD(); const T=FDTXT[FD.type]; const m=$('#fdMsg'); m.innerHTML=`<b>${T[0]}.</b> ${T[1]}`; glossify(m);}
+
+/* ============ CASOS ============ */
+const CASES=[
+ {t:'Choca con los marcos de las puertas',x:'Mujer de 34 años con amenorrea y galactorrea de 8 meses. Dice que en la calle "le aparecen" personas de golpe por los costados.',vis:{type:'field',L:'quiasma',side:'R'},q:'¿Dónde está la lesión?',o:['Quiasma óptico (centro)','Nervio óptico derecho','Cintilla óptica izquierda','Corteza occipital bilateral'],a:0,e:'Hemianopsia bitemporal por compresión del quiasma desde abajo: prolactinoma. Las fibras nasales que cruzan llevan los campos temporales.',go:()=>{goTo('via',()=>setLesion('quiasma','R'));}},
+ {t:'Fibrilación auricular y una mitad que falta',x:'Hombre de 71 años con fibrilación auricular sin anticoagular. Desde ayer choca con objetos a su izquierda, pero lee bien y te mira a la cara sin problema.',vis:{type:'field',L:'occipital',side:'R'},q:'¿Cuál es el sitio más probable?',o:['Cintilla óptica izquierda','Corteza occipital derecha','Asa de Meyer derecha','Quiasma'],a:1,e:'Hemianopsia homónima izquierda congruente con respeto macular: embolia de la arteria cerebral posterior derecha. El polo occipital se salva por la irrigación doble.',go:()=>{goTo('via',()=>setLesion('occipital','R'));}},
+ {t:'Dolor al mover el ojo',x:'Mujer de 27 años con visión borrosa del ojo derecho y dolor al mover los ojos desde hace 3 días. Las pupilas son iguales en reposo. Con la linterna oscilante, al pasar la luz al OD ambas pupilas se dilatan.',vis:{type:'pupil',cond:'dpar'},q:'¿Qué hallazgo describe y dónde está la lesión?',o:['Horner derecho: vía simpática','DPAR del OD: nervio óptico derecho','III par derecho','Pupila tónica de Adie'],a:1,e:'Defecto pupilar aferente relativo (Marcus Gunn) por neuritis óptica derecha. Pensá en esclerosis múltiple.',go:()=>{goTo('pupila',()=>{P.cond='dpar'; P.light='swing'; renderPupil();});}},
+ {t:'Después de la cirugía de epilepsia',x:'Paciente de 40 años operado de una lobectomía temporal izquierda. Refiere que "le falta un pedazo arriba a la derecha".',vis:{type:'field',L:'meyer',side:'L'},q:'¿Qué defecto tiene?',o:['Cuadrantopsia homónima inferior derecha','Cuadrantopsia homónima superior derecha','Hemianopsia nasal del OI','Escotoma central del OI'],a:1,e:'"Pie en el cielo" derecho: lesión del asa de Meyer izquierda en el lóbulo temporal. T de temporal = techo.',go:()=>{goTo('via',()=>setLesion('meyer','L'));}},
+ {t:'La peor cefalea de su vida',x:'Mujer de 52 años con cefalea brusca. Tiene el párpado derecho caído; al levantarlo, el ojo está desviado hacia abajo y afuera y la pupila derecha está dilatada y no reacciona.',vis:{type:'eyes',st:{OD:{x:-0.45,y:0.25,pupil:7,ptosis:0.6},OI:{x:0,y:0,pupil:3.2,ptosis:0.05}}},q:'¿Qué nervio está afectado y qué tenés que descartar?',o:['VI par derecho: hipertensión endocraneal','III par derecho: aneurisma de la comunicante posterior','Horner derecho: disección carotídea','IV par derecho: trauma'],a:1,e:'Parálisis completa del III par con compromiso pupilar: las fibras pupilares van por fuera del nervio y son las primeras en comprimirse. Aneurisma hasta demostrar lo contrario.',go:()=>{goTo('motilidad',()=>{M.palsy='III';M.side='D';renderMot();});}},
+ {t:'Ve doble mirando a la izquierda',x:'Hombre de 45 años con cefalea matinal, vómitos y diplopía horizontal que empeora al mirar hacia la izquierda. El ojo izquierdo no logra ir hacia afuera.',vis:{type:'eyes',st:{OD:{x:0,y:0,pupil:3.3},OI:{x:-0.3,y:0,pupil:3.3}}},q:'¿Qué nervio falla?',o:['III par izquierdo','IV par izquierdo','VI par izquierdo','Fascículo longitudinal medial derecho'],a:2,e:'Parálisis del VI par izquierdo: endotropía e imposibilidad de abducir. Con signos de hipertensión endocraneal puede ser un falso signo localizador.',go:()=>{goTo('motilidad',()=>{M.palsy='VI';M.side='I';M.tx=1;M.ty=0;renderMot();});}},
+ {t:'Diplopía al bajar escaleras',x:'Motociclista de 30 años luego de un traumatismo de cráneo. Ve doble verticalmente al bajar escaleras y al leer; inclina la cabeza hacia la izquierda.',vis:{type:'eyes',st:{OD:{x:0,y:-0.18,pupil:3.3},OI:{x:0,y:0,pupil:3.3}}},q:'¿Qué nervio está afectado?',o:['IV par derecho','VI par derecho','III par izquierdo','Horner izquierdo'],a:0,e:'Parálisis del IV par derecho (oblicuo superior): hipertropía derecha que empeora al mirar abajo y adentro. Inclina la cabeza hacia el lado sano. El IV es el nervio más largo y fino: el más vulnerable al trauma.',go:()=>{goTo('motilidad',()=>{M.palsy='IV';M.side='D';M.tx=1;M.ty=1;renderMot();});}},
+ {t:'Fumador con dolor de hombro',x:'Hombre de 63 años, tabaquista, con dolor en el hombro derecho. El párpado derecho está un poco caído y la pupila derecha es más chica; la diferencia se nota más con la luz apagada.',vis:{type:'eyes',st:{OD:{pupil:2.6,ptosis:0.28},OI:{pupil:4.6,ptosis:0.05}}},q:'¿Qué síndrome es y qué buscás?',o:['III par: aneurisma','Horner: tumor de Pancoast','Argyll Robertson: sífilis','Adie: ganglio ciliar'],a:1,e:'Síndrome de Claude Bernard-Horner derecho. En un fumador con dolor de hombro: tumor del vértice pulmonar (Pancoast) que invade la cadena simpática.',go:()=>{goTo('pupila',()=>{P.cond='horner'; P.amb=0.1; renderPupil();});}},
+ {t:'Pupilas que no reaccionan',x:'Paciente de 58 años con ataxia y dolores lancinantes en las piernas. Pupilas chicas e irregulares: no se contraen con la luz, pero sí al mirar un lápiz cerca.',vis:{type:'eyes',st:{OD:{pupil:2.2,irregular:true},OI:{pupil:2.4,irregular:true}}},q:'¿Cómo se llama este hallazgo?',o:['Pupila de Marcus Gunn','Pupila de Argyll Robertson','Pupila tónica de Adie','Midriasis paralítica'],a:1,e:'Argyll Robertson: disociación luz-cerca por lesión del mesencéfalo dorsal. Con tabes dorsal: neurosífilis.',go:()=>{goTo('pupila',()=>{P.cond='argyll'; renderPupil();});}},
+ {t:'"Se me achicaron los brazos"',x:'Abogada de 47 años que siempre vio bien. Desde hace unos meses aleja el celular para leer y le cuesta leer los prospectos. De lejos ve perfecto.',vis:{type:'text'},q:'¿Qué le pasa?',o:['Miopía','Presbicia','Catarata subcapsular','Astigmatismo'],a:1,e:'Presbicia: pierde amplitud de acomodación con la edad y ya no le alcanza para los 2,5 D que exige leer a 40 cm. Se corrige con adición positiva para cerca.',go:()=>{goTo('optica',()=>{Object.assign(O,{A:0,cyl:0,age:47,cat:0,dist:'cerca',scene:'lectura',wear:false}); O.lens={sph:0,cyl:0,ax:180,add:0}; renderOpt();});}}
+];
+let K={i:0,ans:null};
+function goTo(h,fn){ if(location.hash!=='#'+h) history.replaceState(null,'','#'+h); route(); fn(); }
+function renderCase(){
+  const C=CASES[K.i]; $('#kNum').textContent=`Caso ${K.i+1} de ${CASES.length}`; $('#kTitle').textContent=C.t; $('#kText').textContent=C.x; $('#kQ').textContent=C.q;
+  const v=$('#kVis'); v.innerHTML='';
+  if(C.vis.type==='field'){v.innerHTML='<p class="eyebrow">Campimetría</p><div class="fields"><figure><canvas></canvas><figcaption>OI</figcaption></figure><figure><canvas></canvas><figcaption>OD</figcaption></figure></div>'; const cs=$$('canvas',v); fieldCanvas(cs[0],'OI',C.vis.L,C.vis.side); fieldCanvas(cs[1],'OD',C.vis.L,C.vis.side);}
+  else if(C.vis.type==='eyes'){v.innerHTML='<p class="eyebrow">Examen</p><div class="eyes"></div>'; const E=makeEyes($('.eyes',v)); E.set(C.vis.st);}
+  else if(C.vis.type==='pupil'){v.innerHTML='<p class="eyebrow">Linterna oscilante: luz en el OD</p><div class="eyes"></div>'; const E=makeEyes($('.eyes',v)); E.set({OD:{pupil:5.2,light:true},OI:{pupil:5.2}});}
+  else if(C.vis.type==='text'){v.innerHTML='<p class="eyebrow">Así ve el prospecto a 40 cm</p><canvas></canvas>'; const c=$('canvas',v); const {ctx,w,h}=fit(c,0.4); const s=document.createElement('canvas'); s.width=w*1.5; s.height=h*1.5; readingScene(s.getContext('2d'),s.width,s.height); blurDraw(ctx,s,w,h,3.5,3.5,0);}
+  const o=$('#kOpts'); o.innerHTML=C.o.map((x,i)=>`<button data-i="${i}">${x}</button>`).join(''); $('#kExp').innerHTML='';
+  $$('button',o).forEach(b=>b.onclick=()=>{const i=+b.dataset.i; $$('button',o).forEach(x=>{x.classList.remove('right','wrong'); if(+x.dataset.i===C.a) x.classList.add('right');}); if(i!==C.a) b.classList.add('wrong');
+    const ex=$('#kExp'); ex.innerHTML=`<div class="callout ${i===C.a?'good':'bad'}"><b>${i===C.a?'Correcto.':'No es esa.'}</b> ${C.e}</div><button class="primary" style="margin-top:10px" id="kGo">Abrir en el simulador</button>`; glossify(ex.firstElementChild); $('#kGo').onclick=C.go;});
+  glossify($('#kText'));
+}
+modInit.casos=()=>{$('#kPrev').onclick=()=>{K.i=(K.i-1+CASES.length)%CASES.length; renderCase();}; $('#kNext').onclick=()=>{K.i=(K.i+1)%CASES.length; renderCase();};};
+modRender.casos=renderCase;
+
+/* ============ GLOSARIO (página) ============ */
+const G={q:'',cat:'Todas'};
+function renderGlos(){
+  const cats=['Todas',...new Set(GL.map(g=>g.c))];
+  $('#gCats').innerHTML=cats.map(c=>`<button data-gc="${c}" aria-pressed="${c===G.cat}">${c}</button>`).join('');
+  $$('[data-gc]').forEach(b=>b.onclick=()=>{G.cat=b.dataset.gc; renderGlos();});
+  const q=G.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+  const list=GL.filter(g=>(G.cat==='Todas'||g.c===G.cat)&&(!q||norm(g.t+' '+g.d+' '+g.k.join(' ')).includes(q))).sort((a,b)=>a.t.localeCompare(b.t,'es'));
+  $('#gGrid').innerHTML=list.length?list.map(g=>`<article class="card" id="g-${g.id}"><p class="eyebrow" style="margin:0">${g.c}</p><h3>${g.t}</h3>${etyHTML(g)}<p>${g.d}</p><p class="mn">${g.m}</p></article>`).join(''):'<p class="note">No hay términos con esa búsqueda. Probá con otra palabra o elegí "Todas".</p>';
+}
+function focusCard(id){G.q='';G.cat='Todas'; $('#gSearch').value=''; renderGlos(); const el=$('#g-'+id); if(el){el.scrollIntoView({behavior:'smooth',block:'center'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1600);}}
+modInit.glosario=()=>{$('#gSearch').addEventListener('input',e=>{G.q=e.target.value; renderGlos();});};
+modRender.glosario=renderGlos;
+
+/* ============ arranque ============ */
+makeLandscape();
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{if(modRender[current]) modRender[current]();});
+route(); requestAnimationFrame(loop);
+</script>
+
+</body></html>
