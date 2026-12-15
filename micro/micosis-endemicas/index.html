@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Micosis sistémicas endémicas · Microbiología · Medicina con Feli</title>
+<meta name="description" content="Histoplasma, Coccidioides y Paracoccidioides lado a lado: dónde están, qué forma toman a 37 °C, factores de virulencia y las trampas típicas. Con animaciones y quiz.">
+<meta property="og:title" content="Micosis sistémicas endémicas · los tres, lado a lado">
+<meta property="og:description" content="Histoplasma vs Coccidioides vs Paracoccidioides. Cuadro animado, dimorfismo a 25 y 37 °C y quiz. Gratis, por @medicinaconfeli.">
+<meta name="theme-color" content="#232d49">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --bg:#fff;--ink:#232d49;--mut:#5d6680;--red:#d01c24;--reds:#fdecec;
+ --soft:#eef2f8;--line:#e3e7ef;--ok:#1f7a4d;--oks:#e7f5ee;
+ --h:#232d49;--hs:#eef2f8;   /* Histoplasma */
+ --c:#b2560d;--cs:#fdf0e3;   /* Coccidioides */
+ --p:#1f7a4d;--ps:#e7f5ee;   /* Paracoccidioides */
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{margin:0;line-height:1.1;text-wrap:balance}
+h1,h2{font-family:Fraunces,serif;letter-spacing:-.02em}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}
+.in{max-width:1040px;margin:0 auto;padding:0 18px}
+
+header{background:var(--ink);color:#fff;padding:22px 0 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;opacity:.9}
+.top a{text-decoration:none;font-weight:600}
+.top a.ig{background:var(--red);padding:6px 12px;border-radius:999px}
+header h1{font-size:clamp(30px,6.4vw,50px);margin:18px 0 6px}
+header .sig{font-size:clamp(14px,3.4vw,18px);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9fb0cf;margin:0 0 10px}
+header p{margin:0 0 18px;opacity:.85;max-width:62ch}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{background:none;border:0;color:#fff;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600;min-height:46px;opacity:.82}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:22px 0 44px}
+
+/* ---------- banda de lo común ---------- */
+.shared{background:var(--soft);border-radius:20px;padding:18px 20px;margin-bottom:22px}
+.shared h2{font-size:20px;margin-bottom:10px}
+.shared ul{margin:0;padding-left:20px;font-size:15.5px}
+.shared li{margin:5px 0}
+.shared b{color:var(--red)}
+
+/* ---------- filtros ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.chip[aria-pressed=true] .dot{box-shadow:0 0 0 2px rgba(255,255,255,.92)}
+
+/* ---------- cuadro ---------- */
+.row{border:1.5px solid var(--line);border-radius:20px;margin-bottom:14px;overflow:hidden}
+.row>h3{background:var(--soft);padding:12px 18px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);font-family:Inter,sans-serif}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:780px){.cols{grid-template-columns:1fr}}
+.cell{padding:16px 18px;border-left:1.5px solid var(--line)}
+.cell:first-child{border-left:0}
+@media(max-width:780px){.cell{border-left:0;border-top:1.5px solid var(--line)}.cell:first-child{border-top:0}}
+.cell h4{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:8px}
+.tag{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-family:Fraunces,serif;font-size:15px}
+.cell.H h4{color:var(--h)} .cell.H .tag{background:var(--h)}
+.cell.C h4{color:var(--c)} .cell.C .tag{background:var(--c)}
+.cell.P h4{color:var(--p)} .cell.P .tag{background:var(--p)}
+.cell ul{margin:0;padding-left:18px;font-size:15.5px}
+.cell li{margin:5px 0}
+.trap{padding:14px 18px;border-top:1.5px dashed var(--line);background:var(--reds);font-size:15.5px}
+.trap b{color:var(--red)}
+
+/* ---------- formas animadas ---------- */
+.temp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.temp button{border:2px solid var(--line);background:#fff;border-radius:999px;padding:12px 20px;font-weight:700;min-height:48px}
+.temp button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.tlead{font-size:16px;color:var(--mut);margin:0 0 20px;max-width:70ch}
+.forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:780px){.forms{grid-template-columns:1fr}}
+.form{border:1.5px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.form.H{border-color:var(--h)} .form.C{border-color:var(--c)} .form.P{border-color:var(--p)}
+.form svg{width:100%;height:auto;display:block;border-radius:14px}
+.form.H svg{background:var(--hs)} .form.C svg{background:var(--cs)} .form.P svg{background:var(--ps)}
+.form h3{font-size:19px;font-family:Fraunces,serif}
+.form.H h3{color:var(--h)} .form.C h3{color:var(--c)} .form.P h3{color:var(--p)}
+.form p{margin:0;font-size:15.5px}
+.form .nm{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+
+/* animaciones */
+@keyframes bud{0%,12%{transform:scale(.1);opacity:0}30%,74%{transform:scale(1);opacity:1}92%,100%{transform:scale(.1);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes grow{0%{transform:scale(.22)}42%,66%{transform:scale(1)}82%,100%{transform:scale(.22)}}
+@keyframes endo{0%,36%{opacity:0;transform:scale(.3)}52%,66%{opacity:1;transform:scale(1)}80%{opacity:1;transform:translate(var(--dx),var(--dy)) scale(.8)}81%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.8)}}
+@keyframes burst{0%,66%{opacity:1}78%{opacity:.25}80%,100%{opacity:0}}
+@keyframes hypha{0%{stroke-dashoffset:320}55%,100%{stroke-dashoffset:0}}
+@keyframes septum{0%,30%{opacity:0}48%,100%{opacity:1}}
+.an{transform-box:fill-box;transform-origin:center}
+.y-bud{animation:bud 3.4s ease-in-out infinite}
+.y-body{animation:breathe 3.4s ease-in-out infinite}
+.sph{animation:grow 6s ease-in-out infinite}
+.sph-ring{animation:burst 6s ease-in-out infinite}
+.endo{animation:endo 6s ease-in-out infinite}
+.wheel-bud{animation:bud 4.6s ease-in-out infinite}
+.hy{stroke-dasharray:320;animation:hypha 4s ease-out infinite}
+.sep{animation:septum 4s ease-out infinite}
+@media(prefers-reduced-motion:reduce){
+ .y-bud,.y-body,.sph,.sph-ring,.endo,.wheel-bud,.hy,.sep{animation:none!important}
+ .hy{stroke-dashoffset:0}
+}
+
+/* ---------- quiz ---------- */
+.qbox{max-width:660px;margin:0 auto}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
+.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
+.q{border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.q .lbl{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.q .feat{font-size:clamp(19px,4.2vw,25px);font-weight:700;margin:10px 0 18px;line-height:1.28}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;text-align:left;font-weight:600;min-height:52px;font-size:16.5px}
+.opt:hover{border-color:var(--ink)}
+.opt.good{border-color:var(--ok);background:var(--oks)}
+.opt.bad{border-color:var(--red);background:var(--reds)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15.5px}
+.fb b.g{color:var(--ok)}.fb b.r{color:var(--red)}
+.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font-weight:700;min-height:52px}
+.end{text-align:center}
+.end .big{font-family:Fraunces,serif;font-size:64px;color:var(--red);line-height:1;margin:10px 0}
+.miss{text-align:left;margin:18px 0;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.miss li{margin:6px 0;font-size:15px}
+.cta{display:block;text-decoration:none;background:var(--red);color:#fff;border-radius:14px;padding:14px;font-weight:700;margin-top:10px}
+
+footer{border-top:1.5px solid var(--line);padding:22px 0 30px;font-size:14px;color:var(--mut)}
+footer a{font-weight:600;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="top"><a href="/micro/">← Microbiología</a><a class="ig" href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">@medicinaconfeli</a></div>
+  <p class="sig" style="margin-top:18px">MSE</p>
+  <h1>Micosis sistémicas endémicas</h1>
+  <p>Histoplasma, Coccidioides y Paracoccidioides lado a lado. Lo que comparten se aprende una sola vez; lo que los separa es lo que te van a preguntar.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tCuadro" aria-selected="true">Cuadro</button>
+    <button role="tab" id="tFormas" aria-selected="false">Dimorfismo</button>
+    <button role="tab" id="tQuiz" aria-selected="false">Quiz</button>
+  </div>
+</div></header>
+
+<main><div class="in">
+
+<section id="vCuadro">
+  <div class="shared">
+    <h2>Lo que comparten los tres</h2>
+    <ul>
+      <li>Son <b>dimórficos</b> y <b>geófilos</b>: viven en el suelo y cambian de forma según la temperatura.</li>
+      <li>La <b>fase saprófita es idéntica</b> en los tres: micelio tabicado hialino. Lo que cambia es la fase parasitaria.</li>
+      <li>Transmisión <b>inhalatoria</b>. Ninguno es <b>interhumano</b>.</li>
+      <li>Son <b>reactivables</b> con el inmunocompromiso: la primoinfección puede quedar latente años.</li>
+    </ul>
+  </div>
+
+  <div class="chips" id="chips" aria-label="Filtrar por hongo"></div>
+  <div id="grid"></div>
+</section>
+
+<section id="vFormas" hidden>
+  <div class="temp" role="group" aria-label="Temperatura">
+    <button id="t25" aria-pressed="false">25 °C · suelo</button>
+    <button id="t37" aria-pressed="true">37 °C · tejido</button>
+  </div>
+  <p class="tlead" id="tlead"></p>
+  <div class="forms" id="forms"></div>
+</section>
+
+<section id="vQuiz" hidden></section>
+
+</div></main>
+
+<footer><div class="in">
+  Hecho por <a href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">@medicinaconfeli</a> con lo que estudié para el final de Microbiología (UBA). Sirve para la unificada y para Micro II. Es un resumen para repasar: chequealo siempre con tu bibliografía y tu cátedra. ¿Encontraste un error? Escribime por Instagram.
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const F=[{k:"H",n:"Histoplasma capsulatum",s:"Histoplasma"},{k:"C",n:"Coccidioides posadasii",s:"Coccidioides"},{k:"P",n:"Paracoccidioides brasiliensis",s:"Paracoccidioides"}];
+
+/* ================= CUADRO ================= */
+const ROWS=[
+{t:"Especies y variedades",
+ H:["var. capsulatum: la de Argentina","var. duboisii: africana"],
+ C:["posadasii: la de Argentina","immitis: California"],
+ P:["brasiliensis"]},
+{t:"Dónde vive",
+ H:["Pampa húmeda y cuenca del Río de la Plata","Suelo rico en nitrógeno, con guano de murciélago","pH ácido"],
+ C:["Zona árida y desértica, con vegetación xerófila (cactus)","Suelo arenoso, pH alcalino","Precordillera"],
+ P:["Mesopotamia; también Orán, Salta","Suelo húmedo, pH ácido","Cultivos de café, mate y algodón"],
+ x:"guano de MURCIÉLAGO y pH ácido es Histoplasma. Guano de PALOMA y pH alcalino es Cryptococcus neoformans, que además no es dimórfico ni endémico."},
+{t:"Quién se expone",
+ H:["Espeleólogos, arqueólogos, guías turísticos","Predomina en hombres"],
+ C:["Vialidad, construcción, arqueólogos","Hombres y mujeres por igual","El embarazo favorece el pasaje a la fase parasitaria"],
+ P:["Predomina muy marcadamente en hombres","El 17-β-estradiol bloquea el pasaje a la fase parasitaria, y eso protege a las mujeres"],
+ x:"Coccidioides es el único de los tres que afecta por igual a hombres y mujeres."},
+{t:"Forma parasitaria, a 37 °C",
+ H:["Levadura chica y brotante","Intracelular: vive dentro del macrófago"],
+ C:["Esfera (esférula) con endosporas","No es una levadura"],
+ P:["Levadura multibrotante en rueda de timón","Es gigante"],
+ x:"Coccidioides no forma levaduras. La esférula con endosporas se parece a los cuerpos escleróticos de la cromoblastomicosis, que es otra cosa."},
+{t:"Propágulo infectante",
+ H:["Microconidios y macroconidios"],
+ C:["Artroconidios"],
+ P:["Microconidios y artroconidios"]},
+{t:"En el huésped inmunocompetente",
+ H:["80% asintomático","20% neumonía atípica"],
+ C:["La mayoría asintomático","Sintomáticos: fiebre del valle, lesiones osteolíticas, piel y SNC"],
+ P:["Igual que Histoplasma: la mayoría cursa asintomática"]},
+{t:"En el huésped inmunocomprometido",
+ H:["Disemina","Es marcadora de SIDA","Formas crónicas; compromiso de piel y suprarrenal, que puede dar un síndrome de Addison"],
+ C:["Disemina a hueso, piel y SNC","En clínica e imágenes se parece mucho a la tuberculosis"],
+ P:["Reactiva, pero NO es marcadora de SIDA"],
+ x:"de los tres, el marcador de SIDA es Histoplasma. Paracoccidioides reactiva, pero no entra en esa lista."},
+{t:"Factores de virulencia",
+ H:["Hsp60 se une a CD11b/CD18 (CR3) y así entra al macrófago","α-1,3-glucano, que tapa al β-1,3-glucano","Sube el pH del lisosoma"],
+ C:["Capa de rodlets, igual que Aspergillus: resiste la desecación","SOWgp y MEP1 evaden la fagocitosis","Ureasa, superóxido dismutasa, asparaginasa y arginasa 1 para sobrevivir en el lisosoma"],
+ P:["Gp43 permite la invasión","α-1,3-glucano, que evade la respuesta inmune","La levadura es tan grande que no se puede fagocitar"],
+ x:"el α-1,3-glucano de Histoplasma y de Paracoccidioides tapa al β-1,3-glucano, que es justo el blanco de las equinocandinas. Por eso son intrínsecamente resistentes a esa familia."}
+];
+let on={H:true,C:true,P:true};
+function chips(){
+ const col={H:"var(--h)",C:"var(--c)",P:"var(--p)"};
+ $("#chips").innerHTML=F.map(f=>`<button class="chip" data-k="${f.k}" aria-pressed="${on[f.k]}"><span class="dot" style="background:${col[f.k]}"></span>${esc(f.s)}</button>`).join("");
+ $("#chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  const k=b.dataset.k;
+  if(on[k]&&Object.values(on).filter(Boolean).length===1)return;
+  on[k]=!on[k];chips();grid();
+ });
+}
+function grid(){
+ $("#grid").innerHTML=ROWS.map(r=>{
+  const cells=F.filter(f=>on[f.k]).map(f=>
+   `<div class="cell ${f.k}"><h4><span class="tag" aria-hidden="true">${f.k}</span>${esc(f.s)}</h4><ul>${r[f.k].map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+  const n=Object.values(on).filter(Boolean).length;
+  return `<article class="row"><h3>${esc(r.t)}</h3><div class="cols" style="grid-template-columns:repeat(${n},minmax(0,1fr))">${cells}</div>${r.x?`<div class="trap"><b>Trampa:</b> ${esc(r.x)}</div>`:""}</article>`;
+ }).join("");
+}
+
+/* ================= DIMORFISMO ================= */
+function mycelium(stroke){
+ const hy=[["M10,120 C60,112 96,138 150,126 C196,116 232,132 270,124",0],
+           ["M14,60 C62,52 104,76 158,64 C206,54 240,70 272,62",.5],
+           ["M12,90 C58,96 92,70 146,84 C198,98 236,80 272,92",1]];
+ let s="";
+ hy.forEach(([d,dl])=>{s+=`<path class="hy" d="${d}" fill="none" stroke="${stroke}" stroke-width="7" stroke-linecap="round" style="animation-delay:${dl}s"/>`;});
+ return `<svg viewBox="0 0 284 180" role="img" aria-label="Micelio tabicado hialino: hifas con tabiques"><title>Micelio tabicado hialino</title>${s}</svg>`;
+}
+/* los tabiques se dibujan sobre la hifa, calculando el punto exacto de cada curva */
+function septa(root){
+ const NS="http://www.w3.org/2000/svg";
+ root.querySelectorAll("svg path.hy").forEach(path=>{
+  let L=0; try{L=path.getTotalLength()}catch(e){return}
+  if(!L)return;
+  const svg=path.ownerSVGElement, base=parseFloat(path.style.animationDelay)||0;
+  [.27,.5,.73].forEach((f,i)=>{
+   const p=path.getPointAtLength(L*f), q=path.getPointAtLength(Math.min(L,L*f+1.5));
+   const a=Math.atan2(q.y-p.y,q.x-p.x)+Math.PI/2, h=6;
+   const ln=document.createElementNS(NS,"line");
+   ln.setAttribute("x1",(p.x-Math.cos(a)*h).toFixed(1));
+   ln.setAttribute("y1",(p.y-Math.sin(a)*h).toFixed(1));
+   ln.setAttribute("x2",(p.x+Math.cos(a)*h).toFixed(1));
+   ln.setAttribute("y2",(p.y+Math.sin(a)*h).toFixed(1));
+   ln.setAttribute("stroke","#fff");
+   ln.setAttribute("stroke-width","2.8");
+   ln.setAttribute("stroke-linecap","round");
+   ln.setAttribute("class","sep");
+   ln.style.animationDelay=(base+1+i*.16).toFixed(2)+"s";
+   svg.appendChild(ln);
+  });
+ });
+}
+function histo(){
+ const c="var(--h)";
+ let y="";
+ const pos=[[92,70],[140,96],[104,124],[166,62],[156,136],[128,54]];
+ pos.forEach(([x,yy],i)=>{
+  y+=`<g class="an y-body" style="animation-delay:${i*.28}s">
+   <ellipse cx="${x}" cy="${yy}" rx="11" ry="14" fill="${c}"/>
+   <ellipse class="an y-bud" cx="${x+13}" cy="${yy-11}" rx="6.5" ry="8" fill="${c}" opacity=".75" style="animation-delay:${i*.28}s"/></g>`;
+ });
+ return `<svg viewBox="0 0 284 180" role="img" aria-label="Macrófago con levaduras brotantes en su interior"><title>Levadura brotante dentro del macrófago</title>
+ <path d="M142,16 C196,10 248,40 256,80 C266,128 216,168 150,166 C88,164 26,138 20,90 C14,44 78,22 142,16 Z" fill="#fff" stroke="${c}" stroke-width="4" stroke-dasharray="1 0"/>
+ <path d="M44,56 C34,44 36,32 48,30" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M240,130 C252,134 256,146 248,154" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M60,146 C52,158 56,168 68,170" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>
+ <path d="M58,88 C58,66 76,54 94,60 C84,74 84,94 96,106 C78,114 58,106 58,88 Z" fill="${c}" opacity=".18"/>
+ ${y}</svg>`;
+}
+function cocci(){
+ const c="var(--c)";
+ let e="";
+ for(let i=0;i<14;i++){
+  const a=i/14*Math.PI*2, r=20+(i%3)*8;
+  const x=142+Math.cos(a)*r, yy=90+Math.sin(a)*r;
+  e+=`<circle class="an endo" cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="7" fill="${c}" style="--dx:${(Math.cos(a)*72).toFixed(0)}px;--dy:${(Math.sin(a)*52).toFixed(0)}px;animation-delay:${(i*.035).toFixed(2)}s"/>`;
+ }
+ return `<svg viewBox="0 0 284 180" role="img" aria-label="Esférula que crece, se llena de endosporas y se rompe"><title>Esférula con endosporas</title>
+ <g class="an sph"><circle cx="142" cy="90" r="62" fill="#fff" stroke="${c}" stroke-width="5"/></g>
+ <g class="an sph-ring"><circle cx="142" cy="90" r="62" fill="none" stroke="${c}" stroke-width="5" stroke-dasharray="14 10" opacity=".55"/></g>
+ ${e}</svg>`;
+}
+function para(){
+ const c="var(--p)";
+ let b="";
+ for(let i=0;i<9;i++){
+  const a=i/9*Math.PI*2;
+  const x=142+Math.cos(a)*62, yy=90+Math.sin(a)*62;
+  const nx=142+Math.cos(a)*42, ny=90+Math.sin(a)*42;
+  b+=`<g class="an wheel-bud" style="animation-delay:${(i*.14).toFixed(2)}s">
+   <line x1="${nx.toFixed(1)}" y1="${ny.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yy.toFixed(1)}" stroke="${c}" stroke-width="5"/>
+   <circle cx="${x.toFixed(1)}" cy="${yy.toFixed(1)}" r="15" fill="#fff" stroke="${c}" stroke-width="5"/></g>`;
+ }
+ return `<svg viewBox="0 0 284 180" role="img" aria-label="Levadura grande con múltiples brotes alrededor, en rueda de timón"><title>Levadura multibrotante en rueda de timón</title>
+ ${b}<circle class="an y-body" cx="142" cy="90" r="42" fill="#fff" stroke="${c}" stroke-width="6"/></svg>`;
+}
+const SHAPES={
+ "25":{lead:"A 25 °C, en el suelo, los tres son exactamente lo mismo: micelio tabicado hialino. Por eso la fase saprófita no sirve para diferenciarlos, y la pregunta siempre va por la fase parasitaria.",
+  H:{nm:"Fase saprófita",t:"Micelio tabicado hialino",d:"Hifas con tabiques, sin pigmento. Acá se forman los micro y macroconidios.",svg:()=>mycelium("var(--h)")},
+  C:{nm:"Fase saprófita",t:"Micelio tabicado hialino",d:"Las hifas se fragmentan en artroconidios, que es lo que se inhala.",svg:()=>mycelium("var(--c)")},
+  P:{nm:"Fase saprófita",t:"Micelio tabicado hialino",d:"Produce microconidios y artroconidios.",svg:()=>mycelium("var(--p)")}},
+ "37":{lead:"A 37 °C, en el tejido, cada uno toma su forma propia. Estas tres imágenes son las que hay que poder reconocer y nombrar.",
+  H:{nm:"Fase parasitaria",t:"Levadura brotante intracelular",d:"Levadura chica, con un brote, dentro del macrófago. Sobrevive adentro subiendo el pH del lisosoma.",svg:histo},
+  C:{nm:"Fase parasitaria",t:"Esférula con endosporas",d:"Crece, se llena de endosporas y se rompe. No es una levadura: es el único de los tres que no hace levaduras.",svg:cocci},
+  P:{nm:"Fase parasitaria",t:"Levadura multibrotante en rueda de timón",d:"Una levadura gigante rodeada de brotes. Es tan grande que el macrófago no la puede fagocitar.",svg:para}}
+};
+let temp="37";
+function formas(){
+ const S=SHAPES[temp];
+ $("#tlead").textContent=S.lead;
+ $("#t25").setAttribute("aria-pressed",temp==="25");
+ $("#t37").setAttribute("aria-pressed",temp==="37");
+ $("#forms").innerHTML=F.map(f=>{
+  const s=S[f.k];
+  return `<article class="form ${f.k}">${s.svg()}<p class="nm">${esc(s.nm)}</p><h3>${esc(f.s)}</h3><p><b>${esc(s.t)}.</b> ${esc(s.d)}</p></article>`;
+ }).join("");
+ if(temp==="25")septa($("#forms"));
+}
+$("#t25").onclick=()=>{temp="25";formas()};
+$("#t37").onclick=()=>{temp="37";formas()};
+
+/* ================= QUIZ ================= */
+const H="Histoplasma capsulatum",CO="Coccidioides posadasii",PA="Paracoccidioides brasiliensis",TRES="Los tres por igual",CN="Cryptococcus neoformans";
+const QS=[
+{q:"Suelo con guano de murciélago, pH ácido, cuenca del Río de la Plata",o:[H,CO,PA],a:0,e:"Histoplasma. Ojo con el par: guano de PALOMA y pH alcalino es Cryptococcus neoformans."},
+{q:"Guano de paloma y pH alcalino",o:[H,PA,CN],a:2,e:"Cryptococcus neoformans, que no es una micosis endémica ni es dimórfico. Es el distractor clásico de Histoplasma."},
+{q:"Esférula con endosporas",o:[H,CO,PA],a:1,e:"Coccidioides. Es el único de los tres que no forma levaduras en el tejido."},
+{q:"Levadura multibrotante en rueda de timón",o:[H,CO,PA],a:2,e:"Paracoccidioides. La levadura es gigante y por eso no se puede fagocitar."},
+{q:"Levadura chica y brotante dentro del macrófago",o:[H,CO,PA],a:0,e:"Histoplasma. Es intracelular: sobrevive adentro del macrófago subiendo el pH del lisosoma."},
+{q:"Artroconidios como propágulo infectante",o:[H,CO,PA],a:1,e:"Coccidioides. Paracoccidioides también tiene artroconidios, pero además microconidios; Histoplasma tiene micro y macroconidios."},
+{q:"Es marcadora de SIDA",o:[H,CO,PA],a:0,e:"Histoplasma. Paracoccidioides reactiva con el inmunocompromiso, pero no es marcadora."},
+{q:"Reactiva con el inmunocompromiso, pero NO es marcadora de SIDA",o:[H,CO,PA],a:2,e:"Paracoccidioides. Es el par que más se confunde con Histoplasma: los dos reactivan, pero solo Histoplasma es marcador."},
+{q:"El 17-β-estradiol bloquea el pasaje a la fase parasitaria y protege a las mujeres",o:[H,CO,PA],a:2,e:"Paracoccidioides. Por eso predomina muy marcadamente en hombres."},
+{q:"Afecta por igual a hombres y mujeres, y el embarazo favorece la fase parasitaria",o:[H,CO,PA],a:1,e:"Coccidioides. Es el único de los tres sin predominio por sexo: Histoplasma y Paracoccidioides predominan en hombres."},
+{q:"Capa de rodlets que le permite resistir la desecación, igual que Aspergillus",o:[H,CO,PA],a:1,e:"Coccidioides. Tiene todo el sentido: vive en suelo árido y desértico, así que resistir la desecación es lo que le permite sobrevivir ahí."},
+{q:"Hsp60 se une a CD11b/CD18 (CR3) para entrar al macrófago",o:[H,CO,PA],a:0,e:"Histoplasma. Es el que necesita entrar: es el único intracelular de los tres."},
+{q:"Gp43, que permite la invasión",o:[H,CO,PA],a:2,e:"Paracoccidioides. Además es el antígeno que se usa para el diagnóstico serológico."},
+{q:"SOWgp y MEP1, que evaden la fagocitosis",o:[H,CO,PA],a:1,e:"Coccidioides. Suma ureasa, superóxido dismutasa, asparaginasa y arginasa 1 para sobrevivir en el lisosoma."},
+{q:"Zona árida, vegetación xerófila con cactus, suelo arenoso y pH alcalino",o:[H,CO,PA],a:1,e:"Coccidioides, en la precordillera."},
+{q:"Mesopotamia, suelo húmedo y cultivos de café, mate y algodón",o:[H,CO,PA],a:2,e:"Paracoccidioides. También se lo ve en Orán, Salta."},
+{q:"Fiebre del valle y lesiones osteolíticas",o:[H,CO,PA],a:1,e:"Coccidioides. En clínica e imágenes se parece mucho a la tuberculosis."},
+{q:"Compromiso suprarrenal que puede dar un síndrome de Addison",o:[H,CO,PA],a:0,e:"Histoplasma, en la forma diseminada crónica."},
+{q:"80% asintomático y 20% neumonía atípica en el inmunocompetente",o:[H,CO,PA],a:0,e:"Histoplasma. Paracoccidioides se comporta parecido: la mayoría cursa asintomática."},
+{q:"En la fase saprófita es micelio tabicado hialino",o:[H,CO,TRES],a:2,e:"Los tres. La fase saprófita es idéntica: lo que los diferencia es la fase parasitaria."},
+{q:"Se transmite por vía inhalatoria y no es interhumano",o:[H,CO,TRES],a:2,e:"Los tres. Ninguna micosis endémica se contagia de persona a persona."},
+{q:"Tienen α-1,3-glucano, que al tapar al β-1,3-glucano les da resistencia intrínseca a las equinocandinas",o:["Histoplasma y Paracoccidioides","Coccidioides y Paracoccidioides","Histoplasma y Coccidioides"],a:0,e:"Histoplasma y Paracoccidioides. El β-1,3-glucano es el blanco de las equinocandinas: si está tapado, el antifúngico no llega."}
+];
+let Q=[],i=0,score=0,miss=[];
+function shuffle(a){for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a}
+function startQuiz(){Q=shuffle(QS.slice()).slice(0,14);i=0;score=0;miss=[];ask()}
+function ask(){
+ if(i>=Q.length)return end();
+ const it=Q[i];
+ const right=it.o[it.a];
+ const opts=shuffle(it.o.slice());
+ $("#vQuiz").innerHTML=`<div class="qbox"><div class="meta"><span>Pregunta ${i+1} de ${Q.length}</span><span>${score} bien</span></div>
+ <div class="bar"><i style="width:${i/Q.length*100}%"></i></div>
+ <div class="q"><div class="lbl">¿De cuál es este dato?</div><div class="feat">${esc(it.q)}</div>
+ <div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div><div id="fb"></div></div></div>`;
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=b.textContent===right;
+  document.querySelectorAll(".opt").forEach(z=>{z.disabled=true;if(z.textContent===right)z.classList.add("good")});
+  if(ok)score++;else{b.classList.add("bad");miss.push(it)}
+  $("#fb").innerHTML=`<div class="fb">${ok?'<b class="g">¡Bien!</b>':'<b class="r">No:</b> es <b>'+esc(right)+'</b>.'} ${esc(it.e)}</div><button class="next" id="nx">${i+1<Q.length?"Siguiente":"Ver resultado"}</button>`;
+  $("#nx").focus();$("#nx").onclick=()=>{i++;ask()};
+ });
+}
+function end(){
+ const pct=Math.round(score/Q.length*100);
+ const msg=pct>=90?"Las tres ya las separás.":pct>=60?"Bien. Repasá las que se te cayeron.":"Volvé al cuadro y probá otra vez.";
+ $("#vQuiz").innerHTML=`<div class="qbox end"><div class="q"><div class="lbl">Resultado</div><div class="big">${score}/${Q.length}</div><p>${esc(msg)}</p>
+ ${miss.length?`<div class="miss"><b>Para repasar</b><ul>${miss.map(m=>`<li>${esc(m.q)} → <b>${esc(m.o[m.a])}</b></li>`).join("")}</ul></div>`:""}
+ <button class="next" id="again">Otra ronda</button>
+ <a class="cta" href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">Seguime en Instagram para más material gratis</a></div></div>`;
+ $("#again").onclick=startQuiz;
+}
+
+/* ================= TABS ================= */
+const TAB={cuadro:["#tCuadro","#vCuadro"],formas:["#tFormas","#vFormas"],quiz:["#tQuiz","#vQuiz"]};
+function tab(w){
+ Object.entries(TAB).forEach(([k,[b,v]])=>{
+  $(b).setAttribute("aria-selected",k===w);
+  $(v).hidden=k!==w;
+ });
+ history.replaceState(null,"","#"+w);
+ if(w==="formas")formas();
+}
+$("#tCuadro").onclick=()=>tab("cuadro");
+$("#tFormas").onclick=()=>tab("formas");
+$("#tQuiz").onclick=()=>tab("quiz");
+
+chips();grid();formas();startQuiz();
+tab(["formas","quiz"].includes(location.hash.slice(1))?location.hash.slice(1):"cuadro");
+</script>
+</body>
+</html>
