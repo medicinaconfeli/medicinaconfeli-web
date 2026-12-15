@@ -101,6 +101,10 @@ CONTENT["piramidal"]=()=>`
 <div class="bx key" style="margin-top:12px"><p><b>Causa número uno:</b> la enfermedad cerebrovascular. El 80% de los ACV son isquémicos, por trombosis o cardioembolia.</p></div>
 </section>
 
+<section class="sec"><h3><span class="num">7</span>Integración clínica</h3>
+<div class="bx der"><ol style="margin:0;padding-left:20px;font-size:15px"><li><b>Cardiología y vascular:</b> la FA embolígena a la cerebral media da <b>hemiplejía faciobraquiocrural contralateral</b>. El <b>síndrome de Leriche</b> (oclusión aórtica distal) da claudicación de nalgas y muslos, impotencia y pulsos femorales ausentes: diferenciar de una paraparesia espástica.</li><li><b>Encefalopatía hepática grado 3:</b> confusión y estupor con <b>signos piramidales bilaterales</b> (hiperreflexia, clonus, Babinski).</li><li><b>Meningitis y abscesos:</b> pueden lesionar el parénquima y dar <b>paresia focal con signos piramidales</b> e HTE.</li><li><b>Brown-Séquard:</b> homolateral, <b>síndrome piramidal</b> y <b>anestesia profunda</b>; contralateral, <b>termoanalgesia</b>.</li></ol></div>
+</section>
+
 <section class="sec"><h3><span class="num">!</span>Trampas que confunden</h3>
 <div class="traps">
 <div class="t"><span class="w">⚠</span><span>Las <b>fases van invertidas</b>: primero hipotonía e hiporreflexia, después espasticidad.</span></div>
