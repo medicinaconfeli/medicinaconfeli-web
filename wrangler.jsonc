@@ -1,0 +1,11 @@
+{
+  // Configuración del Worker que publica la web (Cloudflare Workers Builds).
+  "name": "medicinaconfeli-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    // Si la página no existe, mostrar 404.html (antes salía una pantalla en blanco).
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
