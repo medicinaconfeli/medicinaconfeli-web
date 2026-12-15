@@ -13,6 +13,16 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/mcf.css">
+<style>
+.nbt .sec>p,.nbt .sec>ul,.nbt .sec>ol{font-size:16px}
+.nbt .sec>ul,.nbt .sec>ol,.nbt .bx ol,.nbt .bx ul{padding-left:20px}
+.nbt li{margin:4px 0}
+.nbt .tblwrap{margin:10px 0 14px}
+.nbt .tbl tr td:first-child{white-space:normal;min-width:110px}
+.nbt .bx{margin:12px 0}
+.nbt .bx ol{margin:0;font-size:15px}
+.nbt .bx h5{text-transform:uppercase;letter-spacing:.08em;font-size:12.5px}
+</style>
 </head>
 <body>
 <header><div class="in">
@@ -45,11 +55,16 @@
 
 <script src="/assets/mcf.js"></script>
 <script>var CONTENT={};</script>
+<script src="temas/anato-fisio.js"></script>
+<script src="temas/examen-fisico.js"></script>
+<script src="temas/reflejos.js"></script>
 <script src="temas/piramidal.js"></script>
+<script src="temas/extrapiramidales.js"></script>
+<script src="temas/animaciones.js"></script>
 <script src="temas/meningeo.js"></script>
 <script>
-const UNITS=[{"id": "highlights", "n": "1", "t": "Highlights", "soon": true}, {"id": "anato-fisio", "n": "2", "t": "Repaso anato-fisio", "soon": true}, {"id": "examen-fisico", "n": "3", "t": "Examen físico neurológico", "soon": true}, {"id": "reflejos", "n": "4", "t": "Reflejos", "soon": true}, {"id": "tono", "n": "5", "t": "Tono muscular", "soon": true}, {"id": "piramidal", "n": "6", "t": "Síndrome piramidal"}, {"id": "hemiplejias", "n": "7", "t": "Hemiplejías alternas", "soon": true}, {"id": "sensibilidad", "n": "8", "t": "Sensibilidad", "soon": true}, {"id": "sensitivo", "n": "9", "t": "Síndrome sensitivo", "soon": true}, {"id": "pares", "n": "10", "t": "Pares craneales", "soon": true}, {"id": "cerebeloso", "n": "11", "t": "Síndrome cerebeloso", "soon": true}, {"id": "extrapiramidales", "n": "12", "t": "Síndromes extrapiramidales", "soon": true}, {"id": "afasias", "n": "13", "t": "Afasias · Consultorio", "href": "/semio/neuro/afasias/"}, {"id": "meningeo", "n": "14", "t": "Síndrome meníngeo"}, {"id": "hte", "n": "15", "t": "Hipertensión endocraneana", "soon": true}, {"id": "focales", "n": "16", "t": "Síndromes focales", "soon": true}, {"id": "demenciales", "n": "17", "t": "Síndromes demenciales", "soon": true}];
-MCF.start({units:UNITS,content:CONTENT});
+const UNITS=[{"id": "highlights", "n": "1", "t": "Highlights", "soon": true}, {"id": "anato-fisio", "n": "2", "t": "Repaso anato-fisio"}, {"id": "examen-fisico", "n": "3", "t": "Examen físico neurológico"}, {"id": "reflejos", "n": "4", "t": "Reflejos"}, {"id": "tono", "n": "5", "t": "Tono muscular", "soon": true}, {"id": "piramidal", "n": "6", "t": "Síndrome piramidal"}, {"id": "hemiplejias", "n": "7", "t": "Hemiplejías alternas", "soon": true}, {"id": "sensibilidad", "n": "8", "t": "Sensibilidad", "soon": true}, {"id": "sensitivo", "n": "9", "t": "Síndrome sensitivo", "soon": true}, {"id": "pares", "n": "10", "t": "Pares craneales", "soon": true}, {"id": "cerebeloso", "n": "11", "t": "Síndrome cerebeloso", "soon": true}, {"id": "extrapiramidales", "n": "12", "t": "Síndromes extrapiramidales"}, {"id": "afasias", "n": "13", "t": "Afasias · Consultorio", "href": "/semio/neuro/afasias/"}, {"id": "meningeo", "n": "14", "t": "Síndrome meníngeo"}, {"id": "hte", "n": "15", "t": "Hipertensión endocraneana", "soon": true}, {"id": "focales", "n": "16", "t": "Síndromes focales", "soon": true}, {"id": "demenciales", "n": "17", "t": "Síndromes demenciales", "soon": true}];
+MCF.start({units:UNITS,content:CONTENT,after:(id,pane)=>NEUROANIM.mount(pane)});
 </script>
 </body>
 </html>
