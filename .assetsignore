@@ -3,3 +3,16 @@
 .assetsignore
 wrangler.jsonc
 README.md
+
+# Material de estudio oculto (pendiente de decidir cómo monetizarlo).
+# Solo queda público /micro/diagnostico/. Para volver a publicar algo, borrar su línea.
+/semio/
+/pato/
+/pato2/
+/micro/index.html
+/micro/introduccion/
+/micro/bacteriologia/
+/micro/micologia/
+/micro/micosis-endemicas/
+/micro/parasitologia/
+/micro/virologia/
