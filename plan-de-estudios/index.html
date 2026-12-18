@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan de estudios de Medicina (UBA) · Medicina con Feli</title>
+  <meta name="description" content="Mapa interactivo del plan de estudios de Medicina en la UBA: CBC, Ciclo Biomédico, Ciclo Clínico y PFO, con las correlatividades entre materias y experiencias de cursada." />
+  <meta property="og:title" content="Plan de estudios de Medicina (UBA) · Medicina con Feli" />
+  <meta property="og:description" content="Mapa de la carrera con correlatividades y experiencias de cursada, materia por materia." />
+  <meta property="og:image" content="https://medicinaconfeli.com.ar/img/feli.jpg" />
+  <meta name="theme-color" content="#232d49" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#fff; --ink:#232d49; --muted:#5d6680; --red:#d01c24; --soft:#eef2f8; --line:#e3e7ef;
+      --paper:#fbf8ef; --rule:#ece6d6; --hi:#ffe95c;
+      --bgreen:#b9e271; --borange:#f8b188; --bblue:#9bd6ea; --bpurple:#cdb2ea;
+      --tgreen:#f3f9e6; --torange:#fef1e8; --tblue:#e9f6fb; --tpurple:#f3edfa; --tgray:#f3f4f7; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Inter",system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; padding:28px 20px 44px; }
+    .wrap { max-width:1400px; margin:0 auto; }
+    .back { display:inline-block; font-size:14px; font-weight:600; color:var(--muted); text-decoration:none; margin-bottom:20px; }
+    .back:hover, .back:focus-visible { color:var(--red); outline:none; }
+    .eyebrow { font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.12em; color:var(--red); }
+    h1 { font-family:"Fraunces",serif; font-weight:700; font-size:clamp(34px,6vw,52px); letter-spacing:-.03em; line-height:1.05; margin-top:4px; }
+    .lead { font-size:18px; color:var(--muted); margin-top:10px; max-width:70ch; }
+    .tip { margin-top:16px; background:var(--soft); border-left:4px solid var(--red); border-radius:12px; padding:12px 16px; font-size:15px; max-width:70ch; }
+
+    .legend { display:flex; flex-wrap:wrap; gap:8px 22px; margin:24px 0 10px; font-size:13.5px; color:var(--muted); align-items:center; }
+    .legend span { display:inline-flex; align-items:center; gap:8px; }
+    .legend svg { width:38px; height:10px; }
+    .hint { display:none; font-size:13px; color:var(--muted); margin-bottom:6px; }
+
+    .scroller { overflow-x:auto; border:1.5px solid var(--rule); border-radius:18px; background:var(--paper);
+      background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px); -webkit-overflow-scrolling:touch; }
+    .diagram { position:relative; padding:22px; width:max-content; min-width:100%; display:grid; grid-template-columns:auto auto auto; column-gap:34px; row-gap:60px; align-items:start; }
+    #p_tr { grid-column:1 / span 2; grid-row:2; align-self:start; }
+    #p_pfo { grid-column:3; grid-row:2; }
+    svg.edges { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; overflow:visible; }
+    .edge { fill:none; stroke-width:1.8; transition:opacity .15s, stroke-width .15s; }
+    .edge.a { stroke:#232d49; } .edge.r { stroke:#d01c24; stroke-dasharray:6 4; } .edge.t { stroke:#8a93a8; stroke-dasharray:2 5; stroke-linecap:round; }
+    .diagram.focus .edge { opacity:.1; }
+    .diagram.focus .edge.on { opacity:1; stroke-width:2.8; }
+
+    .phase { border-radius:16px; padding:0 12px 14px; border:2px solid rgba(35,45,73,.12); }
+    .phase > h2 { margin:0 -12px 12px; padding:8px 12px; border-radius:14px 14px 0 0; font-family:"Inter",sans-serif; font-weight:700; font-size:13.5px; letter-spacing:.08em; text-transform:uppercase; }
+    .phase > h2 small { font-weight:500; letter-spacing:.02em; text-transform:none; opacity:.75; margin-left:6px; }
+    .phase.g { background:var(--tgreen); } .phase.g > h2 { background:var(--bgreen); }
+    .phase.o { background:var(--torange); } .phase.o > h2 { background:var(--borange); }
+    .phase.b { background:var(--tblue); } .phase.b > h2 { background:var(--bblue); }
+    .phase.p { background:var(--tpurple); } .phase.p > h2 { background:var(--bpurple); }
+    .phase.x { background:var(--tgray); } .phase.x > h2 { background:#d9dde6; }
+    .cols { display:flex; gap:34px; align-items:flex-start; }
+    .col { width:156px; display:flex; flex-direction:column; gap:8px; }
+    .col.wide { width:190px; }
+    .colhead { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#59606f; margin-bottom:2px; }
+
+    .gate { background:#fff; border:1.5px dashed #8a93a8; border-radius:10px; padding:7px 9px; font-size:12px; line-height:1.35; color:var(--muted); }
+    .gate b { color:var(--ink); }
+    .box { position:relative; z-index:2; display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:42px; width:100%; text-align:left;
+      background:#fff; border:1.5px solid var(--ink); border-radius:10px; padding:7px 10px; font:600 13.5px/1.25 "Inter",sans-serif; color:var(--ink);
+      box-shadow:2px 2px 0 rgba(35,45,73,.14); cursor:pointer; transition:transform .12s, box-shadow .12s, background .12s; }
+    .box:hover, .box:focus-visible { background:var(--hi); transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--red); outline:none; }
+    .box .t { flex:none; font-size:10.5px; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:6px; padding:0 5px; background:var(--soft); }
+    .box.has { border-color:var(--red); }
+    .box.has::after { content:""; position:absolute; top:-4px; right:-4px; width:10px; height:10px; border-radius:50%; background:var(--red); border:2px solid #fff; }
+    .box.dim { opacity:.35; }
+    .group { position:relative; z-index:2; background:#fff; border:1.5px solid var(--ink); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:8px; }
+    .group .box { box-shadow:none; }
+    .strip { display:flex; gap:8px; flex-wrap:wrap; }
+    .strip .box { width:128px; }
+    .note { font-size:12px; color:var(--muted); margin-top:8px; max-width:60ch; }
+    .sub { font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#59606f; margin:12px 0 8px; }
+    .chips { width:0; min-width:100%; display:flex; flex-wrap:wrap; gap:6px; position:relative; z-index:2; }
+    .chips span { background:#fff; border:1.5px solid var(--ink); border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:600; }
+
+    .cta-box { margin-top:30px; background:var(--soft); border-radius:16px; padding:20px; max-width:70ch; }
+    .cta-box h2 { font-family:"Fraunces",serif; font-size:24px; letter-spacing:-.02em; }
+    .cta-box p { margin-top:8px; }
+    .cta { display:inline-block; margin-top:14px; background:var(--ink); color:#fff; text-decoration:none; font-weight:600; border-radius:999px; padding:12px 22px; transition:background .15s; }
+    .cta:hover, .cta:focus-visible { background:var(--red); outline:none; }
+    footer { margin-top:34px; font-size:13px; color:var(--muted); text-align:center; }
+
+    dialog { margin:auto; border:2px solid var(--ink); border-radius:18px; padding:0; width:min(480px,92vw); box-shadow:6px 6px 0 rgba(35,45,73,.2); color:var(--ink); }
+    dialog::backdrop { background:rgba(35,45,73,.45); }
+    .dlg { padding:22px; }
+    .dlg .k { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--red); }
+    .dlg h3 { font-family:"Fraunces",serif; font-size:28px; letter-spacing:-.02em; line-height:1.1; margin-top:4px; }
+    .dlg h4 { font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:16px 0 4px; }
+    .dlg p { margin-top:4px; }
+    .dlg .soon { background:var(--soft); border-radius:12px; padding:12px 14px; font-size:15px; }
+    .dlg .actions { display:flex; gap:10px; margin-top:18px; flex-wrap:wrap; }
+    .dlg .btn { border:0; border-radius:999px; padding:11px 20px; font-weight:600; background:var(--ink); color:#fff; text-decoration:none; font-size:15px; }
+    .dlg .btn.ghost { background:#fff; color:var(--ink); border:1.5px solid var(--line); }
+    .dlg .btn:hover, .dlg .btn:focus-visible { background:var(--red); color:#fff; outline:none; border-color:var(--red); }
+
+    @media (max-width:1300px) { .hint { display:block; } }
+    @media (prefers-reduced-motion:reduce) { .box, .edge, .cta { transition:none; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/quien-soy/">← Quién soy</a>
+
+    <p class="eyebrow">Plan de estudios</p>
+    <h1>Medicina en la UBA, materia por materia</h1>
+    <p class="lead">El mapa de la carrera con sus correlatividades, y para cada materia mi experiencia de cursada y los recursos que me sirvieron.</p>
+    <p class="tip"><strong>Cómo usarlo:</strong> tocá una materia para ver sus requisitos y mi experiencia. Si pasás el mouse (o la enfocás con el teclado), se iluminan las líneas de sus correlatividades.</p>
+
+    <div class="legend" aria-label="Referencias">
+      <span><svg viewBox="0 0 38 10"><line x1="1" y1="5" x2="37" y2="5" stroke="#232d49" stroke-width="2"/></svg> Aprobada</span>
+      <span><svg viewBox="0 0 38 10"><line x1="1" y1="5" x2="37" y2="5" stroke="#d01c24" stroke-width="2" stroke-dasharray="6 4"/></svg> Regular (cursada aprobada)</span>
+      <span><svg viewBox="0 0 38 10"><line x1="2" y1="5" x2="36" y2="5" stroke="#8a93a8" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/></svg> Se puede cursar en paralelo</span>
+      <span><b>C</b> cuatrimestral · <b>A</b> anual</span>
+      <span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d01c24"></i> Ya tiene experiencia cargada</span>
+    </div>
+    <p class="hint">Deslizá el mapa hacia los costados →</p>
+
+    <div class="scroller" tabindex="0" aria-label="Mapa del plan de estudios">
+      <div class="diagram" id="dg">
+        <svg class="edges" id="edges" aria-hidden="true">
+          <defs>
+            <marker id="ar-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#232d49"/></marker>
+            <marker id="ar-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#d01c24"/></marker>
+            <marker id="ar-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#8a93a8"/></marker>
+          </defs>
+          <g id="edgeg"></g>
+        </svg>
+
+        
+          <section class="phase g" aria-labelledby="h-cbc">
+            <h2 id="h-cbc">CBC</h2>
+            <div class="col" id="col-cbc"></div>
+          </section>
+
+          <section class="phase o" id="p_bio" aria-labelledby="h-bio">
+            <h2 id="h-bio">Ciclo Biomédico <small>1.º y 2.º año</small></h2>
+            <div class="cols">
+              <div class="col" id="col-b1"></div>
+              <div class="col" id="col-b2"></div>
+            </div>
+          </section>
+
+          <section class="phase b" id="p_cli" aria-labelledby="h-cli">
+            <h2 id="h-cli">Ciclo Clínico</h2>
+            <div class="cols">
+              <div class="col" id="col-c0"></div>
+              <div class="col" id="col-cl"></div>
+              <div class="col" id="col-q"></div>
+            </div>
+          </section>
+
+        
+          <section class="phase x" id="p_tr" aria-labelledby="h-tr">
+            <h2 id="h-tr">Para cursar en Biomédico o Clínico</h2>
+            <div class="strip" id="strip-tr"></div>
+            <p class="note">Requieren el Ciclo Biomédico aprobado, pero se pueden cursar durante el Ciclo Biomédico o el Clínico.</p>
+          </section>
+
+          <section class="phase p" id="p_pfo" aria-labelledby="h-pfo" >
+            <h2 id="h-pfo">PFO · Práctica Final Obligatoria</h2>
+            <div class="gate" id="g_pfo" style="display:inline-block;margin-bottom:10px"><b>Requiere:</b> todo aprobado</div>
+            <div class="strip" id="strip-pfo"></div>
+            <p class="sub">4 rotaciones en especialidades clínicas o quirúrgicas</p>
+            <div class="chips" id="rots"></div>
+          </section>
+      </div>
+    </div>
+
+    <div class="cta-box">
+      <h2>¿Cursaste alguna de estas materias?</h2>
+      <p>Estoy juntando experiencias de otras personas para cubrir distintas cátedras y sedes. Si querés sumar la tuya, escribime.</p>
+      <a class="cta" href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">Escribime por Instagram →</a>
+    </div>
+
+    <footer>Guía personal, no oficial: verificá siempre las correlatividades vigentes con la facultad. Contenido educativo.</footer>
+  </div>
+
+  <dialog id="dlg" aria-labelledby="dlg-t">
+    <div class="dlg">
+      <p class="k" id="dlg-k"></p>
+      <h3 id="dlg-t"></h3>
+      <h4>Requisitos</h4>
+      <p id="dlg-req"></p>
+      <h4>Mi experiencia y recursos</h4>
+      <div id="dlg-exp"></div>
+      <div class="actions"><button class="btn ghost" id="dlg-close" type="button">Cerrar</button></div>
+    </div>
+  </dialog>
+
+  <script>
+  (function () {
+    // ---- Datos ----------------------------------------------------------
+    // url: cuando exista la página con la experiencia y recursos de la materia, completarla acá.
+    var M = {
+      // CBC
+      cbc1:{n:"Int. al Pensamiento Científico",t:"C",ph:"CBC"}, cbc2:{n:"Int. al Conocimiento de la Sociedad y el Estado",t:"C",ph:"CBC"},
+      cbc3:{n:"Química",t:"C",ph:"CBC"}, cbc4:{n:"Biofísica",t:"C",ph:"CBC"}, cbc5:{n:"Biología Celular",t:"C",ph:"CBC"}, cbc6:{n:"Matemática",t:"C",ph:"CBC"},
+      // Biomédico 1.º
+      anat:{n:"Anatomía",t:"A",ph:"Ciclo Biomédico · 1.º año",req:"CBC aprobado."},
+      hist:{n:"Histología",t:"C",ph:"Ciclo Biomédico · 1.º año",req:"CBC aprobado."},
+      embr:{n:"Embriología",t:"C",ph:"Ciclo Biomédico · 1.º año",req:"CBC aprobado."},
+      gen:{n:"Genética",t:"C",ph:"Ciclo Biomédico · 1.º año",req:"CBC aprobado."},
+      // Biomédico 2.º
+      fisio:{n:"Fisiología y Biofísica",t:"A",ph:"Ciclo Biomédico · 2.º año",req:"Para cursar: Genética y Embriología regulares; Histología y Anatomía aprobadas. Para rendir: Anatomía, Histología, Embriología y Genética aprobadas."},
+      bioq:{n:"Bioquímica",t:"C",ph:"Ciclo Biomédico · 2.º año",req:"Para cursar: Genética y Embriología regulares; Histología y Anatomía aprobadas. Para rendir: Anatomía, Histología, Embriología y Genética aprobadas."},
+      inmu:{n:"Inmunología",t:"C",ph:"Ciclo Biomédico · 2.º año",req:"Para cursar: Genética y Embriología regulares; Histología y Anatomía aprobadas. Para rendir: Anatomía, Histología, Embriología y Genética aprobadas."},
+      micro:{n:"Microbiología",t:"C",ph:"Ciclo Biomédico · 2.º año",req:"Para cursar: Inmunología y Bioquímica regulares. Para rendir: Inmunología y Bioquímica aprobadas."},
+      // Clínico base
+      meda:{n:"Medicina A",t:"C",ph:"Ciclo Clínico",req:"Ciclo Biomédico aprobado."},
+      pato:{n:"Patología",t:"C",ph:"Ciclo Clínico",req:"Ciclo Biomédico aprobado."},
+      farm1:{n:"Farmacología I",t:"C",ph:"Ciclo Clínico",req:"Ciclo Biomédico aprobado."},
+      legal:{n:"Medicina Legal y Deontología Médica",t:"C",ph:"Ciclo Clínico",req:"Ciclo Biomédico aprobado."},
+      toxi:{n:"Toxicología",t:"C",ph:"Ciclo Clínico",req:"Farmacología I aprobada."},
+      farm2:{n:"Farmacología II",t:"C",ph:"Ciclo Clínico",req:"Para cursar: Medicina A regular y Farmacología I aprobada. Para rendir: Medicina A aprobada."},
+      // Clínicas
+      medb:{n:"Medicina B",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas."},
+      nutri:{n:"Nutrición",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas."},
+      derma:{n:"Dermatología",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas."},
+      infec:{n:"Infectología",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas."},
+      neumo:{n:"Neumonología",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas."},
+      neuro:{n:"Neurología",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas."},
+      imag:{n:"Diagnóstico por Imágenes",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas."},
+      psiq:{n:"Psiquiatría",ph:"Ciclo Clínico · Clínicas",req:"Medicina A y Patología aprobadas, y Salud Mental aprobada."},
+      // Quirúrgicas
+      pedi:{n:"Pediatría",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      obst:{n:"Obstetricia",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      gine:{n:"Ginecología",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      cirg:{n:"Cirugía general",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      uro:{n:"Urología",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      orto:{n:"Ortopedia - Traumatología",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      oftal:{n:"Oftalmología",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      orl:{n:"Otorrinolaringología",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      ncx:{n:"Neurocirugía",ph:"Ciclo Clínico · Quirúrgicas",req:"Medicina A y Patología aprobadas."},
+      // Transversales
+      smental:{n:"Salud Mental",t:"C",ph:"Para cursar en Biomédico o Clínico",req:"Ciclo Biomédico aprobado. Se puede cursar durante el Ciclo Biomédico o el Clínico."},
+      spub:{n:"Salud Pública",t:"C",ph:"Para cursar en Biomédico o Clínico",req:"Ciclo Biomédico aprobado. Se puede cursar durante el Ciclo Biomédico o el Clínico."},
+      bioet:{n:"Bioética",t:"C",ph:"Para cursar en Biomédico o Clínico",req:"Ciclo Biomédico aprobado. Se puede cursar durante el Ciclo Biomédico o el Clínico."},
+      ingles:{n:"Inglés Técnico",ph:"Para cursar en Biomédico o Clínico",req:"Ciclo Biomédico aprobado. Se puede cursar durante el Ciclo Biomédico o el Clínico."},
+      // PFO
+      mfam:{n:"Medicina Familiar",ph:"PFO",req:"Todo aprobado."},
+      emerg:{n:"Emergentología",ph:"PFO",req:"Todo aprobado."},
+      comun:{n:"Prácticas Comunitarias",ph:"PFO",req:"Todo aprobado."}
+    };
+    var ROTS = ["Dermatología","Psiquiatría","Pediatría","Neurología","Oftalmología","Gastroenterología","Cirugía General","Toxicología","Neumonología","Traumatología","Geriatría","Endocrinología","Cardiología","Neurocirugía","Tocoginecología","Infectología","Terapia Intensiva","Otorrinolaringología","Patología","Nutrición","Oncología","Urología","Clínica Médica","Hematología"];
+
+    var COLS = {
+      "col-cbc":["cbc1","cbc2","cbc3","cbc4","cbc5","cbc6"],
+      "col-b1":["anat","hist","embr","gen"],
+      "col-b2":["fisio","bioq","inmu","micro"],
+      "col-c0":["meda","pato","farm1","legal","toxi","farm2"],
+      "col-cl":["medb","nutri","derma","infec","neumo","neuro","imag","psiq"],
+      "col-q":["pedi","obst","gine","cirg","uro","orto","oftal","orl","ncx"],
+      "strip-tr":["smental","spub","bioet","ingles"],
+      "strip-pfo":["mfam","emerg","comun"]
+    };
+    // puerta (requisito de un bloque) al que apunta cada materia
+    var GATE = {};
+    var GATES = {
+      "col-b1":["g_b1","<b>Requiere:</b> CBC aprobado"],
+      "col-b2":["g_b2","<b>Cursar:</b> Genética y Embriología regulares; Anatomía e Histología aprobadas"],
+      "col-c0":["g_c0","<b>Requiere:</b> Ciclo Biomédico aprobado"],
+      "col-cl":["g_cl","<b>Requiere:</b> Medicina A y Patología aprobadas"],
+      "col-q":["g_q","<b>Requiere:</b> Medicina A y Patología aprobadas"]
+    };
+    var HEAD = {"col-cl":"Clínicas","col-q":"Quirúrgicas","col-c0":"Base clínica","col-b1":"Primer año","col-b2":"Segundo año"};
+
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+    function boxHTML(id) {
+      var m = M[id];
+      return '<button type="button" class="box'+(m.url?' has':'')+'" id="'+id+'" data-id="'+id+'"><span>'+esc(m.n)+'</span>'+(m.t?'<span class="t" title="'+(m.t==="A"?"Anual":"Cuatrimestral")+'">'+m.t+'</span>':'')+'</button>';
+    }
+    Object.keys(COLS).forEach(function (cid) {
+      var el = document.getElementById(cid), h = "";
+      if (HEAD[cid]) h += '<p class="colhead">'+HEAD[cid]+'</p>';
+      if (GATES[cid]) { h += '<div class="gate" id="'+GATES[cid][0]+'">'+GATES[cid][1]+'</div>'; COLS[cid].forEach(function (i) { GATE[i] = GATES[cid][0]; }); }
+      if (cid === "col-cbc") h += '<div class="group" id="grp_cbc">';
+      h += COLS[cid].map(boxHTML).join("");
+      if (cid === "col-cbc") h += '</div>';
+      el.innerHTML = h;
+    });
+    document.getElementById("rots").innerHTML = ROTS.map(function (r) { return "<span>"+esc(r)+"</span>"; }).join("");
+    // la barra del CBC se anota con su letra en el grupo
+    ["cbc1","cbc2","cbc3","cbc4","cbc5","cbc6"].forEach(function (i) { GATE[i] = null; });
+
+    // ---- Correlatividades (origen, destino, tipo) -------------------------
+    // tipos: a aprobada, r regular, t en paralelo. modos: c curva, l bucle misma columna, h por canal, v vertical
+    var E = [
+      ["grp_cbc","g_b1","a","c"],
+      ["anat","g_b2","a","c"],["hist","g_b2","a","c"],["embr","g_b2","r","c"],["gen","g_b2","r","c"],
+      ["inmu","micro","r","l"],["bioq","micro","r","l"],
+      ["p_bio","g_c0","a","c"],
+      ["meda","g_cl","a","c"],["pato","g_cl","a","c"],
+      ["meda","g_q","a","h"],["pato","g_q","a","h"],
+      ["farm1","toxi","a","l"],["farm1","farm2","a","l"],["meda","farm2","r","l"],
+      ["smental","psiq","a","s"],
+      ["p_bio","p_tr","t","v"],
+      ["p_cli","g_pfo","a","v"]
+    ];
+
+    // ---- Dibujo de líneas -------------------------------------------------
+    var dg = document.getElementById("dg"), svg = document.getElementById("edges"), eg = document.getElementById("edgeg");
+    var NS = "http://www.w3.org/2000/svg", paths = [];
+    function R(id) {
+      var e = document.getElementById(id), a = e.getBoundingClientRect(), b = dg.getBoundingClientRect();
+      return {l:a.left-b.left, r:a.right-b.left, t:a.top-b.top, b:a.bottom-b.top, cx:(a.left+a.right)/2-b.left, cy:(a.top+a.bottom)/2-b.top};
+    }
+    function draw() {
+      eg.innerHTML = ""; paths = [];
+      var chan = Math.min(R("g_cl").t, R("g_q").t) - 9;
+      var loopN = {};
+      E.forEach(function (e, i) {
+        var s = R(e[0]), d = R(e[1]), p, t = e[2], mode = e[3];
+        if (mode === "c") {
+          var x1 = s.r, y1 = s.cy, x2 = d.l, y2 = d.cy, k = (x2-x1)*.5;
+          p = "M"+x1+","+y1+" C"+(x1+k)+","+y1+" "+(x2-k)+","+y2+" "+x2+","+y2;
+        } else if (mode === "l") {
+          var key = e[1]; loopN[key] = (loopN[key]||0)+1;
+          var xo = s.r + 14 + loopN[key]*7 + (e[0]==="meda"?10:0);
+          p = "M"+s.r+","+s.cy+" H"+xo+" V"+d.cy+" H"+d.r;
+        } else if (mode === "h") {
+          var xa = s.r + 12 + (e[0]==="pato"?5:0), xb = d.l - 14;
+          p = "M"+s.r+","+s.cy+" H"+xa+" V"+chan+" H"+xb+" V"+d.cy+" H"+d.l;
+        } else if (mode === "v") {
+          p = "M"+s.cx+","+s.b+" V"+d.t;
+          if (e[1]==="g_pfo") p = "M"+(d.l+30)+","+s.b+" V"+d.t;
+          if (e[1]==="p_tr") p = "M"+(s.l+120)+","+s.b+" V"+d.t;
+        } else if (mode === "s") { // Salud Mental → Psiquiatría, por el canal entre filas
+          var ch = R("p_cli").b + 28, px = d.cx;
+          p = "M"+s.cx+","+s.t+" V"+(s.t-14)+" H"+(R("p_tr").r+23)+" V"+ch+" H"+px+" V"+d.b;
+          // sube por la calle libre hasta el pie de Psiquiatría
+        }
+        var el = document.createElementNS(NS, "path");
+        el.setAttribute("d", p); el.setAttribute("class", "edge "+t); el.setAttribute("marker-end", "url(#ar-"+t+")");
+        el.setAttribute("stroke-linejoin", "round");
+        eg.appendChild(el); paths.push({el:el, from:e[0], to:e[1]});
+      });
+      svg.setAttribute("height", dg.offsetHeight);
+    }
+
+    // ---- Resaltado de correlatividades -----------------------------------
+    var boxes = Array.prototype.slice.call(document.querySelectorAll(".box"));
+    function focusOn(id) {
+      var gate = GATE[id], on = {}, any = false;
+      on[id] = 1;
+      paths.forEach(function (p) {
+        var hit = p.from === id || p.to === id || (gate && p.to === gate);
+        p.el.classList.toggle("on", hit);
+        if (hit) { any = true; on[p.from] = 1; on[p.to] = 1; if (p.to === GATE[p.from] || /^g_/.test(p.to)) { /* puerta */ } }
+      });
+      // origen de una puerta: sus materias de origen quedan iluminadas
+      dg.classList.toggle("focus", any);
+      boxes.forEach(function (b) { b.classList.toggle("dim", any && !on[b.id]); });
+    }
+    function clearFocus() { dg.classList.remove("focus"); paths.forEach(function (p) { p.el.classList.remove("on"); }); boxes.forEach(function (b) { b.classList.remove("dim"); }); }
+    boxes.forEach(function (b) {
+      b.addEventListener("mouseenter", function () { focusOn(b.id); });
+      b.addEventListener("focus", function () { focusOn(b.id); });
+      b.addEventListener("mouseleave", clearFocus);
+      b.addEventListener("blur", clearFocus);
+      b.addEventListener("click", function () { openDlg(b.id); });
+    });
+
+    // ---- Ficha de materia --------------------------------------------------
+    var dlg = document.getElementById("dlg");
+    function openDlg(id) {
+      var m = M[id];
+      document.getElementById("dlg-k").textContent = m.ph + (m.t ? " · " + (m.t==="A"?"anual":"cuatrimestral") : "");
+      document.getElementById("dlg-t").textContent = m.n;
+      document.getElementById("dlg-req").textContent = m.req || "Sin correlatividades previas: es el comienzo de la carrera universitaria.";
+      var ex = document.getElementById("dlg-exp");
+      if (m.url) ex.innerHTML = '<p>Contá con mi experiencia de cursada y los recursos de esta materia.</p><div class="actions"><a class="btn" href="'+esc(m.url)+'">Ver experiencia y recursos →</a></div>';
+      else ex.innerHTML = '<p class="soon">Todavía estoy armando esta materia. Si la cursaste y querés sumar tu experiencia, escribime por <a href="https://www.instagram.com/medicinaconfeli" target="_blank" rel="noopener">Instagram</a>.</p>';
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open","");
+    }
+    document.getElementById("dlg-close").onclick = function () { dlg.close(); };
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+    var raf; function redraw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+    window.addEventListener("resize", redraw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+    window.addEventListener("load", redraw);
+    draw();
+  })();
+  </script>
+</body>
+</html>
