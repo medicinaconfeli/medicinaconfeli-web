@@ -35,7 +35,7 @@ CONTENT["meningeo"]=()=>`
 <p style="margin:0 0 12px">Las contracturas son <b>involuntarias</b>: un reflejo de protección ante el estiramiento de las raíces inflamadas.</p>
 <figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="Posición en gatillo de fusil, signo de Kernig y signo de Brudzinski"><title>Los signos meníngeos · @medicinaconfeli</title>
 <g transform="translate(0,0)">
-<text x="115" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1d2433">Gatillo de fusil</text>
+<text x="115" y="18" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#1d2433">Gatillo de fusil</text>
 <line x1="34" y1="150" x2="196" y2="150" stroke="#b9c0cd" stroke-width="3"/>
 <circle cx="66" cy="100" r="15" fill="#fdeaea" stroke="#d01c24" stroke-width="2.6"/>
 <path d="M58,84 C62,70 78,66 90,74" fill="none" stroke="#d01c24" stroke-width="2.6"/>
@@ -43,32 +43,32 @@ CONTENT["meningeo"]=()=>`
 <path d="M156,124 L132,82" fill="none" stroke="#d01c24" stroke-width="7" stroke-linecap="round"/>
 <path d="M132,82 L100,98" fill="none" stroke="#d01c24" stroke-width="7" stroke-linecap="round"/>
 <path d="M90,122 C112,132 136,134 158,130" fill="none" stroke="#d01c24" stroke-width="2" stroke-dasharray="4 4"/>
-<text x="115" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#5d6680">cabeza atrás, rodillas al pecho</text>
-<text x="115" y="192" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#5d6680">vientre en batea</text>
+<text x="115" y="176" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#5d6680">cabeza atrás, rodillas al pecho</text>
+<text x="115" y="192" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#5d6680">vientre en batea</text>
 </g>
 <line x1="245" y1="26" x2="245" y2="196" stroke="#e3e7ef" stroke-width="2"/>
 <g transform="translate(265,0)">
-<text x="90" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1d2433">Kernig</text>
+<text x="90" y="18" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#1d2433">Kernig</text>
 <line x1="10" y1="150" x2="172" y2="150" stroke="#b9c0cd" stroke-width="3"/>
 <circle cx="34" cy="132" r="13" fill="#e7f0fb" stroke="#2a5ca8" stroke-width="2.4"/>
 <path d="M47,138 L104,142" fill="none" stroke="#2a5ca8" stroke-width="7" stroke-linecap="round"/>
 <path d="M104,142 L134,104" fill="none" stroke="#2a5ca8" stroke-width="7" stroke-linecap="round"/>
 <path d="M134,104 L150,70" fill="none" stroke="#2a5ca8" stroke-width="7" stroke-linecap="round" stroke-dasharray="8 6"/>
 <path d="M136,100 C152,96 160,88 162,78" fill="none" stroke="#d01c24" stroke-width="2.6"/>
-<text x="90" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#5d6680">le levanto la pierna extendida:</text>
-<text x="90" y="192" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#5d6680">duele y flexiona la rodilla</text>
+<text x="90" y="176" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" fill="#5d6680">le levanto la pierna extendida:</text>
+<text x="90" y="192" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#5d6680">duele y flexiona la rodilla</text>
 </g>
 <line x1="505" y1="26" x2="505" y2="196" stroke="#e3e7ef" stroke-width="2"/>
 <g transform="translate(525,0)">
-<text x="92" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1d2433">Brudzinski</text>
+<text x="92" y="18" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#1d2433">Brudzinski</text>
 <line x1="10" y1="150" x2="188" y2="150" stroke="#b9c0cd" stroke-width="3"/>
 <circle cx="36" cy="116" r="13" fill="#e4f3ea" stroke="#1f7a4d" stroke-width="2.4"/>
 <path d="M30,100 C32,88 44,84 54,88" fill="none" stroke="#d01c24" stroke-width="2.6"/>
 <path d="M49,124 L104,140" fill="none" stroke="#1f7a4d" stroke-width="7" stroke-linecap="round"/>
 <path d="M104,140 L128,110" fill="none" stroke="#1f7a4d" stroke-width="7" stroke-linecap="round"/>
 <path d="M128,110 L150,138" fill="none" stroke="#1f7a4d" stroke-width="7" stroke-linecap="round"/>
-<text x="92" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#5d6680">le flexiono el cuello:</text>
-<text x="92" y="192" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#5d6680">flexiona caderas y rodillas</text>
+<text x="92" y="176" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#5d6680">le flexiono el cuello:</text>
+<text x="92" y="192" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#5d6680">flexiona caderas y rodillas</text>
 </g>
 </svg><figcaption>Las tres maniobras que no pueden faltar ante fiebre, cefalea o alteración de la conciencia.</figcaption></figure>
 <div class="g3" style="margin-top:12px">

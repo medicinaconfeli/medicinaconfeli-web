@@ -24,31 +24,31 @@ CONTENT["ascitico"]=()=>`
 <h4>La cascada de la ascitis cirrótica</h4>
 <figure class="fig"><svg viewBox="0 0 680 150" role="img" aria-label="Cascada fisiopatológica de la ascitis cirrótica"><title>Teoría de la vasodilatación esplácnica · @medicinaconfeli</title>
 <rect x="6" y="40" width="112" height="70" rx="11" fill="#fdeaea" stroke="#d01c24" stroke-width="2.5"/>
-<text x="62" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">Fibrosis y</text>
-<text x="62" y="81" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">nódulos</text>
-<text x="62" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#a0141b">HVPG &gt; 12 mmHg</text>
+<text x="62" y="66" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">Fibrosis y</text>
+<text x="62" y="81" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">nódulos</text>
+<text x="62" y="98" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#a0141b">HVPG &gt; 12 mmHg</text>
 <polygon points="128,75 116,68 116,82" fill="#232d49"/>
 <rect x="134" y="40" width="112" height="70" rx="11" fill="#fdf1e0" stroke="#b58900" stroke-width="2.5"/>
-<text x="190" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a6a00">Vasodilatación</text>
-<text x="190" y="81" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a6a00">esplácnica</text>
-<text x="190" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#8a6a00">óxido nítrico</text>
+<text x="190" y="66" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#8a6a00">Vasodilatación</text>
+<text x="190" y="81" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#8a6a00">esplácnica</text>
+<text x="190" y="98" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#8a6a00">óxido nítrico</text>
 <polygon points="256,75 244,68 244,82" fill="#232d49"/>
 <rect x="262" y="40" width="112" height="70" rx="11" fill="#eef2f8" stroke="#2a5ca8" stroke-width="2.5"/>
-<text x="318" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">Hipovolemia</text>
-<text x="318" y="81" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">arterial efectiva</text>
-<text x="318" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#2a5ca8">underfilling</text>
+<text x="318" y="66" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">Hipovolemia</text>
+<text x="318" y="81" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">arterial efectiva</text>
+<text x="318" y="98" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#2a5ca8">underfilling</text>
 <polygon points="384,75 372,68 372,82" fill="#232d49"/>
 <rect x="390" y="40" width="112" height="70" rx="11" fill="#eef2f8" stroke="#2a5ca8" stroke-width="2.5"/>
-<text x="446" y="62" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">SRAA + simpático</text>
-<text x="446" y="78" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">+ ADH</text>
-<text x="446" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#2a5ca8">retiene Na⁺ y agua</text>
+<text x="446" y="62" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">SRAA + simpático</text>
+<text x="446" y="78" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">+ ADH</text>
+<text x="446" y="96" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#2a5ca8">retiene Na⁺ y agua</text>
 <polygon points="512,75 500,68 500,82" fill="#232d49"/>
 <rect x="518" y="40" width="156" height="70" rx="11" fill="#eaf5ee" stroke="#1f7a4d" stroke-width="3"/>
-<text x="596" y="66" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#1f7a4d">ASCITIS</text>
-<text x="596" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#3a6b52">trasuda al peritoneo cuando</text>
-<text x="596" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#3a6b52">se supera el conducto torácico</text>
-<text x="340" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#232d49">Teoría de la vasodilatación arterial esplácnica</text>
-<text x="340" y="138" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#5d6680">+ en fases avanzadas, la hipoalbuminemia baja la presión coloidosmótica y acelera el pasaje</text>
+<text x="596" y="66" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#1f7a4d">ASCITIS</text>
+<text x="596" y="84" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#3a6b52">trasuda al peritoneo cuando</text>
+<text x="596" y="98" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#3a6b52">se supera el conducto torácico</text>
+<text x="340" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#232d49">Teoría de la vasodilatación arterial esplácnica</text>
+<text x="340" y="138" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" fill="#5d6680">+ en fases avanzadas, la hipoalbuminemia baja la presión coloidosmótica y acelera el pasaje</text>
 </svg><figcaption>El umbral crítico del gradiente de presión venosa hepática es 12 mmHg.</figcaption></figure>
 <div class="bx"><h5>Y en las no cirróticas</h5><ul><li><b>Carcinomatosis</b>: las metástasis que tapizan el peritoneo aumentan la permeabilidad y <b>secretan activamente</b> líquido rico en proteínas.</li><li><b>Cardíaca</b>: la congestión venosa retrógrada transmite la hipertensión venosa central a sinusoides <b>indemnes y porosos</b>: sale linfa con <b>alto contenido proteico</b>.</li><li><b>Nefrótico</b>: la proteinuria masiva (más de 3,5 g/24 h) causa hipoalbuminemia severa (menos de 2 g/dL) y extravasación por mecanismo de Starling.</li></ul></div>
 </section>
@@ -56,23 +56,23 @@ CONTENT["ascitico"]=()=>`
 <section class="sec"><h3><span class="num">3</span>Semiotecnia paso a paso</h3>
 <div class="g2">
 <figure class="fig"><svg viewBox="0 0 320 250" role="img" aria-label="Matidez desplazable en el abdomen ascítico"><title>Matidez desplazable · @medicinaconfeli</title>
-<text x="80" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#232d49">Decúbito dorsal</text>
+<text x="80" y="18" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#232d49">Decúbito dorsal</text>
 <path d="M18,60 C18,34 142,34 142,60 C142,98 128,112 80,112 C32,112 18,98 18,60 Z" fill="#eef2f8" stroke="#6e7788" stroke-width="2.5"/>
 <path d="M18,66 C30,96 46,106 80,106 C114,106 130,96 142,66 Z" fill="#b9c9e0"/>
-<text x="80" y="58" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#232d49">timpanismo</text>
-<text x="80" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#1a3a6b">líquido en flancos</text>
+<text x="80" y="58" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#232d49">timpanismo</text>
+<text x="80" y="96" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#1a3a6b">líquido en flancos</text>
 <path d="M22,122 C40,134 120,134 138,122" fill="none" stroke="#d01c24" stroke-width="2.5"/>
-<text x="80" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#d01c24">matidez de</text>
-<text x="80" y="156" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#d01c24">concavidad superior</text>
-<text x="240" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#232d49">Decúbito lateral</text>
+<text x="80" y="142" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#d01c24">matidez de</text>
+<text x="80" y="156" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#d01c24">concavidad superior</text>
+<text x="240" y="18" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#232d49">Decúbito lateral</text>
 <path d="M178,60 C178,34 302,34 302,60 C302,98 288,112 240,112 C192,112 178,98 178,60 Z" fill="#eef2f8" stroke="#6e7788" stroke-width="2.5"/>
 <path d="M178,40 C178,34 218,32 218,40 L218,106 C192,106 180,96 178,66 Z" fill="#b9c9e0"/>
-<text x="262" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#232d49">timpanismo</text>
-<text x="198" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#1a3a6b">baja al lado declive</text>
+<text x="262" y="64" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#232d49">timpanismo</text>
+<text x="198" y="128" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#1a3a6b">baja al lado declive</text>
 <path d="M150,180 C180,172 210,172 240,180" fill="none" stroke="#b58900" stroke-width="3" stroke-dasharray="7 5"/>
 <polygon points="240,180 228,174 230,184" fill="#b58900"/>
-<text x="160" y="212" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#8a6a00">El límite de matidez se mueve:</text>
-<text x="160" y="230" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#8a6a00">eso demuestra líquido libre</text>
+<text x="160" y="212" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#8a6a00">El límite de matidez se mueve:</text>
+<text x="160" y="230" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#8a6a00">eso demuestra líquido libre</text>
 </svg><figcaption>Se percute en forma radiada desde el epigastrio hacia el hipogastrio y los flancos, y después se cambia de posición.</figcaption></figure>
 <div>
 <div class="bx"><h5>Inspección</h5><ul><li><b>Abdomen en batracio</b>: los flancos se abomban en decúbito</li><li><b>Ombligo aplanado o evertido</b></li><li><b>Cabeza de medusa</b>: circulación colateral portocava</li></ul></div>

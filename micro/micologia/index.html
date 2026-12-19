@@ -11,10 +11,10 @@
 <meta name="author" content="@medicinaconfeli">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
- --bg:#fff;--ink:#232d49;--mut:#5d6680;--red:#d01c24;--soft:#eef2f8;--line:#e3e7ef;
+ --bg:#f8f6f2;--card:#fff;--ink:#232d49;--mut:#5d6680;--red:#d01c24;--soft:#eef2f8;--line:#e3e7ef;
  --ok:#1f7a4d;--oks:#e7f5ee;--reds:#fdecec;
  /* lámina: colores del apunte */
  --paper:#fbf8ef;--rule:#ece6d6;--pink:#f3a0a0;--pinkbg:#fdeaea;
@@ -23,7 +23,7 @@
  --H:#2d3a5c;--Hs:#e9ecf5;--C:#b2560d;--Cs:#fbeede;--P:#1f7a4d;--Ps:#e4f3ea;
 }
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Prompt,system-ui,sans-serif}
 h1,h2,h3,h4{margin:0;line-height:1.12;text-wrap:balance}
 h1,h2{font-family:Fraunces,serif;letter-spacing:-.02em}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -46,16 +46,16 @@ header p{margin:8px 0 0;opacity:.84;max-width:70ch;font-size:15.5px}
 @media(max-width:980px){.shell{grid-template-columns:1fr;gap:16px}}
 .side{position:sticky;top:14px}
 @media(max-width:980px){.side{position:static}}
-.side h2{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-family:Inter,sans-serif;margin:0 0 10px 4px}
+.side h2{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-family:Prompt,sans-serif;margin:0 0 10px 4px}
 .units{display:flex;flex-direction:column;gap:4px}
 @media(max-width:980px){.units{flex-direction:row;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch}}
 .unit{display:flex;align-items:center;gap:10px;text-align:left;background:none;border:0;border-radius:12px;padding:11px 13px;font-weight:600;font-size:15px;color:var(--ink);min-height:46px;line-height:1.25}
-@media(max-width:980px){.unit{white-space:nowrap}}
+@media(max-width:980px){.unit{white-space:nowrap;flex:0 0 auto}.units{gap:6px}}
 .unit:hover{background:var(--soft)}
 .unit[aria-current=true]{background:var(--ink);color:#fff}
-.unit .n{flex:none;width:24px;height:24px;border-radius:7px;background:var(--soft);color:var(--mut);display:grid;place-items:center;font-size:12px;font-weight:700}
+.unit .n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--soft);color:var(--mut);display:grid;place-items:center;font-size:12px;font-weight:700}
 .unit[aria-current=true] .n{background:var(--red);color:#fff}
-.unit.soon{color:#8a93a8}
+.unit.soon{color:#5d6680}
 .unit.soon .n{background:#f2f4f8}
 .sidenote{margin-top:14px;padding:12px 13px;border:1.5px dashed var(--line);border-radius:12px;font-size:13.5px;color:var(--mut)}
 @media(max-width:980px){.sidenote{display:none}}
@@ -85,7 +85,7 @@ header p{margin:8px 0 0;opacity:.84;max-width:70ch;font-size:15.5px}
 
 .rl{position:sticky;left:0;z-index:3;background:var(--paper);border-right:2px solid var(--rule);
  padding:14px 12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.rl .ic{width:30px;height:30px;border-radius:9px;background:#fff;border:1.5px solid var(--rule);display:grid;place-items:center}
+.rl .ic{width:30px;height:30px;border-radius:12px;background:#fff;border:1.5px solid var(--rule);display:grid;place-items:center}
 .rl .ic svg{width:17px;height:17px}
 .rl b{font-size:12px;hyphens:auto;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#59606f;line-height:1.25}
 .cl{padding:14px 16px;border-right:1.5px dashed var(--rule);font-size:15px}
@@ -106,7 +106,7 @@ mark{background:linear-gradient(transparent 12%,var(--hi) 12% 88%,transparent 88
 .colh{padding:14px 16px 12px;border-right:1.5px dashed var(--rule);display:flex;flex-direction:column;gap:9px}
 .colh:last-child{border-right:0}
 .colh .sp{font-family:Fraunces,serif;font-size:21px;line-height:1.08}
-.colh .sp em{display:block;font-style:normal;font-size:13px;font-family:Inter,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-top:3px}
+.colh .sp em{display:block;font-style:normal;font-size:13px;font-family:Prompt,sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.65;margin-top:3px}
 .colh.H .sp{color:var(--H)}.colh.C .sp{color:var(--C)}.colh.P .sp{color:var(--P)}
 .vig{border-radius:12px;overflow:hidden;border:1.5px solid var(--rule);position:relative}
 .vig svg{display:block;width:100%;height:auto}
@@ -120,13 +120,13 @@ mark{background:linear-gradient(transparent 12%,var(--hi) 12% 88%,transparent 88
 .mapcard p.l{margin:0 0 14px;font-size:15px;color:#4a5265}
 .mapsvg{display:block;margin:0 auto;height:clamp(300px,52vh,470px);width:auto;max-width:100%}
 .zbtns{display:flex;flex-direction:column;gap:8px}
-.zb{display:flex;align-items:center;gap:11px;text-align:left;border:1.8px solid var(--rule);background:#fff;border-radius:14px;padding:11px 13px;min-height:52px}
-.zb .sw{flex:none;width:24px;height:24px;border-radius:7px;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.zb{display:flex;align-items:center;gap:11px;text-align:left;border:1.8px solid var(--rule);background:#fff;border-radius:12px;padding:11px 13px;min-height:52px}
+.zb .sw{flex:none;width:24px;height:24px;border-radius:8px;color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
 .zb b{display:block;font-size:15px}
 .zb span{display:block;font-size:13.5px;color:#5a6274}
 .zb[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px rgba(35,45,73,.1)}
 .zone{transition:opacity .25s,transform .25s;cursor:pointer}
-.mapstamp{position:absolute;right:14px;top:12px;font-size:11px;font-weight:700;color:#b3ab93;letter-spacing:.04em}
+.mapstamp{position:absolute;right:14px;top:12px;font-size:11px;font-weight:700;color:#5d6680;letter-spacing:.04em}
 
 /* dimorfismo */
 .temp{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
@@ -137,7 +137,7 @@ mark{background:linear-gradient(transparent 12%,var(--hi) 12% 88%,transparent 88
 @media(max-width:860px){.forms{grid-template-columns:1fr}}
 .form{border:1.5px solid var(--rule);border-radius:18px;padding:15px;background:var(--paper);display:flex;flex-direction:column;gap:9px}
 .form.H{border-color:var(--H)}.form.C{border-color:var(--C)}.form.P{border-color:var(--P)}
-.form .box{position:relative;border-radius:13px;overflow:hidden}
+.form .box{position:relative;border-radius:12px;overflow:hidden}
 .form svg.mo{width:100%;height:auto;display:block}
 .form.H svg.mo{background:var(--Hs)}.form.C svg.mo{background:var(--Cs)}.form.P svg.mo{background:var(--Ps)}
 .form h4{font-family:Fraunces,serif;font-size:18px}
@@ -146,38 +146,38 @@ mark{background:linear-gradient(transparent 12%,var(--hi) 12% 88%,transparent 88
 .form .nm{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mut)}
 
 /* diagramas chicos */
-.mini{margin-top:9px;border:1.5px solid var(--rule);border-radius:11px;background:#fff;overflow:hidden;position:relative}
+.mini{margin-top:9px;border:1.5px solid var(--rule);border-radius:12px;background:#fff;overflow:hidden;position:relative}
 .mini svg{display:block;width:100%;height:auto}
 .mini figcaption{font-size:12.5px;color:#5a6274;padding:6px 9px;border-top:1px solid var(--rule)}
 
 /* quiz */
 .qbox{max-width:680px;margin:0 auto}
 .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
-.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar{height:6px;background:var(--soft);border-radius:12px;overflow:hidden;margin-bottom:18px}
 .bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
-.q{border:1.5px solid var(--line);border-radius:20px;padding:22px;position:relative}
-.qstamp{position:absolute;right:16px;top:14px;font-size:11px;font-weight:700;color:#c3c9d6}
+.q{border:1.5px solid var(--line);border-radius:18px;padding:22px;position:relative}
+.qstamp{position:absolute;right:16px;top:14px;font-size:11px;font-weight:700;color:#5d6680}
 .q .lbl{font-size:12.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.09em}
 .q .feat{font-size:clamp(19px,3.4vw,25px);font-weight:700;margin:10px 0 18px;line-height:1.28}
 .opts{display:grid;gap:10px}
-.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;text-align:left;font-weight:600;min-height:52px;font-size:16.5px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:13px 16px;text-align:left;font-weight:600;min-height:52px;font-size:16.5px}
 .opt:hover{border-color:var(--ink)}
 .opt.good{border-color:var(--ok);background:var(--oks)}
 .opt.bad{border-color:var(--red);background:var(--reds)}
 .fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15.5px}
 .fb b.g{color:var(--ok)}.fb b.r{color:var(--red)}
-.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font-weight:700;min-height:52px}
+.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:12px;padding:14px;font-weight:700;min-height:52px}
 .end{text-align:center}.end .big{font-family:Fraunces,serif;font-size:62px;color:var(--red);line-height:1;margin:10px 0}
-.miss{text-align:left;margin:18px 0;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.miss{text-align:left;margin:18px 0;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
 .miss li{margin:6px 0;font-size:15px}
-.cta{display:block;text-decoration:none;background:var(--red);color:#fff;border-radius:14px;padding:14px;font-weight:700;margin-top:10px}
+.cta{display:block;text-decoration:none;background:var(--red);color:#fff;border-radius:12px;padding:14px;font-weight:700;margin-top:10px}
 
 .soonbox{border:1.5px dashed var(--line);border-radius:18px;padding:34px 24px;text-align:center;color:var(--mut)}
 .soonbox h3{font-family:Fraunces,serif;font-size:24px;color:var(--ink);margin-bottom:8px}
 .soonbox a{font-weight:700;color:var(--red)}
 
 .sig{display:flex;align-items:center;justify-content:center;gap:10px;margin:26px 0 0;padding:16px;
- border:1.5px solid var(--line);border-radius:16px;font-weight:700;background:var(--soft)}
+ border:1.5px solid var(--line);border-radius:18px;font-weight:700;background:var(--soft)}
 .sig a{color:var(--red);text-decoration:none}
 footer{border-top:1.5px solid var(--line);padding:22px 0 34px;font-size:14px;color:var(--mut)}
 footer a{font-weight:700;color:var(--ink)}
@@ -235,7 +235,7 @@ const ZONES={
 function zoneShapes(Z,op,sw){
  return Z.e.map(([x,y,rx,ry])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${Z.c}" opacity="${op}"${sw?` stroke="${Z.c}" stroke-width="${sw}" stroke-opacity=".95"`:""}/>`).join("");
 }
-function badge(x,y,n,c){return `<g><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="${c}" stroke-width="3.4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="${c}">${n}</text></g>`}
+function badge(x,y,n,c){return `<g><circle cx="${x}" cy="${y}" r="12" fill="#fff" stroke="${c}" stroke-width="3.4"/><text x="${x}" y="${y+5}" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="${c}">${n}</text></g>`}
 function mapSVG(big){
  const id="mc"+Math.random().toString(36).slice(2,7);
  let z="",bd="";
@@ -360,46 +360,46 @@ const DG={
 glucano:`<svg viewBox="0 0 262 132" role="img" aria-label="El alfa 1,3 glucano tapa al beta 1,3 glucano"><title>α-1,3-glucano enmascara β-1,3-glucano · ${AR}</title>
  <circle cx="66" cy="66" r="26" fill="#eef2f8"/>
  <circle cx="66" cy="66" r="36" fill="none" stroke="#2f7a4e" stroke-width="7"/>
- <circle cx="66" cy="66" r="46" fill="none" stroke="#d81e1e" stroke-width="8"/>
- <text x="66" y="70" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#5d6680">pared</text>
- <line x1="126" y1="26" x2="144" y2="26" stroke="#d81e1e" stroke-width="7"/>
- <text x="150" y="30" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d81e1e">α-1,3-glucano</text>
+ <circle cx="66" cy="66" r="46" fill="none" stroke="#d01c24" stroke-width="8"/>
+ <text x="66" y="70" font-family="Prompt,sans-serif" font-size="9.8" font-weight="700" text-anchor="middle" fill="#5d6680">pared</text>
+ <line x1="126" y1="26" x2="144" y2="26" stroke="#d01c24" stroke-width="7"/>
+ <text x="150" y="30" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">α-1,3-glucano</text>
  <line x1="126" y1="48" x2="144" y2="48" stroke="#2f7a4e" stroke-width="6"/>
- <text x="150" y="52" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2f7a4e">β-1,3-glucano</text>
+ <text x="150" y="52" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2f7a4e">β-1,3-glucano</text>
  <line x1="196" y1="92" x2="132" y2="78" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
  <polygon points="132,78 145,74 142,86" fill="#1d2433"/>
- <text x="152" y="112" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1d2433" text-anchor="middle">equinocandina</text>
- <g stroke="#d81e1e" stroke-width="4" stroke-linecap="round"><line x1="112" y1="62" x2="126" y2="76"/><line x1="126" y1="62" x2="112" y2="76"/></g></svg>`,
+ <text x="152" y="112" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1d2433" text-anchor="middle">equinocandina</text>
+ <g stroke="#d01c24" stroke-width="4" stroke-linecap="round"><line x1="112" y1="62" x2="126" y2="76"/><line x1="126" y1="62" x2="112" y2="76"/></g></svg>`,
 rodlet:`<svg viewBox="0 0 262 132" role="img" aria-label="La capa de rodlets resiste la desecación"><title>Capa de rodlets · ${AR}</title>
  <circle cx="68" cy="68" r="30" fill="#fbeede" stroke="#b2560d" stroke-width="4"/>
  <g stroke="#b2560d" stroke-width="3.4" stroke-linecap="round">${Array.from({length:18},(_,i)=>{const a=i/18*Math.PI*2;return `<line x1="${(68+Math.cos(a)*31).toFixed(1)}" y1="${(68+Math.sin(a)*31).toFixed(1)}" x2="${(68+Math.cos(a)*39).toFixed(1)}" y2="${(68+Math.sin(a)*39).toFixed(1)}"/>`}).join("")}</g>
- <text x="68" y="122" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#b2560d">artroconidio</text>
+ <text x="68" y="122" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" text-anchor="middle" fill="#b2560d">artroconidio</text>
  <circle cx="214" cy="34" r="15" fill="#f2a63b"/>
  <g stroke="#f2a63b" stroke-width="3" stroke-linecap="round"><line x1="214" y1="8" x2="214" y2="14"/><line x1="236" y1="34" x2="242" y2="34"/><line x1="231" y1="17" x2="235" y2="13"/></g>
- <text x="196" y="74" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1d2433" text-anchor="middle">desecación</text>
+ <text x="196" y="74" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1d2433" text-anchor="middle">desecación</text>
  <line x1="176" y1="86" x2="128" y2="76" stroke="#1d2433" stroke-width="3" stroke-linecap="round"/>
  <polygon points="128,76 141,73 138,85" fill="#1d2433"/>
  <g stroke="#b2560d" stroke-width="4" stroke-linecap="round"><line x1="110" y1="64" x2="124" y2="78"/><line x1="124" y1="64" x2="110" y2="78"/></g>
- <text x="196" y="112" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#5d6680" text-anchor="middle">sobrevive en suelo árido</text></svg>`,
+ <text x="196" y="112" font-family="Prompt,sans-serif" font-size="10.2" font-weight="600" fill="#5d6680" text-anchor="middle">sobrevive en suelo árido</text></svg>`,
 tamano:`<svg viewBox="0 0 262 132" role="img" aria-label="La levadura es más grande que el macrófago"><title>Levadura gigante · ${AR}</title>
  <circle cx="52" cy="72" r="26" fill="#fff" stroke="#2d3a5c" stroke-width="4"/>
  <path d="M30,56 C24,48 26,40 34,40" fill="none" stroke="#2d3a5c" stroke-width="4" stroke-linecap="round"/>
  <path d="M74,92 C82,96 84,104 78,108" fill="none" stroke="#2d3a5c" stroke-width="4" stroke-linecap="round"/>
- <text x="52" y="120" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#2d3a5c">macrófago</text>
+ <text x="52" y="120" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" text-anchor="middle" fill="#2d3a5c">macrófago</text>
  <g stroke="#1f7a4d" stroke-width="4" fill="#fff">${Array.from({length:7},(_,i)=>{const a=i/7*Math.PI*2;return `<circle cx="${(176+Math.cos(a)*44).toFixed(1)}" cy="${(64+Math.sin(a)*44).toFixed(1)}" r="10"/>`}).join("")}</g>
  <circle cx="176" cy="64" r="30" fill="#fff" stroke="#1f7a4d" stroke-width="5"/>
- <text x="176" y="124" font-family="Inter,sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="#1f7a4d">levadura</text>
- <text x="112" y="36" font-family="Inter,sans-serif" font-size="12" font-weight="700" text-anchor="middle" fill="#d81e1e">no entra</text></svg>`,
+ <text x="176" y="124" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" text-anchor="middle" fill="#1f7a4d">levadura</text>
+ <text x="112" y="36" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" text-anchor="middle" fill="#d01c24">no entra</text></svg>`,
 hsp:`<svg viewBox="0 0 262 132" role="img" aria-label="Hsp60 se une al receptor CR3 del macrófago"><title>Hsp60 se une a CD11b/CD18 · ${AR}</title>
  <path d="M8,100 C70,100 200,100 254,100" stroke="#2d3a5c" stroke-width="6" fill="none"/>
- <text x="10" y="120" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#5d6680">macrófago</text>
+ <text x="10" y="120" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#5d6680">macrófago</text>
  <path d="M72,100 L72,78 M104,100 L104,78" stroke="#2d3a5c" stroke-width="6"/>
  <path d="M66,78 L110,78 L104,66 L72,66 Z" fill="#2d3a5c"/>
- <text x="120" y="76" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#2d3a5c">CD11b/CD18 (CR3)</text>
- <circle cx="88" cy="34" r="20" fill="#fff" stroke="#d81e1e" stroke-width="5"/>
- <text x="88" y="38" font-family="Inter,sans-serif" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d81e1e">Hsp60</text>
- <line x1="88" y1="54" x2="88" y2="62" stroke="#d81e1e" stroke-width="5"/>
- <text x="120" y="40" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#5d6680">se une y entra</text></svg>`};
+ <text x="120" y="76" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#2d3a5c">CD11b/CD18 (CR3)</text>
+ <circle cx="88" cy="34" r="20" fill="#fff" stroke="#d01c24" stroke-width="5"/>
+ <text x="88" y="38" font-family="Prompt,sans-serif" font-size="9.8" font-weight="700" text-anchor="middle" fill="#d01c24">Hsp60</text>
+ <line x1="88" y1="54" x2="88" y2="62" stroke="#d01c24" stroke-width="5"/>
+ <text x="120" y="40" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#5d6680">se une y entra</text></svg>`};
 /* ============ ICONOS DE FILA ============ */
 const IC={
 var:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><path d="M4 7h16M4 12h10M4 17h7"/></svg>',
@@ -430,7 +430,7 @@ fv:'<svg viewBox="0 0 24 24" fill="none" stroke="#59606f" stroke-width="2"><path
 .hy{stroke-dasharray:320;animation:hypha 4s ease-out infinite}
 .sep{animation:septum 4s ease-out infinite}
 .eq.y{border-color:#e0b400;color:#8a6a00;background:var(--hi)}
-.cl .momini{width:100%;max-width:190px;margin-top:8px;border:1.5px solid var(--rule);border-radius:11px;overflow:hidden}
+.cl .momini{width:100%;max-width:190px;margin-top:8px;border:1.5px solid var(--rule);border-radius:12px;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.y-bud,.y-body,.sph,.sph-ring,.endo,.wheel-bud,.hy,.sep{animation:none!important}.hy{stroke-dashoffset:0}}
 </style>
 
@@ -495,7 +495,7 @@ function lamina(){
  for(const r of ROWS){
   if(r.band){g+=`<div class="band ${r.band}">${r.html}</div>`;continue}
   if(r.head){
-   g+=`<div class="rl" style="justify-content:flex-end"><b style="font-size:11.5px;color:#8a93a8">${AR}</b></div>`;
+   g+=`<div class="rl" style="justify-content:flex-end"><b style="font-size:11.5px;color:#5d6680">${AR}</b></div>`;
    for(const c of COLS) g+=`<div class="colh ${c.k}"><div class="sp">${c.sp}<em>${c.ep}</em></div><div class="vig">${VIG[c.k]}<span class="vigtag">${AR}</span></div></div>`;
    continue;
   }

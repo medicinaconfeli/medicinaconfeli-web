@@ -7,11 +7,11 @@
 <meta name="description" content="Afasias interactivo: algoritmo fluencia-comprensión-repetición, cuadro maestro, mapa cortical, pacientes virtuales, diferenciales y glosario.">
 <meta property="og:title" content="Consultorio de Afasias · @medicinaconfeli">
 <meta property="og:description" content="Afasias interactivo: algoritmo fluencia-comprensión-repetición, cuadro maestro, mapa cortical, pacientes virtuales, diferenciales y glosario.">
-<meta name="theme-color" content="#17222B">
+<meta name="theme-color" content="#232d49">
 <meta name="author" content="@medicinaconfeli">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Prompt:wght@300;400;500;600;700&display=swap">
 <style>
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;padding:0}
@@ -20,8 +20,8 @@ img{max-width:100%}
 /* Layout: sticky header with tabs; each view is a single column of study blocks, consultorio is a two-pane workbench */
 :root{
   color-scheme:light;
-  --paper:#F3F5F2; --surface:#FFFFFF; --sunk:#E8ECE8; --ink:#17222B; --muted:#56646C; --line:#D3D9D5;
-  --accent:#D24E33; --accent-soft:#FBE4DD; --accent-ink:#FFFFFF;
+  --paper:#f8f6f2; --surface:#ffffff; --sunk:#eef2f8; --ink:#232d49; --muted:#5d6680; --line:#e3e7ef;
+  --accent:#d01c24; --accent-soft:#fdecec; --accent-ink:#FFFFFF;
   --teal:#1C6C75; --teal-soft:#DDEDEE;
   --amber:#B57A12; --amber-soft:#F6EAD0;
   --violet:#6E519B; --violet-soft:#ECE5F5;
@@ -29,22 +29,22 @@ img{max-width:100%}
   --ok:#23704F; --ok-soft:#DCEFE4; --bad:#B0281F; --bad-soft:#F8DEDB;
   --aca:#9CC3D9; --acm:#F2C9A8; --acp:#C9C0E6;
   --brain:#EDE3DA; --brain-line:#8C7A6B;
-  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
-  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --f-display:Fraunces, Georgia, serif;
+  --f-body:Prompt, system-ui, sans-serif;
+  --f-mono:Prompt, system-ui, sans-serif;
   --r:10px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --paper:#0F1519; --surface:#172027; --sunk:#1E2A31; --ink:#E6ECEA; --muted:#9AA8AE; --line:#2B3840;
-  --accent:#F07A5E; --accent-soft:#3A2420; --accent-ink:#1A0F0C;
+  --paper:#12151f; --surface:#181c2a; --sunk:#1c2133; --ink:#e8ebf4; --muted:#a3acc4; --line:#2b3248;
+  --accent:#ff5a60; --accent-soft:#3a1c22; --accent-ink:#1A0F0C;
   --teal:#62B6BE; --teal-soft:#16302F; --amber:#E0A94A; --amber-soft:#33281A;
   --violet:#A98BD6; --violet-soft:#2A2238; --slate:#9DB0BE; --slate-soft:#22303A;
   --ok:#5FC495; --ok-soft:#14302A; --bad:#F2837A; --bad-soft:#3A1E1C;
   --aca:#2E5468; --acm:#5E4532; --acp:#43395F; --brain:#2A2A2C; --brain-line:#8F8478;
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --paper:#0F1519; --surface:#172027; --sunk:#1E2A31; --ink:#E6ECEA; --muted:#9AA8AE; --line:#2B3840;
-  --accent:#F07A5E; --accent-soft:#3A2420; --accent-ink:#1A0F0C;
+  --paper:#12151f; --surface:#181c2a; --sunk:#1c2133; --ink:#e8ebf4; --muted:#a3acc4; --line:#2b3248;
+  --accent:#ff5a60; --accent-soft:#3a1c22; --accent-ink:#1A0F0C;
   --teal:#62B6BE; --teal-soft:#16302F; --amber:#E0A94A; --amber-soft:#33281A;
   --violet:#A98BD6; --violet-soft:#2A2238; --slate:#9DB0BE; --slate-soft:#22303A;
   --ok:#5FC495; --ok-soft:#14302A; --bad:#F2837A; --bad-soft:#3A1E1C;
@@ -101,7 +101,7 @@ footer.foot a{color:var(--teal)}
 
 /* triad chips */
 .trio{display:inline-flex;gap:3px;font-family:var(--f-mono);font-size:.78rem}
-.trio span{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 5px;border-radius:5px;font-weight:500}
+.trio span{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:22px;padding:0 5px;border-radius:8px;font-weight:500}
 .y{background:var(--ok-soft);color:var(--ok)}
 .n{background:var(--bad-soft);color:var(--bad)}
 
@@ -138,12 +138,12 @@ footer.foot a{color:var(--teal)}
 .root small{color:var(--paper);opacity:.75}
 .stem{width:2px;height:18px;background:var(--line)}
 .branches{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;position:relative;padding-top:18px}
-.branches::before{content:"";position:absolute;top:0;left:25%;right:25%;height:18px;border:2px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.branches::before{content:"";position:absolute;top:0;left:25%;right:25%;height:18px;border:2px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0}
 .br{display:flex;flex-direction:column;align-items:center;min-width:0}
 .sub{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;position:relative;padding-top:16px}
 .sub::before{content:"";position:absolute;top:0;left:25%;right:25%;height:16px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
 .leaves{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;position:relative;padding-top:14px}
-.leaves::before{content:"";position:absolute;top:0;left:25%;right:25%;height:14px;border:2px solid var(--line);border-bottom:0;border-radius:6px 6px 0 0}
+.leaves::before{content:"";position:absolute;top:0;left:25%;right:25%;height:14px;border:2px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0}
 .edge{font-family:var(--f-mono);font-size:.7rem;color:var(--muted);text-align:center;margin-top:4px}
 .leaf{appearance:none;cursor:pointer;border-radius:8px;padding:8px 6px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center;background:var(--surface);min-width:0;width:100%}
 .leaf .ln{font-family:var(--f-display);font-weight:700;font-size:.88rem;line-height:1.1}
@@ -193,7 +193,7 @@ table.master{border-collapse:separate;border-spacing:0;font-size:.86rem;min-widt
 .master .an{font-family:var(--f-display);font-weight:700;font-size:.95rem;white-space:nowrap}
 .master .grp td{background:var(--sunk);font-family:var(--f-mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:6px 10px}
 .master .grp td:first-child{background:var(--sunk)}
-.mk{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:5px;font-size:.78rem;font-weight:500;white-space:nowrap}
+.mk{display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border-radius:8px;font-size:.78rem;font-weight:500;white-space:nowrap}
 .master td.key{font-size:.82rem;color:var(--ink)}
 .master td.key em{color:var(--accent);font-style:normal;font-weight:600}
 

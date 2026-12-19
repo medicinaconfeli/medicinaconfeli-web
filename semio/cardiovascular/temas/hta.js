@@ -16,38 +16,38 @@ CONTENT["hta"]=()=>`
 <div class="bx"><h5>Por qué importa</h5><ul><li>Principal <b>causa de muerte en el mundo</b> y principal factor de riesgo cardiovascular.</li><li>Multifactorial y <b>controlable</b>.</li><li>La relación entre PA y riesgo es <b>positiva, lineal y continua</b>: no hay umbral seguro. Por eso el corte de normal bajó a &lt;130/80.</li><li>Complicaciones mayores: infartos, ACV y crisis renales.</li></ul></div>
 <figure class="fig"><svg viewBox="0 0 440 250" role="img" aria-label="De qué depende la presión arterial"><title>Determinantes de la PA · @medicinaconfeli</title>
 <rect x="128" y="10" width="184" height="36" rx="10" fill="#fdeaea" stroke="#d01c24" stroke-width="2.5"/>
-<text x="220" y="33" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#d01c24">PRESIÓN ARTERIAL</text>
+<text x="220" y="33" text-anchor="middle" font-family="Prompt,sans-serif" font-size="14" font-weight="700" fill="#d01c24">PRESIÓN ARTERIAL</text>
 <line x1="220" y1="46" x2="220" y2="60" stroke="#6e7788" stroke-width="2"/>
 <line x1="110" y1="60" x2="330" y2="60" stroke="#6e7788" stroke-width="2"/>
 <line x1="110" y1="60" x2="110" y2="74" stroke="#6e7788" stroke-width="2"/><line x1="330" y1="60" x2="330" y2="74" stroke="#6e7788" stroke-width="2"/>
 <rect x="36" y="74" width="148" height="32" rx="9" fill="#fff" stroke="#2a5ca8" stroke-width="2.5"/>
-<text x="110" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="#2a5ca8">Volumen minuto</text>
+<text x="110" y="95" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.6" font-weight="700" fill="#2a5ca8">Volumen minuto</text>
 <rect x="256" y="74" width="150" height="32" rx="9" fill="#fff" stroke="#b2560d" stroke-width="2.5"/>
-<text x="331" y="95" text-anchor="middle" font-family="Inter,sans-serif" font-size="13.5" font-weight="700" fill="#b2560d">Resist. periférica</text>
-<text x="220" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" font-weight="700" fill="#6e7788">×</text>
+<text x="331" y="95" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.6" font-weight="700" fill="#b2560d">Resist. periférica</text>
+<text x="220" y="96" text-anchor="middle" font-family="Prompt,sans-serif" font-size="15.8" font-weight="700" fill="#6e7788">×</text>
 <line x1="110" y1="106" x2="110" y2="118" stroke="#6e7788" stroke-width="2"/>
 <line x1="52" y1="118" x2="168" y2="118" stroke="#6e7788" stroke-width="2"/>
 <line x1="52" y1="118" x2="52" y2="130" stroke="#6e7788" stroke-width="2"/><line x1="168" y1="118" x2="168" y2="130" stroke="#6e7788" stroke-width="2"/>
 <rect x="10" y="130" width="84" height="30" rx="8" fill="#eef2f8" stroke="#8a93a8" stroke-width="2"/>
-<text x="52" y="149" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#232d49">Frecuencia</text>
+<text x="52" y="149" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="600" fill="#232d49">Frecuencia</text>
 <rect x="124" y="130" width="92" height="30" rx="8" fill="#eef2f8" stroke="#8a93a8" stroke-width="2"/>
-<text x="170" y="149" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="600" fill="#232d49">Vol. sistólico</text>
+<text x="170" y="149" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="600" fill="#232d49">Vol. sistólico</text>
 <line x1="170" y1="160" x2="170" y2="172" stroke="#6e7788" stroke-width="2"/>
 <line x1="124" y1="172" x2="222" y2="172" stroke="#6e7788" stroke-width="2"/>
 <line x1="124" y1="172" x2="124" y2="184" stroke="#6e7788" stroke-width="2"/><line x1="222" y1="172" x2="222" y2="184" stroke="#6e7788" stroke-width="2"/>
 <rect x="82" y="184" width="86" height="28" rx="8" fill="#f7f9fc" stroke="#aab2c0" stroke-width="1.8"/>
-<text x="125" y="202" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#3c4455">Contractilidad</text>
+<text x="125" y="202" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" fill="#3c4455">Contractilidad</text>
 <rect x="180" y="184" width="86" height="28" rx="8" fill="#f7f9fc" stroke="#aab2c0" stroke-width="1.8"/>
-<text x="223" y="202" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#3c4455">Retorno venoso</text>
+<text x="223" y="202" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" fill="#3c4455">Retorno venoso</text>
 <line x1="223" y1="212" x2="223" y2="222" stroke="#6e7788" stroke-width="2"/>
-<text x="223" y="238" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#5d6680">volemia + tono venoso</text>
+<text x="223" y="238" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" fill="#5d6680">volemia + tono venoso</text>
 </svg><figcaption>Cada causa de HTA entra por uno de estos casilleros.</figcaption></figure>
 </div>
 <div class="bx key" style="margin-top:12px"><p><b>Razonamiento para el oral:</b> más volemia (Conn, enfermedad renal crónica, Cushing) sube el retorno venoso. Más catecolaminas (feocromocitoma) suben frecuencia, contractilidad y resistencia. Más vasoconstricción o rigidez (SRAA, envejecimiento) sube la resistencia periférica.</p></div>
 
 <h4>Clasificación en consultorio (≥16 años)</h4>
 <figure class="fig"><svg viewBox="0 0 620 160" role="img" aria-label="Categorías de presión arterial"><title>Clasificación de la PA · @medicinaconfeli</title>
-<g font-family="Inter,sans-serif">
+<g font-family="Prompt,sans-serif">
 <rect x="30" y="40" width="150" height="34" rx="7" fill="#e7f5ee" stroke="#1f7a4d" stroke-width="2"/>
 <text x="105" y="62" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f7a4d">Normal</text>
 <text x="105" y="92" text-anchor="middle" font-size="13" fill="#3c4455">&lt;130 / &lt;80</text>
@@ -137,7 +137,7 @@ CONTENT["hta"]=()=>`
 <section class="sec"><h3><span class="num">5</span>Fenotipos y crisis</h3>
 <h4>Guardapolvo blanco y HTA oculta</h4>
 <figure class="fig"><svg viewBox="0 0 560 230" role="img" aria-label="Matriz de fenotipos de presión arterial"><title>Fenotipos de PA · @medicinaconfeli</title>
-<g font-family="Inter,sans-serif">
+<g font-family="Prompt,sans-serif">
 <text x="200" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#59606f">PA AMBULATORIA NORMAL</text>
 <text x="420" y="22" text-anchor="middle" font-size="12.5" font-weight="700" fill="#59606f">PA AMBULATORIA ALTA</text>
 <text x="14" y="86" font-size="12.5" font-weight="700" fill="#59606f">CONSULTORIO</text><text x="14" y="102" font-size="12.5" font-weight="700" fill="#59606f">ALTA</text>
@@ -179,9 +179,9 @@ CONTENT["hta"]=()=>`
 <p class="src">MDPA: al menos 4 días, ideal 7. Dos tomas a la mañana, antes del desayuno y de la medicación y con la vejiga vacía, y dos antes de la cena, con 1 a 2 min entre ellas. Se descarta el primer día.</p>
 <h4>Ritmo circadiano en el MAPA</h4>
 <figure class="fig"><svg viewBox="0 0 580 230" role="img" aria-label="Patrones de descenso nocturno de la presión"><title>Patrones dipper · @medicinaconfeli</title>
-<g font-family="Inter,sans-serif">
+<g font-family="Prompt,sans-serif">
 <rect x="250" y="30" width="200" height="150" fill="#eef2f8"/>
-<text x="350" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#8a93a8">NOCHE</text>
+<text x="350" y="48" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5d6680">NOCHE</text>
 <line x1="60" y1="180" x2="560" y2="180" stroke="#aab2c0" stroke-width="2"/>
 <line x1="60" y1="30" x2="60" y2="180" stroke="#aab2c0" stroke-width="2"/>
 <text x="30" y="46" font-size="11.5" fill="#5d6680">alta</text><text x="24" y="176" font-size="11.5" fill="#5d6680">baja</text>

@@ -61,8 +61,8 @@ CONTENT["pleurales"]=()=>`
 
 <section class="sec"><h3><span class="num">4</span>Examen físico: los dos cuadros</h3>
 <figure class="fig"><svg viewBox="0 0 640 300" role="img" aria-label="Corte de tórax: derrame pleural a la izquierda y neumotórax a la derecha"><title>Derrame vs. neumotórax · @medicinaconfeli</title>
-<text x="160" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#2a5ca8">DERRAME · líquido</text>
-<text x="480" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#d01c24">NEUMOTÓRAX · aire</text>
+<text x="160" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="14" font-weight="700" fill="#2a5ca8">DERRAME · líquido</text>
+<text x="480" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="14" font-weight="700" fill="#d01c24">NEUMOTÓRAX · aire</text>
 <g transform="translate(0,10)">
 <rect x="42" y="36" width="236" height="214" rx="26" fill="#fff" stroke="#6e7788" stroke-width="3"/>
 <path d="M150,46 L176,46 L178,214 C168,226 152,226 142,214 Z" fill="#e3e7ef" stroke="#6e7788" stroke-width="2.4"/>
@@ -72,8 +72,8 @@ CONTENT["pleurales"]=()=>`
 <path d="M196,210 L264,210 L264,238 L196,238 Z" fill="#2a5ca8" opacity=".3"/>
 <path d="M196,210 C214,186 240,172 264,168" fill="none" stroke="#2a5ca8" stroke-width="3.4" stroke-dasharray="7 5"/>
 <rect x="196" y="196" width="68" height="46" fill="#2a5ca8" opacity=".32"/>
-<text x="230" y="226" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1b3f73">líquido</text>
-<text x="230" y="162" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1b3f73">Damoiseau</text>
+<text x="230" y="226" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#1b3f73">líquido</text>
+<text x="230" y="162" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1b3f73">Damoiseau</text>
 </g>
 <g transform="translate(320,10)">
 <rect x="42" y="36" width="236" height="214" rx="26" fill="#fff" stroke="#6e7788" stroke-width="3"/>
@@ -81,8 +81,8 @@ CONTENT["pleurales"]=()=>`
 <path d="M60,50 C50,86 52,150 68,196 L132,196 C136,146 132,86 124,50 Z" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.4"/>
 <rect x="188" y="44" width="84" height="202" rx="18" fill="#fdeaea" stroke="#d01c24" stroke-width="2.4" stroke-dasharray="6 5"/>
 <path d="M214,74 C204,96 206,124 216,142 L244,142 C248,116 244,92 240,74 Z" fill="#f4f6fa" stroke="#d01c24" stroke-width="2.6"/>
-<text x="230" y="178" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">aire</text>
-<text x="230" y="196" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#d01c24">colapsado</text>
+<text x="230" y="178" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">aire</text>
+<text x="230" y="196" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#d01c24">colapsado</text>
 </g>
 </svg><figcaption>El líquido se acumula abajo y dibuja la curva de Damoiseau; el aire ocupa la periferia y colapsa el pulmón hacia el hilio.</figcaption></figure>
 
@@ -97,7 +97,7 @@ CONTENT["pleurales"]=()=>`
 <li><b>Palpación</b>: menos expansión de vértices y bases; <b>VV abolidas</b>.</li>
 <li><b>Percusión</b>: <b>hipersonoridad o timpanismo</b>.</li>
 <li><b>Auscultación</b>: silencio auscultatorio. <b>Soplo anfórico</b> y anforofonía si la cavidad es grande.</li></ul>
-<div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:#fff;border:1.6px solid var(--red)">
+<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1.6px solid var(--red)">
 <b style="color:var(--red)">Tríada de Gailliard</b><ol style="margin:6px 0 0;padding-left:18px"><li>VV abolidas</li><li>Timpanismo</li><li>Silencio auscultatorio</li></ol></div></div>
 </div>
 </section>

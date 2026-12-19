@@ -14,25 +14,25 @@ CONTENT["obstruccion"]=()=>`
 <div class="g2" style="margin-top:12px">
 <figure class="fig"><svg viewBox="0 0 380 210" role="img" aria-label="Los tres espacios de líquido"><title>Los tres espacios · @medicinaconfeli</title>
 <rect x="16" y="30" width="108" height="150" rx="14" fill="#e7f0fb" stroke="#2a5ca8" stroke-width="2.5"/>
-<text x="70" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#2a5ca8">1.º intravascular</text>
-<text x="70" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#2a5ca8">plasma</text>
+<text x="70" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#2a5ca8">1.º intravascular</text>
+<text x="70" y="106" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#2a5ca8">plasma</text>
 <rect x="136" y="30" width="108" height="150" rx="14" fill="#e7f5ee" stroke="#1f7a4d" stroke-width="2.5"/>
-<text x="190" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1f7a4d">2.º intersticial</text>
-<text x="190" y="100" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1f7a4d">entre</text>
-<text x="190" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1f7a4d">las células</text>
+<text x="190" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#1f7a4d">2.º intersticial</text>
+<text x="190" y="100" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#1f7a4d">entre</text>
+<text x="190" y="118" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#1f7a4d">las células</text>
 <rect x="256" y="30" width="108" height="150" rx="14" fill="#fdeaea" stroke="#d01c24" stroke-width="3"/>
-<text x="310" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">3.º secuestrado</text>
-<text x="310" y="94" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#d01c24">luz del asa</text>
-<text x="310" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#d01c24">pared edematosa</text>
-<text x="310" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#d01c24">peritoneo</text>
+<text x="310" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">3.º secuestrado</text>
+<text x="310" y="94" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#d01c24">luz del asa</text>
+<text x="310" y="112" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#d01c24">pared edematosa</text>
+<text x="310" y="130" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#d01c24">peritoneo</text>
 <g stroke="#6e7788" stroke-width="2.5"><line x1="124" y1="90" x2="136" y2="90"/><line x1="124" y1="120" x2="136" y2="120"/></g>
 <polygon points="136,90 126,86 126,94" fill="#6e7788"/><polygon points="124,120 134,116 134,124" fill="#6e7788"/>
-<text x="130" y="152" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#5d6680">libre</text>
+<text x="130" y="152" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.3" fill="#5d6680">libre</text>
 <g stroke="#d01c24" stroke-width="3"><line x1="244" y1="105" x2="256" y2="105"/></g>
 <polygon points="256,105 246,100 246,110" fill="#d01c24"/>
 <g stroke="#d01c24" stroke-width="3.5" stroke-linecap="round"><line x1="244" y1="134" x2="256" y2="146"/><line x1="256" y1="134" x2="244" y2="146"/></g>
-<text x="250" y="170" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" font-weight="700" fill="#d01c24">no vuelve</text>
-<text x="190" y="200" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#5d6680">El líquido intracelular va aparte: no entra en esta numeración.</text>
+<text x="250" y="170" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.3" font-weight="700" fill="#d01c24">no vuelve</text>
+<text x="190" y="200" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#5d6680">El líquido intracelular va aparte: no entra en esta numeración.</text>
 </svg><figcaption>Para la volemia, el tercer espacio es como si se hubiera perdido.</figcaption></figure>
 <div class="flow">
 <div class="fs"><b>1.</b> Se acumula en la luz: gases y 6 a 8 L/día de secreciones que ya no se reabsorben</div><div class="ar">↓</div>
@@ -80,7 +80,7 @@ CONTENT["obstruccion"]=()=>`
 <div class="g2">
 <figure class="fig"><svg viewBox="0 0 300 200" role="img" aria-label="Asas de intestino delgado en pila de monedas"><title>Pila de monedas · @medicinaconfeli</title>
 <rect width="300" height="200" fill="#1b1f26"/>
-<text x="150" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">DELGADO · central</text>
+<text x="150" y="24" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#fff">DELGADO · central</text>
 <g>
 <rect x="66" y="46" width="168" height="38" rx="10" fill="#6c7585"/>
 <rect x="66" y="65" width="168" height="19" fill="#c9d1dc"/>
@@ -93,21 +93,21 @@ CONTENT["obstruccion"]=()=>`
 <line x1="92" y1="46" x2="92" y2="84"/><line x1="124" y1="46" x2="124" y2="84"/><line x1="156" y1="46" x2="156" y2="84"/><line x1="188" y1="46" x2="188" y2="84"/>
 <line x1="92" y1="96" x2="92" y2="134"/><line x1="124" y1="96" x2="124" y2="134"/><line x1="156" y1="96" x2="156" y2="134"/><line x1="188" y1="96" x2="188" y2="134"/>
 <line x1="92" y1="146" x2="92" y2="184"/><line x1="124" y1="146" x2="124" y2="184"/><line x1="156" y1="146" x2="156" y2="184"/><line x1="188" y1="146" x2="188" y2="184"/></g>
-<text x="248" y="70" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#ffd36b">gas</text>
-<text x="246" y="80" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#ffd36b">↑</text>
-<text x="246" y="124" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#7fd1ff">líquido</text>
+<text x="248" y="70" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#ffd36b">gas</text>
+<text x="246" y="80" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#ffd36b">↑</text>
+<text x="246" y="124" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#7fd1ff">líquido</text>
 </svg><figcaption><b>Pila de monedas.</b> Las válvulas conniventes de Kerkring <b>cruzan toda la luz</b>, de pared a pared. Niveles hidroaéreos centroabdominales.</figcaption></figure>
 <figure class="fig"><svg viewBox="0 0 300 200" role="img" aria-label="Marco colónico con haustras"><title>Haustras · @medicinaconfeli</title>
 <rect width="300" height="200" fill="#1b1f26"/>
-<text x="150" y="24" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#fff">COLON · periférico</text>
+<text x="150" y="24" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#fff">COLON · periférico</text>
 <path d="M58,180 L58,70 C58,52 72,42 90,42 L210,42 C228,42 242,52 242,70 L242,180" fill="none" stroke="#6c7585" stroke-width="30" stroke-linecap="round"/>
 <path d="M58,180 L58,70 C58,52 72,42 90,42 L210,42 C228,42 242,52 242,70 L242,180" fill="none" stroke="#aeb7c4" stroke-width="16" stroke-linecap="round"/>
 <g stroke="#f0f3f7" stroke-width="2.4" stroke-linecap="round">
 <line x1="46" y1="92" x2="58" y2="92"/><line x1="46" y1="124" x2="58" y2="124"/><line x1="46" y1="156" x2="58" y2="156"/>
 <line x1="242" y1="92" x2="254" y2="92"/><line x1="242" y1="124" x2="254" y2="124"/><line x1="242" y1="156" x2="254" y2="156"/>
 <line x1="108" y1="30" x2="108" y2="42"/><line x1="150" y1="30" x2="150" y2="42"/><line x1="192" y1="30" x2="192" y2="42"/></g>
-<text x="150" y="124" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#ffd36b">haustras</text>
-<text x="150" y="144" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#c9d1dc">no cruzan toda la luz</text>
+<text x="150" y="124" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#ffd36b">haustras</text>
+<text x="150" y="144" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#c9d1dc">no cruzan toda la luz</text>
 </svg><figcaption><b>Marco colónico.</b> Distensión periférica con haustras incompletas y niveles hidroaéreos periféricos.</figcaption></figure>
 </div>
 <div class="g2" style="margin-top:12px">

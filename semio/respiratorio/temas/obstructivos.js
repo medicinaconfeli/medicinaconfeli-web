@@ -7,16 +7,16 @@ CONTENT["obstructivos"]=()=>`
 <figure class="fig"><svg viewBox="0 0 660 330" role="img" aria-label="Esquema de la vía aérea: obstrucción alta extratorácica que afecta la inspiración y obstrucción baja intratorácica que afecta la espiración"><title>Obstrucción alta vs. baja · @medicinaconfeli</title>
 <rect x="18" y="20" width="306" height="266" rx="18" fill="#eef5fd" stroke="#2a5ca8" stroke-width="2.6"/>
 <rect x="336" y="20" width="306" height="266" rx="18" fill="#fdeaea" stroke="#d01c24" stroke-width="2.6"/>
-<text x="171" y="46" text-anchor="middle" font-family="Inter,sans-serif" font-size="14.5" font-weight="700" fill="#2a5ca8">ALTA · extratorácica</text>
-<text x="489" y="46" text-anchor="middle" font-family="Inter,sans-serif" font-size="14.5" font-weight="700" fill="#d01c24">BAJA · intratorácica</text>
+<text x="171" y="46" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13.5" font-weight="700" fill="#2a5ca8">ALTA · extratorácica</text>
+<text x="489" y="46" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13.5" font-weight="700" fill="#d01c24">BAJA · intratorácica</text>
 <g transform="translate(0,6)">
 <path d="M171,58 L171,126" stroke="#6e7788" stroke-width="16" stroke-linecap="round" fill="none"/>
 <path d="M171,126 L140,186 M171,126 L202,186" stroke="#6e7788" stroke-width="11" stroke-linecap="round" fill="none"/>
 <path d="M140,186 L124,226 M140,186 L158,226 M202,186 L186,226 M202,186 L220,226" stroke="#6e7788" stroke-width="7" stroke-linecap="round" fill="none"/>
 <ellipse cx="171" cy="86" rx="22" ry="13" fill="#d01c24" opacity=".85"/>
-<text x="210" y="90" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">laringe/tráquea</text>
+<text x="210" y="90" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">laringe/tráquea</text>
 <path d="M171,282 L171,250" stroke="#2a5ca8" stroke-width="3.4" fill="none" marker-end="url(#au)"/>
-<text x="171" y="312" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#2a5ca8">INSPIRACIÓN</text>
+<text x="171" y="312" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#2a5ca8">INSPIRACIÓN</text>
 </g>
 <g transform="translate(330,6)">
 <path d="M159,58 L159,126" stroke="#6e7788" stroke-width="16" stroke-linecap="round" fill="none"/>
@@ -24,9 +24,9 @@ CONTENT["obstructivos"]=()=>`
 <path d="M128,186 L112,226 M128,186 L146,226 M190,186 L174,226 M190,186 L208,226" stroke="#6e7788" stroke-width="7" stroke-linecap="round" fill="none"/>
 <circle cx="112" cy="222" r="9" fill="#d01c24" opacity=".8"/><circle cx="146" cy="222" r="9" fill="#d01c24" opacity=".8"/>
 <circle cx="174" cy="222" r="9" fill="#d01c24" opacity=".8"/><circle cx="208" cy="222" r="9" fill="#d01c24" opacity=".8"/>
-<text x="159" y="252" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">bronquios y bronquiolos</text>
+<text x="159" y="252" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">bronquios y bronquiolos</text>
 <path d="M159,258 L159,282" stroke="#d01c24" stroke-width="3.4" fill="none" marker-end="url(#ad)"/>
-<text x="159" y="312" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#d01c24">ESPIRACIÓN</text>
+<text x="159" y="312" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#d01c24">ESPIRACIÓN</text>
 </g>
 <defs>
 <marker id="au" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2a5ca8"/></marker>
@@ -38,13 +38,13 @@ CONTENT["obstructivos"]=()=>`
 <div class="bx izq"><h5>Vía aérea alta (VAS)</h5>
 <p>Faringe, laringe o tráquea extratorácica: edema de glotis, cuerpo extraño, tumores, bocio intratorácico, hematomas.</p>
 <p><b>Compromete la INSPIRACIÓN.</b> En la inspiración la presión negativa dentro de la vía aérea tiende a colapsar todavía más el segmento estrechado.</p>
-<div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:#fff;border:1.6px solid var(--bink)">
+<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1.6px solid var(--bink)">
 <b style="color:var(--bink)">Tríada clásica de la VAS</b>
 <ol style="margin:6px 0 0;padding-left:18px"><li><b>Bradipnea inspiratoria</b> (esfuerzo inspiratorio prolongado)</li><li><b>Tiraje</b>: depresión supraesternal, supraclavicular e intercostal</li><li><b>Cornaje y estridor</b>: ruidos inspiratorios agudos, musicales, <b>audibles sin estetoscopio</b></li></ol></div></div>
 <div class="bx der"><h5>Vía aérea baja (VAI)</h5>
 <p>Árbol bronquial intratorácico: asma, EPOC, bronquiectasias.</p>
 <p><b>Compromete la ESPIRACIÓN.</b> La espiración es pasiva: la presión pleural positiva comprime los bronquios, y si el calibre ya está reducido por broncoconstricción, edema de mucosa o hipersecreción, el alvéolo no se vacía.</p>
-<div style="margin-top:10px;padding:10px 12px;border-radius:9px;background:#fff;border:1.6px solid var(--red)">
+<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;border:1.6px solid var(--red)">
 <b style="color:var(--red)">Tríada clásica de la VAI</b>
 <ol style="margin:6px 0 0;padding-left:18px"><li><b>Taquipnea con bradipnea espiratoria</b></li><li><b>Prolongación del tiempo espiratorio</b> y atrapamiento aéreo (↑ volumen residual)</li><li><b>Roncus y sibilancias</b> diseminados en ambos campos</li></ol></div></div>
 </div>

@@ -16,7 +16,7 @@ CONTENT["insuficiencia-cardiaca"]=()=>`
 <figure class="fig"><svg viewBox="0 0 220 180" role="img" aria-label="Corazón que falla"><title>El corazón que falla · @medicinaconfeli</title>
 <path d="M110,166 C52,124 30,98 30,74 C30,52 48,38 69,38 C86,38 101,48 110,64 C119,48 134,38 151,38 C172,38 190,52 190,74 C190,98 168,124 110,166 Z" fill="#fdeaea" stroke="#d01c24" stroke-width="5" stroke-linejoin="round"/>
 <path d="M62,96 L92,96 L102,74 L116,120 L126,96 L158,96" fill="none" stroke="#d01c24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="110" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#d01c24">el corazón falla</text></svg><figcaption>Falla la bomba: se acumula atrás y falta adelante.</figcaption></figure>
+<text x="110" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#d01c24">el corazón falla</text></svg><figcaption>Falla la bomba: se acumula atrás y falta adelante.</figcaption></figure>
 <div class="bx gasto"><h5>Hacia adelante ➡</h5><p>Bajo gasto<br><b>→ HIPOPERFUSIÓN</b></p></div>
 </div>
 
@@ -43,7 +43,7 @@ CONTENT["insuficiencia-cardiaca"]=()=>`
 <figure class="fig"><svg viewBox="0 0 620 150" role="img" aria-label="Escala de fracción de eyección"><title>Corte de FEVI · @medicinaconfeli</title>
 <rect x="40" y="52" width="386" height="30" rx="6" fill="#fdeaea" stroke="#d01c24" stroke-width="2"/>
 <rect x="426" y="52" width="154" height="30" rx="6" fill="#e7f0fb" stroke="#2a5ca8" stroke-width="2"/>
-<g font-family="Inter,sans-serif" font-size="12" fill="#5d6680">
+<g font-family="Prompt,sans-serif" font-size="12" fill="#5d6680">
 <line x1="40" y1="86" x2="580" y2="86" stroke="#b9c0cd" stroke-width="1.5"/>
 <g stroke="#b9c0cd" stroke-width="1.5">
 <line x1="40" y1="86" x2="40" y2="92"/><line x1="117" y1="86" x2="117" y2="92"/><line x1="194" y1="86" x2="194" y2="92"/>
@@ -52,16 +52,16 @@ CONTENT["insuficiencia-cardiaca"]=()=>`
 <text x="40" y="106" text-anchor="middle">0</text><text x="194" y="106" text-anchor="middle">20</text>
 <text x="349" y="106" text-anchor="middle">40</text><text x="426" y="106" text-anchor="middle">50</text>
 <text x="503" y="106" text-anchor="middle">60</text><text x="580" y="106" text-anchor="middle">70 %</text></g>
-<text x="233" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#d01c24">FEr · reducida &lt; 50 %</text>
-<text x="503" y="72" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" font-weight="700" fill="#2a5ca8">FEp · preservada ≥ 50 %</text>
+<text x="233" y="72" text-anchor="middle" font-family="Prompt,sans-serif" font-size="14" font-weight="700" fill="#d01c24">FEr · reducida &lt; 50 %</text>
+<text x="503" y="72" text-anchor="middle" font-family="Prompt,sans-serif" font-size="14" font-weight="700" fill="#2a5ca8">FEp · preservada ≥ 50 %</text>
 <line x1="426" y1="40" x2="426" y2="94" stroke="#1d2433" stroke-width="3"/>
-<text x="426" y="32" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1d2433">único corte</text>
+<text x="426" y="32" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#1d2433">único corte</text>
 <g><rect x="356" y="116" width="63" height="20" rx="5" fill="#f1f3f7" stroke="#b9c0cd" stroke-width="1.5"/>
-<text x="387" y="130" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a93a8">41-49</text>
+<text x="387" y="130" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#5d6680">41-49</text>
 <line x1="356" y1="126" x2="419" y2="126" stroke="#d01c24" stroke-width="2.4"/>
-<text x="348" y="131" text-anchor="end" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#5d6680">eliminada →</text></g>
+<text x="348" y="131" text-anchor="end" font-family="Prompt,sans-serif" font-size="11.2" font-weight="600" fill="#5d6680">eliminada →</text></g>
 <g><line x1="464" y1="44" x2="580" y2="44" stroke="#1f7a4d" stroke-width="2"/>
-<text x="522" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1f7a4d">normal 55-70</text></g></svg><figcaption>Según la clase de la cátedra, la guía ESC 2026 dejó un único corte en 50% y eliminó la categoría levemente reducida.</figcaption></figure>
+<text x="522" y="38" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1f7a4d">normal 55-70</text></g></svg><figcaption>Según la clase de la cátedra, la guía ESC 2026 dejó un único corte en 50% y eliminó la categoría levemente reducida.</figcaption></figure>
 <div class="tblwrap" style="margin-top:12px"><table class="tbl">
 <tr><th>Tipo</th><th>FEVI</th><th>Clave</th></tr>
 <tr><td>FEr · reducida</td><td>&lt; 50% (antes ≤ 40%)</td><td>Falla <b>sistólica</b>: infarto, miocardiopatía dilatada.</td></tr>
@@ -171,19 +171,19 @@ CONTENT["insuficiencia-cardiaca"]=()=>`
 <path d="M150,24 C164,54 164,106 146,134 L106,134 C102,96 104,54 112,24 Z" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.4"/>
 <path d="M78,30 L102,30 L104,120 C96,128 84,128 76,120 Z" fill="#e3e7ef" stroke="#6e7788" stroke-width="2"/>
 <g stroke="#d01c24" stroke-width="4" stroke-linecap="round"><path d="M56,60 L44,38"/><path d="M56,60 L60,34"/><path d="M124,60 L136,38"/><path d="M124,60 L120,34"/></g><g stroke="#aab2c0" stroke-width="1.6"><path d="M56,62 L48,92"/><path d="M124,62 L132,92"/></g>
-<circle cx="16" cy="18" r="12" fill="#d01c24"/><text x="16" y="23" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#fff">1</text></svg><figcaption><b>Redistribución.</b> El flujo va a los vértices: "astas de ciervo". Vasos más anchos y blancos arriba.</figcaption></figure>
+<circle cx="16" cy="18" r="12" fill="#d01c24"/><text x="16" y="23" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#fff">1</text></svg><figcaption><b>Redistribución.</b> El flujo va a los vértices: "astas de ciervo". Vasos más anchos y blancos arriba.</figcaption></figure>
 <figure class="fig"><svg viewBox="0 0 180 150" role="img" aria-label="Líneas B de Kerley en las bases"><title>Líneas B de Kerley en las bases · @medicinaconfeli</title>
 <path d="M30,24 C16,54 16,106 34,134 L74,134 C78,96 76,54 68,24 Z" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.4"/>
 <path d="M150,24 C164,54 164,106 146,134 L106,134 C102,96 104,54 112,24 Z" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.4"/>
 <path d="M78,30 L102,30 L104,120 C96,128 84,128 76,120 Z" fill="#e3e7ef" stroke="#6e7788" stroke-width="2"/>
 <g stroke="#d01c24" stroke-width="3" stroke-linecap="round"><line x1="34" y1="108" x2="52" y2="108"/><line x1="34" y1="118" x2="52" y2="118"/><line x1="36" y1="128" x2="54" y2="128"/><line x1="128" y1="108" x2="146" y2="108"/><line x1="128" y1="118" x2="146" y2="118"/><line x1="126" y1="128" x2="144" y2="128"/></g>
-<circle cx="16" cy="18" r="12" fill="#d01c24"/><text x="16" y="23" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#fff">2</text></svg><figcaption><b>Edema intersticial.</b> Líneas B de Kerley en las bases.</figcaption></figure>
+<circle cx="16" cy="18" r="12" fill="#d01c24"/><text x="16" y="23" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#fff">2</text></svg><figcaption><b>Edema intersticial.</b> Líneas B de Kerley en las bases.</figcaption></figure>
 <figure class="fig"><svg viewBox="0 0 180 150" role="img" aria-label="Edema alveolar en alas de mariposa"><title>Edema alveolar en alas de mariposa · @medicinaconfeli</title>
 <path d="M30,24 C16,54 16,106 34,134 L74,134 C78,96 76,54 68,24 Z" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.4"/>
 <path d="M150,24 C164,54 164,106 146,134 L106,134 C102,96 104,54 112,24 Z" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.4"/>
 <path d="M78,30 L102,30 L104,120 C96,128 84,128 76,120 Z" fill="#e3e7ef" stroke="#6e7788" stroke-width="2"/>
 <ellipse cx="62" cy="76" rx="24" ry="34" fill="#d01c24" opacity=".32"/><ellipse cx="118" cy="76" rx="24" ry="34" fill="#d01c24" opacity=".32"/>
-<circle cx="16" cy="18" r="12" fill="#d01c24"/><text x="16" y="23" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#fff">3</text></svg><figcaption><b>Edema alveolar.</b> "Alas de mariposa" en los hilios.</figcaption></figure>
+<circle cx="16" cy="18" r="12" fill="#d01c24"/><text x="16" y="23" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#fff">3</text></svg><figcaption><b>Edema alveolar.</b> "Alas de mariposa" en los hilios.</figcaption></figure>
 </div>
 <p class="src">Se suma derrame pleural. Presión capilar pulmonar aproximada: 13-18 mmHg en el primer paso, 18-25 en el segundo, más de 25 en el tercero.</p>
 

@@ -6,17 +6,17 @@ CONTENT["hemorragia"]=()=>`
 <div class="g2">
 <figure class="fig"><svg viewBox="0 0 300 300" role="img" aria-label="División alta y baja por el ángulo de Treitz"><title>Ángulo de Treitz · @medicinaconfeli</title>
 <rect x="18" y="14" width="264" height="126" rx="14" fill="#fdeaea" stroke="#d01c24" stroke-width="2.5"/>
-<text x="150" y="38" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#d01c24">HDA · 90%</text>
-<text x="150" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#a0141b">por encima de Treitz</text>
-<text x="150" y="86" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#232d49">Esófago · Estómago · Duodeno</text>
-<text x="150" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#a0141b">Hematemesis y melena</text>
+<text x="150" y="38" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#d01c24">HDA · 90%</text>
+<text x="150" y="60" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" fill="#a0141b">por encima de Treitz</text>
+<text x="150" y="86" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#232d49">Esófago · Estómago · Duodeno</text>
+<text x="150" y="112" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#a0141b">Hematemesis y melena</text>
 <line x1="18" y1="150" x2="282" y2="150" stroke="#232d49" stroke-width="4" stroke-dasharray="10 6"/>
-<text x="150" y="168" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#232d49">ÁNGULO DE TREITZ · 4.ª porción del duodeno</text>
+<text x="150" y="168" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#232d49">ÁNGULO DE TREITZ · 4.ª porción del duodeno</text>
 <rect x="18" y="178" width="264" height="112" rx="14" fill="#eef2f8" stroke="#2a5ca8" stroke-width="2.5"/>
-<text x="150" y="202" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#2a5ca8">HDB · 10%</text>
-<text x="150" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#2a5ca8">por debajo de Treitz</text>
-<text x="150" y="250" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#232d49">Yeyuno · Íleon · Colon · Recto · Ano</text>
-<text x="150" y="276" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#2a5ca8">Hematoquecia y proctorragia</text>
+<text x="150" y="202" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#2a5ca8">HDB · 10%</text>
+<text x="150" y="224" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" fill="#2a5ca8">por debajo de Treitz</text>
+<text x="150" y="250" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#232d49">Yeyuno · Íleon · Colon · Recto · Ano</text>
+<text x="150" y="276" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#2a5ca8">Hematoquecia y proctorragia</text>
 </svg><figcaption>El ángulo de Treitz, en la unión duodeno-yeyunal, es el límite inquebrantable entre alta y baja.</figcaption></figure>
 <div class="bx key"><h5>Cómo se presenta</h5><ul><li><b>Hematemesis</b>: vómito de sangre roja rutilante o en <b>borra de café</b>. <b>Exclusivo de HDA</b>.</li><li><b>Melena</b>: deposición negra, brillante, pegajosa, alquitranada y fétida, por hematina ácida. Necesita <b>50 a 100 mL</b> de sangre y <b>8 horas</b> de tránsito. Habitual de HDA; también en HDB alta con tránsito lento.</li><li><b>Hematoquecia</b>: heces mezcladas o veteadas con sangre roja o caoba. Típica de HDB, y de <b>HDA masiva</b> (más de 1.000 mL) con tránsito acelerado, en el 10 al 15%.</li><li><b>Proctorragia</b>: sangre roja pura por el ano, <b>separada</b> de la materia fecal. Lesiones orificiales y rectosigmoideas.</li><li><b>Anemia ferropénica</b>: pérdida crónica imperceptible, con sangre oculta en materia fecal positiva.</li></ul></div>
 </div>

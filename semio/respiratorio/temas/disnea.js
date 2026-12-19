@@ -6,26 +6,26 @@ CONTENT["disnea"]=()=>`
 <section class="sec"><h3><span class="num">1</span>Por qué se siente: el desacople</h3>
 <figure class="fig"><svg viewBox="0 0 680 260" role="img" aria-label="De los estímulos aferentes al centro respiratorio y de ahí a la percepción consciente en el córtex"><title>Neurofisiopatología de la disnea · @medicinaconfeli</title>
 <rect x="14" y="26" width="200" height="94" rx="14" fill="#fdeaea" stroke="#d01c24" stroke-width="2.4"/>
-<text x="114" y="50" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#d01c24">↑ DEMANDA ventilatoria</text>
-<text x="114" y="70" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">Quimiorrec. centrales (PaCO₂/pH)</text>
-<text x="114" y="87" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">Quimiorrec. periféricos (PaO₂)</text>
-<text x="114" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">Impulsos corticales / estrés</text>
+<text x="114" y="50" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#d01c24">↑ DEMANDA ventilatoria</text>
+<text x="114" y="70" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">Quimiorrec. centrales (PaCO₂/pH)</text>
+<text x="114" y="87" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">Quimiorrec. periféricos (PaO₂)</text>
+<text x="114" y="104" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">Impulsos corticales / estrés</text>
 <rect x="14" y="136" width="200" height="94" rx="14" fill="#eef5fd" stroke="#2a5ca8" stroke-width="2.4"/>
-<text x="114" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#2a5ca8">↑ TRABAJO respiratorio</text>
-<text x="114" y="180" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">↑ resistencia (asma, EPOC)</text>
-<text x="114" y="197" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">↓ compliancia (edema, fibrosis)</text>
-<text x="114" y="214" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">defecto neuromuscular</text>
+<text x="114" y="160" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#2a5ca8">↑ TRABAJO respiratorio</text>
+<text x="114" y="180" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">↑ resistencia (asma, EPOC)</text>
+<text x="114" y="197" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">↓ compliancia (edema, fibrosis)</text>
+<text x="114" y="214" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">defecto neuromuscular</text>
 <path d="M220,73 L268,110 M220,183 L268,146" stroke="#6e7788" stroke-width="2.6" fill="none" marker-end="url(#da)"/>
 <rect x="264" y="86" width="170" height="84" rx="14" fill="#fbf8ef" stroke="#232d49" stroke-width="2.6"/>
-<text x="349" y="112" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700">CENTRO RESPIRATORIO</text>
-<text x="349" y="132" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">Bulbo y protuberancia:</text>
-<text x="349" y="149" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">integra las aferencias</text>
+<text x="349" y="112" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700">CENTRO RESPIRATORIO</text>
+<text x="349" y="132" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">Bulbo y protuberancia:</text>
+<text x="349" y="149" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">integra las aferencias</text>
 <path d="M440,128 L484,128" stroke="#6e7788" stroke-width="2.6" fill="none" marker-end="url(#da)"/>
 <rect x="490" y="80" width="176" height="96" rx="14" fill="#e4f3ea" stroke="#1f7a4d" stroke-width="2.6"/>
-<text x="578" y="106" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#1f7a4d">CÓRTEX SENSORIAL</text>
-<text x="578" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">Percepción consciente de la</text>
-<text x="578" y="145" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">desproporción entre demanda</text>
-<text x="578" y="162" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5">y capacidad ventilatoria</text>
+<text x="578" y="106" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#1f7a4d">CÓRTEX SENSORIAL</text>
+<text x="578" y="128" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">Percepción consciente de la</text>
+<text x="578" y="145" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">desproporción entre demanda</text>
+<text x="578" y="162" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8">y capacidad ventilatoria</text>
 <defs><marker id="da" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7788"/></marker></defs>
 </svg><figcaption>El síntoma nace del desacople longitud-tensión: el centro pide más de lo que la bomba puede dar, y el córtex lo lee como ahogo.</figcaption></figure>
 </section>
