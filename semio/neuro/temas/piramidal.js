@@ -6,23 +6,23 @@ CONTENT["piramidal"]=()=>`
 <div class="g2">
 <figure class="fig"><svg viewBox="0 0 320 430" role="img" aria-label="Trayecto de la vía piramidal"><title>Vía piramidal · @medicinaconfeli</title>
 <path d="M30,86 C30,36 110,14 160,14 C210,14 290,36 290,86 C290,112 262,124 230,126 L90,126 C58,124 30,112 30,86 Z" fill="#eef2f8" stroke="#6e7788" stroke-width="2.5"/>
-<text x="160" y="48" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#232d49">Corteza motora</text>
-<text x="160" y="68" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="#5d6680">homúnculo de Penfield</text>
+<text x="160" y="48" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#232d49">Corteza motora</text>
+<text x="160" y="68" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" fill="#5d6680">homúnculo de Penfield</text>
 <rect x="104" y="140" width="112" height="30" rx="9" fill="#fff" stroke="#2a5ca8" stroke-width="2.5"/>
-<text x="160" y="160" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#2a5ca8">Corona radiada</text>
+<text x="160" y="160" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#2a5ca8">Corona radiada</text>
 <rect x="96" y="182" width="128" height="34" rx="9" fill="#fdeaea" stroke="#d01c24" stroke-width="3"/>
-<text x="160" y="198" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#d01c24">Cápsula interna</text>
-<text x="160" y="211" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#a0141b">fibras muy juntas</text>
+<text x="160" y="198" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#d01c24">Cápsula interna</text>
+<text x="160" y="211" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#a0141b">fibras muy juntas</text>
 <rect x="110" y="228" width="100" height="56" rx="9" fill="#fff" stroke="#6e7788" stroke-width="2.5"/>
-<text x="160" y="250" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#232d49">Tronco</text>
-<text x="160" y="268" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#5d6680">síndromes alternos</text>
+<text x="160" y="250" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#232d49">Tronco</text>
+<text x="160" y="268" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#5d6680">síndromes alternos</text>
 <path d="M140,284 C132,300 188,300 180,284" fill="none" stroke="#d01c24" stroke-width="3.5"/>
-<text x="226" y="300" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">decusación</text>
+<text x="226" y="300" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">decusación</text>
 <rect x="122" y="312" width="76" height="86" rx="12" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.5"/>
-<text x="160" y="340" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#232d49">Médula</text>
-<text x="160" y="358" text-anchor="middle" font-family="Inter,sans-serif" font-size="10.5" fill="#5d6680">asta anterior</text>
+<text x="160" y="340" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#232d49">Médula</text>
+<text x="160" y="358" text-anchor="middle" font-family="Prompt,sans-serif" font-size="9.8" fill="#5d6680">asta anterior</text>
 <circle cx="160" cy="380" r="9" fill="#1f7a4d"/>
-<text x="160" y="418" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1f7a4d">2.ª motoneurona</text>
+<text x="160" y="418" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1f7a4d">2.ª motoneurona</text>
 <g stroke="#232d49" stroke-width="3" fill="none"><line x1="160" y1="126" x2="160" y2="140"/><line x1="160" y1="170" x2="160" y2="182"/><line x1="160" y1="216" x2="160" y2="228"/><line x1="160" y1="300" x2="160" y2="312"/></g>
 </svg><figcaption>En la cápsula interna las fibras van muy juntas: una lesión chiquita da una hemiplejía completa.</figcaption></figure>
 <div>
@@ -43,16 +43,16 @@ CONTENT["piramidal"]=()=>`
 <circle cx="78" cy="34" r="17" fill="#fff" stroke="#232d49" stroke-width="3"/>
 <line x1="78" y1="51" x2="78" y2="124" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <path d="M78,66 C62,74 56,92 60,106 C64,116 74,118 80,112" fill="none" stroke="#d01c24" stroke-width="5" stroke-linecap="round"/>
-<text x="20" y="88" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#d01c24">flexión</text>
+<text x="20" y="88" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#d01c24">flexión</text>
 <line x1="78" y1="70" x2="100" y2="110" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <line x1="78" y1="124" x2="68" y2="186" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <line x1="68" y1="186" x2="56" y2="196" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <path d="M78,124 C96,146 112,170 122,186" fill="none" stroke="#d01c24" stroke-width="5" stroke-linecap="round"/>
 <path d="M122,186 L138,194" stroke="#d01c24" stroke-width="5" stroke-linecap="round"/>
-<text x="150" y="150" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#d01c24">extensión rígida</text>
+<text x="150" y="150" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#d01c24">extensión rígida</text>
 <path d="M126,200 C162,214 206,210 238,190" fill="none" stroke="#b58900" stroke-width="3.5" stroke-dasharray="7 5"/>
 <polygon points="238,190 226,194 232,200" fill="#b58900"/>
-<text x="178" y="186" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a6a00">semicírculo</text>
+<text x="178" y="186" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#8a6a00">semicírculo</text>
 <line x1="20" y1="206" x2="286" y2="206" stroke="#aab2c0" stroke-width="2.5"/>
 </svg><figcaption>Miembro superior flexionado y miembro inferior extendido: la pierna dibuja un semicírculo para no arrastrar la punta.</figcaption></figure>
 <div class="bx"><h5>Lo que hay que decir</h5><ul><li>La espasticidad toma los <b>flexores en el miembro superior</b> y los <b>extensores en el inferior</b>.</li><li><b>Actitud:</b> brazo en aducción, codo, muñeca y dedos flexionados, pulgar aprisionado. Pierna rígida, extendida, en rotación interna, con pie equinovaro.</li><li><b>Marcha en segador</b>, también llamada en guadaña, de Todd o helicoidal: no puede flexionar la rodilla, eleva la cadera y describe un semicírculo.</li></ul></div>

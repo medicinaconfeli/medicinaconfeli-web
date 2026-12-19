@@ -6,22 +6,22 @@ CONTENT["diarrea"]=()=>`
 <div class="g2">
 <figure class="fig"><svg viewBox="0 0 320 290" role="img" aria-label="Balance hídrico del tubo digestivo"><title>Balance hídrico digestivo · @medicinaconfeli</title>
 <rect x="40" y="14" width="240" height="46" rx="12" fill="#eef2f8" stroke="#2a5ca8" stroke-width="2.5"/>
-<text x="160" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#2a5ca8">Entran ~10 L/día</text>
-<text x="160" y="51" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#5d6680">2 L de ingesta + 8 L de secreciones</text>
+<text x="160" y="34" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#2a5ca8">Entran ~10 L/día</text>
+<text x="160" y="51" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#5d6680">2 L de ingesta + 8 L de secreciones</text>
 <line x1="160" y1="60" x2="160" y2="84" stroke="#232d49" stroke-width="3"/>
 <polygon points="160,92 153,80 167,80" fill="#232d49"/>
 <rect x="40" y="96" width="240" height="56" rx="12" fill="#eaf5ee" stroke="#1f7a4d" stroke-width="2.5"/>
-<text x="160" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#1f7a4d">Intestino delgado: 8 a 9 L</text>
-<text x="160" y="137" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#3a6b52">Na⁺, Cl⁻ y acoplamiento con glucosa</text>
+<text x="160" y="118" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#1f7a4d">Intestino delgado: 8 a 9 L</text>
+<text x="160" y="137" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#3a6b52">Na⁺, Cl⁻ y acoplamiento con glucosa</text>
 <line x1="160" y1="152" x2="160" y2="172" stroke="#232d49" stroke-width="3"/>
 <polygon points="160,180 153,168 167,168" fill="#232d49"/>
 <rect x="40" y="184" width="240" height="52" rx="12" fill="#fdf1e0" stroke="#b58900" stroke-width="2.5"/>
-<text x="160" y="206" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#8a6a00">Colon: 800 a 850 mL</text>
-<text x="160" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="#8a6a00">colon derecho y distal</text>
+<text x="160" y="206" text-anchor="middle" font-family="Prompt,sans-serif" font-size="12.1" font-weight="700" fill="#8a6a00">Colon: 800 a 850 mL</text>
+<text x="160" y="224" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" fill="#8a6a00">colon derecho y distal</text>
 <line x1="160" y1="236" x2="160" y2="252" stroke="#232d49" stroke-width="3"/>
 <polygon points="160,260 153,248 167,248" fill="#232d49"/>
 <rect x="76" y="262" width="168" height="26" rx="9" fill="#fdeaea" stroke="#d01c24" stroke-width="2.5"/>
-<text x="160" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">Materia fecal: 100 a 150 mL</text>
+<text x="160" y="280" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">Materia fecal: 100 a 150 mL</text>
 </svg><figcaption>De 10 litros que entran salen 150 mL. Un pequeño desbalance entre secreción y absorción ya se traduce en diarrea.</figcaption></figure>
 <div>
 <div class="bx key"><h5>Las tres fallas</h5><ol style="margin:0;padding-left:20px;font-size:15px"><li>La mucosa <b>no puede reabsorber solutos</b> osmóticamente activos.</li><li>Se <b>inhibe el transporte activo</b> de electrolitos en la pared.</li><li>Hay <b>hipersecreción activa</b> de agua y electrolitos, gatillada por enterotoxinas o mediadores inflamatorios.</li></ol></div>

@@ -7,15 +7,15 @@ CONTENT["cerebeloso"]=()=>`
 <figure class="fig"><svg viewBox="0 0 330 260" role="img" aria-label="Módulos filogenéticos del cerebelo"><title>Arqui, paleo y neocerebelo · @medicinaconfeli</title>
 <path d="M30,120 C30,66 86,36 165,36 C244,36 300,66 300,120 C300,176 250,210 165,210 C80,210 30,176 30,120 Z" fill="#f4f6fa" stroke="#6e7788" stroke-width="2.5"/>
 <rect x="143" y="40" width="44" height="166" rx="16" fill="#fdf1e0" stroke="#b58900" stroke-width="3"/>
-<text x="165" y="128" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a6a00" transform="rotate(-90 165 128)">VERMIS</text>
-<text x="86" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#2a5ca8">Hemisferio</text>
-<text x="86" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#2a5ca8">neocerebelo</text>
-<text x="244" y="118" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#2a5ca8">Hemisferio</text>
-<text x="244" y="136" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#2a5ca8">neocerebelo</text>
+<text x="165" y="128" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#8a6a00" transform="rotate(-90 165 128)">VERMIS</text>
+<text x="86" y="118" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#2a5ca8">Hemisferio</text>
+<text x="86" y="136" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" fill="#2a5ca8">neocerebelo</text>
+<text x="244" y="118" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#2a5ca8">Hemisferio</text>
+<text x="244" y="136" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" fill="#2a5ca8">neocerebelo</text>
 <ellipse cx="165" cy="226" rx="54" ry="20" fill="#eaf5ee" stroke="#1f7a4d" stroke-width="3"/>
-<text x="165" y="231" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1f7a4d">flóculo-nódulo</text>
-<text x="165" y="22" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a6a00">línea media = estática</text>
-<text x="38" y="198" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">lateral = cinética</text>
+<text x="165" y="231" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1f7a4d">flóculo-nódulo</text>
+<text x="165" y="22" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#8a6a00">línea media = estática</text>
+<text x="38" y="198" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">lateral = cinética</text>
 </svg><figcaption>Línea media (vermis y flóculo-nódulo): equilibrio y postura. Hemisferios: precisión del movimiento fino.</figcaption></figure>
 <div>
 <div class="bx key"><h5>🔑 Regla de oro: todo es HOMOLATERAL</h5><p>A diferencia de la vía piramidal, las lesiones cerebelosas dan manifestaciones <b>rigurosamente homolaterales</b> a la lesión.</p><p style="margin-top:8px"><b>Por qué:</b> hay <b>doble decusación</b>. La eferencia del dentado cruza en el mesencéfalo (pedúnculo cerebeloso superior) hacia tálamo y núcleo rojo, y la vía descendente corticoespinal o rubroespinal <b>vuelve a cruzar</b> más abajo, de vuelta al lado de origen.</p></div>
@@ -51,10 +51,10 @@ CONTENT["cerebeloso"]=()=>`
 <line x1="112" y1="126" x2="80" y2="194" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <line x1="112" y1="126" x2="150" y2="194" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <line x1="80" y1="202" x2="150" y2="202" stroke="#d01c24" stroke-width="3" stroke-dasharray="5 4"/>
-<text x="115" y="222" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">base ancha</text>
-<text x="196" y="40" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">brazos</text>
-<text x="196" y="56" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">abiertos</text>
-<text x="196" y="126" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a6a00">zigzag</text>
+<text x="115" y="222" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">base ancha</text>
+<text x="196" y="40" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">brazos</text>
+<text x="196" y="56" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">abiertos</text>
+<text x="196" y="126" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#8a6a00">zigzag</text>
 </svg><figcaption>Camina en zigzag, con los brazos abiertos y los pies separados. No puede hacer la marcha en tándem.</figcaption></figure>
 <div>
 <div class="bx"><h5>Astasia y base de sustentación</h5><p>Al ponerse de pie tambalea y oscila. Para no caerse <b>separa los pies de forma exagerada</b>.</p></div>
@@ -67,21 +67,21 @@ CONTENT["cerebeloso"]=()=>`
 <section class="sec"><h3><span class="num">4</span>Trastornos del tono</h3>
 <div class="g2">
 <figure class="fig"><svg viewBox="0 0 320 200" role="img" aria-label="Prueba de Stewart-Holmes"><title>Stewart-Holmes · @medicinaconfeli</title>
-<text x="80" y="20" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#1f7a4d">SANO: frena</text>
-<text x="240" y="20" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">CEREBELOSO: se golpea</text>
+<text x="80" y="20" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#1f7a4d">SANO: frena</text>
+<text x="240" y="20" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">CEREBELOSO: se golpea</text>
 <rect x="40" y="38" width="80" height="112" rx="14" fill="#eaf5ee" stroke="#1f7a4d" stroke-width="2.5"/>
 <circle cx="80" cy="62" r="13" fill="#fff" stroke="#232d49" stroke-width="2.5"/>
 <line x1="80" y1="75" x2="80" y2="126" stroke="#232d49" stroke-width="4.5" stroke-linecap="round"/>
 <path d="M80,88 C58,92 54,110 68,116" fill="none" stroke="#1f7a4d" stroke-width="4.5" stroke-linecap="round"/>
 <path d="M66,128 C74,138 88,138 96,130" fill="none" stroke="#1f7a4d" stroke-width="3"/>
-<text x="80" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#1f7a4d">el tríceps lo detiene</text>
+<text x="80" y="166" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" fill="#1f7a4d">el tríceps lo detiene</text>
 <rect x="200" y="38" width="80" height="112" rx="14" fill="#fdeaea" stroke="#d01c24" stroke-width="2.5"/>
 <circle cx="240" cy="62" r="13" fill="#fff" stroke="#232d49" stroke-width="2.5"/>
 <line x1="240" y1="75" x2="240" y2="126" stroke="#232d49" stroke-width="4.5" stroke-linecap="round"/>
 <path d="M240,92 C222,88 220,78 234,76" fill="none" stroke="#d01c24" stroke-width="4.5" stroke-linecap="round"/>
 <path d="M248,104 C260,100 266,88 262,78" fill="none" stroke="#d01c24" stroke-width="2.5" stroke-dasharray="4 4"/>
 <polygon points="262,78 256,86 266,86" fill="#d01c24"/>
-<text x="240" y="166" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" fill="#d01c24">no frena: pega en el pecho</text>
+<text x="240" y="166" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" fill="#d01c24">no frena: pega en el pecho</text>
 </svg><figcaption>Flexiona el antebrazo contra resistencia; al soltarlo de golpe, el cerebeloso no activa el antagonista a tiempo.</figcaption></figure>
 <div>
 <div class="bx"><h5>Hipotonía</h5><p>Baja la resistencia pasiva: masas musculares <b>blandas y aplanadas</b> a la palpación.</p></div>
@@ -100,14 +100,14 @@ CONTENT["cerebeloso"]=()=>`
 <figure class="fig"><svg viewBox="0 0 320 180" role="img" aria-label="Temblor intencional en la prueba índice-nariz"><title>Temblor intencional · @medicinaconfeli</title>
 <circle cx="268" cy="62" r="20" fill="#fff" stroke="#232d49" stroke-width="2.5"/>
 <circle cx="262" cy="74" r="4" fill="#d01c24"/>
-<text x="268" y="34" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#232d49">nariz</text>
+<text x="268" y="34" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#232d49">nariz</text>
 <path d="M30,140 L120,122 L150,118" fill="none" stroke="#2a5ca8" stroke-width="3.5"/>
 <path d="M150,118 q7,-12 14,2 q7,14 14,-6 q7,-18 14,8 q7,20 14,-10 q7,-22 14,12 q7,16 14,-8" fill="none" stroke="#d01c24" stroke-width="3.5"/>
 <line x1="30" y1="160" x2="150" y2="160" stroke="#2a5ca8" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="90" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">arranca firme</text>
+<text x="90" y="176" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">arranca firme</text>
 <line x1="152" y1="160" x2="258" y2="160" stroke="#d01c24" stroke-width="2" stroke-dasharray="5 4"/>
-<text x="206" y="176" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">se agranda al final</text>
-<text x="196" y="60" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">2 a 4 Hz</text>
+<text x="206" y="176" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">se agranda al final</text>
+<text x="196" y="60" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">2 a 4 Hz</text>
 </svg><figcaption>El temblor cerebeloso no está en reposo: aparece con el movimiento y se exacerba al acercarse al objetivo.</figcaption></figure>
 <div>
 <div class="bx"><h5>Adiadococinesia</h5><p>No puede hacer movimientos alternantes rápidos con ritmo parejo. <b>Prueba de las marionetas</b>: pronosupinación rápida con las dos manos; del lado dañado es lenta, torpe e irregular.</p></div>
@@ -121,9 +121,9 @@ CONTENT["cerebeloso"]=()=>`
 <line x1="16" y1="50" x2="150" y2="50" stroke="#aab2c0" stroke-width="1.5"/>
 <line x1="16" y1="94" x2="304" y2="94" stroke="#aab2c0" stroke-width="1.5"/>
 <path d="M22,50 q6,-14 12,0 q6,14 12,0 q6,-14 12,0 q6,14 12,0 q6,-14 12,0 q6,14 12,0 q6,-14 12,0" fill="none" stroke="#1f7a4d" stroke-width="2.5"/>
-<text x="150" y="36" text-anchor="end" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1f7a4d">letra normal</text>
+<text x="150" y="36" text-anchor="end" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1f7a4d">letra normal</text>
 <path d="M22,94 q14,-40 28,0 q14,40 28,0 q14,-44 28,0 q14,40 28,0 q14,-46 28,0 q14,42 28,0 q14,-40 28,0" fill="none" stroke="#d01c24" stroke-width="3"/>
-<text x="300" y="118" text-anchor="end" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">megalografismo: trazos grandes, angulosos e irregulares</text>
+<text x="300" y="118" text-anchor="end" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">megalografismo: trazos grandes, angulosos e irregulares</text>
 </svg><figcaption>Escritura desproporcionadamente grande y temblorosa, por falta de control del alcance de la mano.</figcaption></figure>
 </div>
 </section>

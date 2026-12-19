@@ -31,19 +31,19 @@ CONTENT["extrapiramidales"]=()=>`
 <circle cx="92" cy="40" r="16" fill="#fff" stroke="#232d49" stroke-width="3"/>
 <path d="M92,56 C96,80 100,104 104,128" fill="none" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <path d="M78,34 C70,22 76,14 88,16" fill="none" stroke="#d01c24" stroke-width="3"/>
-<text x="20" y="26" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">cabeza y</text>
-<text x="20" y="42" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#d01c24">tronco en flexión</text>
+<text x="20" y="26" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">cabeza y</text>
+<text x="20" y="42" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#d01c24">tronco en flexión</text>
 <path d="M96,72 C76,82 72,100 84,112" fill="none" stroke="#2a5ca8" stroke-width="5" stroke-linecap="round"/>
 <path d="M100,74 C120,84 124,102 112,114" fill="none" stroke="#2a5ca8" stroke-width="5" stroke-linecap="round"/>
-<text x="150" y="96" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">codos flexionados,</text>
-<text x="150" y="112" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#2a5ca8">sin balanceo</text>
+<text x="150" y="96" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">codos flexionados,</text>
+<text x="150" y="112" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#2a5ca8">sin balanceo</text>
 <path d="M104,128 C100,156 98,178 102,200" fill="none" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <path d="M104,128 C116,154 120,176 116,200" fill="none" stroke="#232d49" stroke-width="5" stroke-linecap="round"/>
 <line x1="94" y1="206" x2="124" y2="206" stroke="#d01c24" stroke-width="3"/>
-<text x="110" y="224" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#d01c24">pasos cortos</text>
+<text x="110" y="224" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#d01c24">pasos cortos</text>
 <g stroke="#b58900" stroke-width="3" fill="none"><line x1="150" y1="232" x2="166" y2="232"/><line x1="176" y1="232" x2="196" y2="232"/><line x1="206" y1="232" x2="232" y2="232"/><line x1="242" y1="232" x2="276" y2="232"/></g>
 <polygon points="286,232 272,226 272,238" fill="#b58900"/>
-<text x="212" y="220" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#8a6a00">festinación: se acelera</text>
+<text x="212" y="220" text-anchor="middle" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#8a6a00">festinación: se acelera</text>
 </svg><figcaption>Actitud encorvada, pasos cortos y arrastrados: el centro de gravedad va adelante y la marcha se acelera sola.</figcaption></figure>
 <div>
 <div class="bx key"><h5>1 · Bradicinesia</h5><p>Es el rasgo <b>más constante e indispensable</b>: lentitud para iniciar el movimiento y reducción progresiva de su amplitud y velocidad al repetirlo (<i>decremento</i>).</p><ul><li><b>Facies parkinsoniana</b>: inexpresiva, mirada fija, escaso parpadeo, cara de jugador de póker</li><li><b>Micrografía</b>: la letra se achica progresivamente</li><li><b>Hipofonía</b>: voz débil y monocorde</li><li>Abolición del balanceo de brazos</li></ul></div>

@@ -10,11 +10,11 @@
 <meta name="theme-color" content="#232d49">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fff;--ink:#232d49;--mut:#5d6680;--red:#d01c24;--reds:#fdecec;--soft:#eef2f8;--line:#e3e7ef;--ok:#1f7a4d;--oks:#e7f5ee}
+:root{--bg:#f8f6f2;--card:#fff;--ink:#232d49;--mut:#5d6680;--red:#d01c24;--reds:#fdecec;--soft:#eef2f8;--line:#e3e7ef;--ok:#1f7a4d;--oks:#e7f5ee}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Prompt,system-ui,sans-serif}
 h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 h1,h2{font-family:Fraunces,serif;letter-spacing:-.02em}
 button,input{font:inherit;color:inherit}
@@ -30,41 +30,41 @@ header h1{font-size:clamp(32px,7vw,52px);margin:18px 0 8px}
 header p{margin:0 0 18px;opacity:.85;max-width:60ch}
 .tabs{display:flex;gap:4px}
 .tabs button{background:none;border:0;color:#fff;padding:12px 18px;border-radius:12px 12px 0 0;font-weight:600;min-height:46px;opacity:.85}
-.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);opacity:1}
 main{padding:22px 0 40px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px;font-weight:600}
 .chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
-.search{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.search{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
 .card{border:1.5px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}
 .card .ap{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 .card h3{font-family:Fraunces,serif;font-size:22px}
 .card .h{font-size:15px;margin:0}
-.card .o{font-size:15px;margin:0;padding:8px 10px;background:var(--soft);border-radius:10px}
+.card .o{font-size:15px;margin:0;padding:8px 10px;background:var(--soft);border-radius:12px}
 .card .o b{color:var(--red)}
 .card .t{font-size:14px;margin:0;color:var(--mut)}
 .card .t b{color:var(--ink)}
 .qbox{max-width:640px;margin:0 auto}
 .meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:10px}
-.bar{height:6px;background:var(--soft);border-radius:9px;overflow:hidden;margin-bottom:18px}
+.bar{height:6px;background:var(--soft);border-radius:12px;overflow:hidden;margin-bottom:18px}
 .bar i{display:block;height:100%;background:var(--red);width:0;transition:width .3s}
-.q{border:1.5px solid var(--line);border-radius:20px;padding:22px}
+.q{border:1.5px solid var(--line);border-radius:18px;padding:22px}
 .q .lbl{font-size:13px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
 .q .feat{font-size:clamp(20px,4.6vw,26px);font-weight:700;margin:10px 0 18px;line-height:1.25}
 .opts{display:grid;gap:10px}
-.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 16px;text-align:left;font-weight:600;min-height:52px;font-size:16px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:13px 16px;text-align:left;font-weight:600;min-height:52px;font-size:16px}
 .opt:hover{border-color:var(--ink)}
 .opt.good{border-color:var(--ok);background:var(--oks)}
 .opt.bad{border-color:var(--red);background:var(--reds)}
 .fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:15px}
 .fb b.g{color:var(--ok)}.fb b.r{color:var(--red)}
-.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:14px;padding:14px;font-weight:700;min-height:52px}
+.next{margin-top:14px;width:100%;border:0;background:var(--ink);color:#fff;border-radius:12px;padding:14px;font-weight:700;min-height:52px}
 .end{text-align:center}
 .end .big{font-family:Fraunces,serif;font-size:64px;color:var(--red);line-height:1;margin:10px 0}
-.miss{text-align:left;margin:18px 0;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px}
+.miss{text-align:left;margin:18px 0;border:1.5px solid var(--line);border-radius:18px;padding:14px 16px}
 .miss li{margin:6px 0;font-size:15px}
-.cta{display:block;text-decoration:none;background:var(--red);color:#fff;border-radius:14px;padding:14px;font-weight:700;margin-top:10px}
+.cta{display:block;text-decoration:none;background:var(--red);color:#fff;border-radius:12px;padding:14px;font-weight:700;margin-top:10px}
 footer{border-top:1.5px solid var(--line);padding:22px 0 30px;font-size:14px;color:var(--mut)}
 footer a{font-weight:600;color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

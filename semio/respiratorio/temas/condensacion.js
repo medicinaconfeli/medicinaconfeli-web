@@ -7,28 +7,28 @@ CONTENT["condensacion"]=()=>`
 <p style="margin:0 0 12px">Toda la semiotecnia depende del estado de la vía aérea que llega a la zona condensada.</p>
 <figure class="fig"><svg viewBox="0 0 620 248" role="img" aria-label="Bronquio permeable contra bronquio obstruido"><title>La dicotomía del bronquio · @medicinaconfeli</title>
 <g transform="translate(10,0)">
-<text x="150" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#1f7a4d">BRONQUIO PERMEABLE</text>
+<text x="150" y="18" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#1f7a4d">BRONQUIO PERMEABLE</text>
 <path d="M26,54 L96,54 L116,92" fill="none" stroke="#6e7788" stroke-width="9" stroke-linecap="round"/>
 <circle cx="160" cy="146" r="46" fill="#fdeaea" stroke="#d01c24" stroke-width="3"/>
-<text x="160" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">alvéolo</text>
-<text x="160" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#d01c24">ocupado</text>
+<text x="160" y="142" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">alvéolo</text>
+<text x="160" y="158" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#d01c24">ocupado</text>
 <g stroke="#1f7a4d" stroke-width="3.4" stroke-linecap="round"><path d="M34,70 L92,70"/><path d="M84,64 L92,70 L84,76"/></g>
-<text x="30" y="98" font-family="Inter,sans-serif" font-size="11.5" font-weight="700" fill="#1f7a4d">el sonido pasa</text>
-<text x="150" y="216" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#1f7a4d">VV ↑ · soplo tubario</text>
-<text x="150" y="233" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#1f7a4d">pectoriloquia áfona</text>
+<text x="30" y="98" font-family="Prompt,sans-serif" font-size="10.7" font-weight="700" fill="#1f7a4d">el sonido pasa</text>
+<text x="150" y="216" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#1f7a4d">VV ↑ · soplo tubario</text>
+<text x="150" y="233" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#1f7a4d">pectoriloquia áfona</text>
 </g>
 <line x1="310" y1="30" x2="310" y2="236" stroke="#e3e7ef" stroke-width="2"/>
 <g transform="translate(330,0)">
-<text x="150" y="18" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#8a93a8">BRONQUIO OBSTRUIDO</text>
+<text x="150" y="18" text-anchor="middle" font-family="Prompt,sans-serif" font-size="13" font-weight="700" fill="#5d6680">BRONQUIO OBSTRUIDO</text>
 <path d="M26,54 L96,54 L116,92" fill="none" stroke="#6e7788" stroke-width="9" stroke-linecap="round"/>
 <circle cx="70" cy="54" r="11" fill="#b2560d" stroke="#7d3d09" stroke-width="2.4"/>
 <circle cx="160" cy="146" r="40" fill="#e3e7ef" stroke="#8a93a8" stroke-width="3"/>
-<text x="160" y="142" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5d6680">alvéolo</text>
-<text x="160" y="158" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="700" fill="#5d6680">colapsado</text>
+<text x="160" y="142" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#5d6680">alvéolo</text>
+<text x="160" y="158" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.2" font-weight="700" fill="#5d6680">colapsado</text>
 <g stroke="#d01c24" stroke-width="3.4" stroke-linecap="round"><path d="M56,76 L84,76"/><path d="M62,70 L56,76 L62,82"/></g>
-<text x="20" y="98" font-family="Inter,sans-serif" font-size="11" font-weight="700" fill="#d01c24">el sonido no pasa</text>
-<text x="150" y="216" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#5d6680">VV abolidas</text>
-<text x="150" y="233" text-anchor="middle" font-family="Inter,sans-serif" font-size="12.5" font-weight="700" fill="#5d6680">silencio auscultatorio</text>
+<text x="20" y="98" font-family="Prompt,sans-serif" font-size="10.2" font-weight="700" fill="#d01c24">el sonido no pasa</text>
+<text x="150" y="216" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#5d6680">VV abolidas</text>
+<text x="150" y="233" text-anchor="middle" font-family="Prompt,sans-serif" font-size="11.6" font-weight="700" fill="#5d6680">silencio auscultatorio</text>
 </g>
 </svg><figcaption>El mismo pulmón mate, dos exámenes opuestos: lo único que cambia es si el bronquio conduce o no.</figcaption></figure>
 <div class="g2" style="margin-top:12px">
