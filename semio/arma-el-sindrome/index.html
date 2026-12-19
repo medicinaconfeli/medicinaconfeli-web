@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-AR">
-<head>
+<head><meta name="mcf-dark" content="nativo"><script src="/assets/tema.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Armá el síndrome · Semiología · @medicinaconfeli</title>
@@ -19,9 +19,11 @@
   --p1:#7a5c99; --p2:#c0392b; --p3:#b9770e; --p4:#1f6fb2; --p5:#1e8449;
 }
 @media (prefers-color-scheme: dark){
-  :root{--bg:#12151f;--card:#181c2a;--ink:#e8ebf4;--muted:#a3acc4;--line:#2b3248;--acc:#c9d3f0;--acc2:#1c2133;
+  :root:not([data-theme=light]){--bg:#12151f;--card:#181c2a;--ink:#e8ebf4;--muted:#a3acc4;--line:#2b3248;--acc:#c9d3f0;--onacc:#12151f;--acc2:#1c2133;
   --ok:#6fd492;--okbg:#17301f;--bad:#ff8a80;--badbg:#3a1d1b;--warn:#f0c060;--warnbg:#3a2f15;--chip:#1c2133}
 }
+:root[data-theme=dark]{--bg:#12151f;--card:#181c2a;--ink:#e8ebf4;--muted:#a3acc4;--line:#2b3248;--acc:#c9d3f0;--onacc:#12151f;--acc2:#1c2133;
+  --ok:#6fd492;--okbg:#17301f;--bad:#ff8a80;--badbg:#3a1d1b;--warn:#f0c060;--warnbg:#3a2f15;--chip:#1c2133}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Prompt,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 header{padding:28px 20px 8px;max-width:980px;margin:0 auto}
@@ -32,7 +34,7 @@ main{max-width:980px;margin:0 auto;padding:0 20px 60px}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
 .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;transition:.15s}
 .chip:hover{border-color:var(--acc)}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chip.on{background:var(--acc);border-color:var(--acc);color:var(--onacc,#fff)}
 .lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px;font-weight:600}
 nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 18px;overflow-x:auto}
 nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;white-space:nowrap}
@@ -52,7 +54,7 @@ nav.tabs button.on{color:var(--ink);border-color:var(--acc)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 input[type=text]{flex:1;min-width:220px;font:inherit;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 input[type=text]:focus{outline:none;border-color:var(--acc)}
-.btn{font:inherit;font-weight:600;padding:11px 18px;border-radius:12px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+.btn{font:inherit;font-weight:600;padding:11px 18px;border-radius:12px;border:0;background:var(--acc);color:var(--onacc,#fff);cursor:pointer}
 .btn.ghost{background:transparent;color:var(--acc);border:1.5px solid var(--acc)}
 .btn:disabled{opacity:.45;cursor:default}
 .fb{margin-top:16px;border-radius:12px;padding:14px 16px;display:none}
@@ -70,7 +72,7 @@ input[type=text]:focus{outline:none;border-color:var(--acc)}
 .big{font-family:Fraunces,serif;font-size:clamp(22px,3vw,28px);margin:2px 0 4px}
 .clues{list-style:none;padding:0;margin:8px 0 16px;counter-reset:c}
 .clues li{counter-increment:c;padding:10px 12px 10px 44px;position:relative;border-bottom:1px dashed var(--line);animation:fade .3s}
-.clues li::before{content:counter(c);position:absolute;left:8px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:700}
+.clues li::before{content:counter(c);position:absolute;left:8px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--onacc,#fff);font-size:13px;display:grid;place-items:center;font-weight:700}
 @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
 .pts{font-weight:700;color:var(--acc)}
 .score{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-left:auto}
